@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Folders - Pages, Posts and Media Library Folders with Drag and Drop
+ * Plugin Name: Folders
  * Description: Arrange media, pages, custom post types and posts into folders
- * Version: 2.0.1
+ * Version: 2.0.2
  * Author: Premio
  * Author URI: https://premio.io/downloads/folders/
  */

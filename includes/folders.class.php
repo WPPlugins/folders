@@ -1108,8 +1108,8 @@ class WCP_Folders
 
         add_submenu_page(
             $menu_slug,
-            __('Upgrade to Pro', CHT_OPT),
-            __('Upgrade to Pro', CHT_OPT),
+            __('Upgrade to Pro', WCP_FOLDER),
+            __('Upgrade to Pro', WCP_FOLDER),
             'manage_options',
             'wcp_folders_upgrade',
             array($this, 'wcp_folders_upgrade')
