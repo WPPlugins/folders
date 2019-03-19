@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Folders
  * Description: Arrange media, pages, custom post types and posts into folders
- * Version: 2.0.2
+ * Version: 2.0.3
  * Author: Premio
  * Author URI: https://premio.io/downloads/folders/
  */

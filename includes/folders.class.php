@@ -89,6 +89,7 @@ class WCP_Folders
     public function total_term_folders()
     {
         $post_types = get_option(WCP_FOLDER_VAR);
+        $post_types = is_array($post_types)?$post_types:array();
         $total = 0;
         foreach ($post_types as $post_type) {
             $post_type = self::get_custom_post_type($post_type);
@@ -509,6 +510,7 @@ class WCP_Folders
     public function is_for_this_post_type($post_type)
     {
         $post_types = get_option(WCP_FOLDER_VAR);
+        $post_types = is_array($post_types)?$post_types:array();
         return in_array($post_type, $post_types);
     }
 
@@ -527,6 +529,7 @@ class WCP_Folders
         }
 
         $post_types = get_option(WCP_FOLDER_VAR);
+        $post_types = is_array($post_types)?$post_types:array();
 
         if(empty($typenow) && 'upload' == $current_screen->base ) {
             $typenow = "attachment";
@@ -543,6 +546,7 @@ class WCP_Folders
         $current_type = $current_screen->base;
         $action = $current_screen->action;
         $post_types = get_option(WCP_FOLDER_VAR);
+        $post_types = is_array($post_types)?$post_types:array();
         global $typenow;
         if (in_array($current_type, $post_types) && in_array($action, array("add", ""))) {
             $license_data = self::get_license_key_data();
@@ -632,6 +636,7 @@ class WCP_Folders
     public function create_folder_terms()
     {
         $options = get_option(WCP_FOLDER_VAR);
+        $options = is_array($options)?$options:array();
         $old_plugin_status = 0;
         $posts = array();
         if (!empty($options)) {
@@ -967,6 +972,7 @@ class WCP_Folders
 
     public function check_and_set_post_type() {
         $options = get_option(WCP_FOLDER_VAR);
+        $options = is_array($options)?$options:array();
         $old_plugin_status = 0;
         $post_array = array();
         if (!empty($options)) {
@@ -1138,6 +1144,7 @@ class WCP_Folders
     public function set_default_values_if_not_exists()
     {
         $options = get_option(WCP_FOLDER_VAR);
+        $options = is_array($options)?$options:array();
         foreach ($options as $option) {
             $post_type = self::get_custom_post_type($option);
             $terms = get_terms($post_type, array(
