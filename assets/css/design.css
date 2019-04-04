@@ -749,6 +749,14 @@ div#custom-menu {
 .media-frame, .media-frame-content, .media-frame .attachments-browser {
     overflow: inherit;
 }
+body.upload-php.eml-grid #wpbody {
+    position: relative !important;
+    top: 0px !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;;
+    height: auto;
+}
 span.upgrade-message {
     padding: 0px 0 10px;
     background: #fff;

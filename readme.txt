@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.1
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a FREE WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -22,7 +22,7 @@ There are several ways professionals are using the Folders file manager plugin t
 * Quickly upload pages, media, and content to your WordPress and easily organize them into directories so they’re never lost. It’s content creation and organization at its finest!
 * Mark certain folders as important to quickly find the content you need for your WordPress projects and tasks. No worries of your content getting lost in a sea of directories!
 
-Note: adding a page/post.image into a folder will not change its URL.
+<strong>Note:</strong> adding a page/post/image into a folder will not change its URL.
 
 = So How Does it Work? =
 
@@ -106,6 +106,9 @@ Your Folders plugin and all your settings will continue to work as before; howev
 Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installation-guide/" target="_blank" title="WordPress installation guide">pro installation guide</a>.
 
 == Changelog ==
+
+= 2.0.4 =
+Fixed the collision with Enhanced Media Library plugin
 
 = 2.0.3 =
 Fixed php warnings for php higher version than 5.4
