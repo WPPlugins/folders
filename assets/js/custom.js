@@ -36,7 +36,7 @@ function addFolder() {
 		return false;
 	}
 	folderOrder = jQuery("#space_"+fileFolderID+" > li").length+1;
-	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + fileFolderID + "&type=" + wcp_settings.post_type + "&action=wcp_add_new_folder&term_id=" + fileFolderID + "&order=" + folderOrder+"&name=";
+	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + fileFolderID + "&type=" + wcp_settings.post_type + "&action=wcp_add_new_folder&nonce=" + wcp_settings.nonce + "&term_id=" + fileFolderID + "&order=" + folderOrder+"&name=";
 	Swal({
 		title: 'Add Folder',
 		input: 'text',
@@ -98,7 +98,8 @@ function updateFolder() {
 	if(parentID == undefined) {
 		parentID = 0;
 	}
-	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + parentID + "&type=" + wcp_settings.post_type + "&action=wcp_update_folder&term_id=" + fileFolderID + "&name=";
+	nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("rename"));
+	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + parentID + "&nonce=" + nonce + "&type=" + wcp_settings.post_type + "&action=wcp_update_folder&term_id=" + fileFolderID + "&name=";
 	Swal({
 		title: 'Update Folder',
 		input: 'text',
@@ -166,6 +167,10 @@ function add_menu_to_list() {
 
 jQuery(document).ready(function(){
 
+	if(wcp_settings.can_manage_folder == "0") {
+		jQuery(".wcp-custom-form a:not(.pink)").addClass("button-disabled");
+	}
+
 	isKeyActive = parseInt(wcp_settings.is_key_active);
 	totalFolders = parseInt(wcp_settings.folders);
 
@@ -176,10 +181,6 @@ jQuery(document).ready(function(){
 	}
 
 	calcWidth(jQuery('#title_0'));
-	window.onresize = function(event) {
-    	console.log("window resized");
-
-    };
 
 	jQuery("#cancel-button").click(function(){
 		jQuery(".wcp-form-data").hide();
@@ -201,52 +202,72 @@ jQuery(document).ready(function(){
 	jQuery(".wcp-parent > span").click(function(){
 		window.location  = wcp_settings.page_url
 	});
-
-	jQuery("h3.title").livequery(function(){
+	jQuery("h3.title").livequery(function () {
 		jQuery(this).droppable({
 			accept: ".wcp-move-file, .wcp-move-multiple, .attachments-browser li.attachment",
 			hoverClass: 'wcp-drop-hover',
 			classes: {
 				"ui-droppable-active": "ui-state-highlight"
 			},
-			drop: function( event, ui ) {
+			drop: function (event, ui) {
 				folderID = jQuery(this).closest("li.route").data('folder-id');
-				if ( ui.draggable.hasClass( 'wcp-move-multiple' ) ) {
-					if(jQuery(".wp-list-table input:checked").length) {
+				if (ui.draggable.hasClass('wcp-move-multiple')) {
+					if (jQuery(".wp-list-table input:checked").length) {
 						chkStr = "";
-						jQuery(".wp-list-table input:checked").each(function(){
-							chkStr += jQuery(this).val()+",";
+						jQuery(".wp-list-table input:checked").each(function () {
+							chkStr += jQuery(this).val() + ",";
 						});
+						nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
 						jQuery.ajax({
 							url: wcp_settings.ajax_url,
-							data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID,
+							data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
 							method: 'post',
 							success: function (res) {
-								window.location.reload();
+								res = jQuery.parseJSON(res);
+								if (res.status == "1") {
+									window.location.reload();
+								} else {
+									Swal.fire(
+										'',
+										res.message,
+										'error'
+									);
+								}
 							}
 						});
 					}
-				} else if( ui.draggable.hasClass( 'wcp-move-file' ) ){
+				} else if (ui.draggable.hasClass('wcp-move-file')) {
 					postID = ui.draggable[0].attributes['data-id'].nodeValue;
+					nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
 					jQuery.ajax({
 						url: wcp_settings.ajax_url,
-						data: "post_id=" + postID + "&type=" + wcp_settings.post_type + "&action=wcp_change_post_folder&folder_id=" + folderID,
+						data: "post_id=" + postID + "&type=" + wcp_settings.post_type + "&action=wcp_change_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
 						method: 'post',
 						success: function (res) {
-							window.location.reload();
+							res = jQuery.parseJSON(res);
+							if (res.status == "1") {
+								window.location.reload();
+							} else {
+								Swal.fire(
+									'',
+									res.message,
+									'error'
+								);
+							}
 						}
 					});
-				} else if( ui.draggable.hasClass( 'attachment' ) ){
+				} else if (ui.draggable.hasClass('attachment')) {
 					chkStr = ui.draggable[0].attributes['data-id'].nodeValue;
-					if(jQuery(".attachments-browser li.attachment.selected").length > 1) {
+					nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
+					if (jQuery(".attachments-browser li.attachment.selected").length > 1) {
 						chkStr = "";
-						jQuery(".attachments-browser li.attachment.selected").each(function(){
-							chkStr += jQuery(this).data("id")+",";
+						jQuery(".attachments-browser li.attachment.selected").each(function () {
+							chkStr += jQuery(this).data("id") + ",";
 						});
 					}
 					jQuery.ajax({
 						url: wcp_settings.ajax_url,
-						data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID,
+						data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
 						method: 'post',
 						success: function (res) {
 							window.location.reload();
@@ -257,17 +278,17 @@ jQuery(document).ready(function(){
 		});
 	});
 
-	jQuery(".attachments-browser li.attachment").livequery(function(){
+	jQuery(".attachments-browser li.attachment").livequery(function () {
 		jQuery(this).draggable({
 			revert: "invalid",
 			containment: "document",
-			helper: function(event, ui){
+			helper: function (event, ui) {
 				jQuery(".selected-items").remove();
 				selectedItems = jQuery(".attachments-browser li.attachment.selected").length;
-				selectedItems = (selectedItems == 0 || selectedItems == 1)?"1 Item":selectedItems+" Items";
-				return jQuery("<div class='selected-items'><span class='total-post-count'>"+selectedItems+" Selected</span></div>");
+				selectedItems = (selectedItems == 0 || selectedItems == 1) ? "1 Item" : selectedItems + " Items";
+				return jQuery("<div class='selected-items'><span class='total-post-count'>" + selectedItems + " Selected</span></div>");
 			},
-			start: function( event, ui){
+			start: function (event, ui) {
 
 			},
 			cursor: "move",
@@ -275,22 +296,20 @@ jQuery(document).ready(function(){
 				left: 0,
 				top: 0
 			},
-			stop: function( event, ui ) {
+			stop: function (event, ui) {
 				jQuery(".selected-items").remove();
 			}
 		});
 		jQuery(this).draggable("disable");
 	});
 
-	jQuery(".media-button").livequery(function(){
-		jQuery(this).click(function() {
-
-			if(jQuery(".delete-selected-button").hasClass("hidden")) {
-				jQuery(".attachments-browser li.attachment").draggable( "disable" );
+	jQuery(".media-button").livequery(function () {
+		jQuery(this).click(function () {
+			if (jQuery(".delete-selected-button").hasClass("hidden")) {
+				jQuery(".attachments-browser li.attachment").draggable("disable");
 			} else {
-				jQuery(".attachments-browser li.attachment").draggable( "enable" );
+				jQuery(".attachments-browser li.attachment").draggable("enable");
 			}
-
 		});
 	});
 
@@ -298,61 +317,65 @@ jQuery(document).ready(function(){
 		window.location = wcp_settings.page_url;
 	});
 
-	jQuery(".tree-structure .folder-item").livequery(function(){
-		jQuery(this).droppable({
-			accept: ".wcp-move-file, .wcp-move-multiple, .attachments-browser li.attachment",
-			hoverClass: 'wcp-drop-hover-list',
-			classes: {
-				"ui-droppable-active": "ui-state-highlight"
-			},
-			drop: function( event, ui ) {
-				console.log(ui);
-				folderID = jQuery(this).data('id');
-				if ( ui.draggable.hasClass( 'wcp-move-multiple' ) ) {
-					if(jQuery(".wp-list-table input:checked").length) {
-						chkStr = "";
-						jQuery(".wp-list-table input:checked").each(function(){
-							chkStr += jQuery(this).val()+",";
-						});
+	//if(wcp_settings.can_manage_folder == "1") {
+		jQuery(".tree-structure .folder-item").livequery(function () {
+			jQuery(this).droppable({
+				accept: ".wcp-move-file, .wcp-move-multiple, .attachments-browser li.attachment",
+				hoverClass: 'wcp-drop-hover-list',
+				classes: {
+					"ui-droppable-active": "ui-state-highlight"
+				},
+				drop: function (event, ui) {
+					folderID = jQuery(this).data('id');
+					if (ui.draggable.hasClass('wcp-move-multiple')) {
+						nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
+						if (jQuery(".wp-list-table input:checked").length) {
+							chkStr = "";
+							jQuery(".wp-list-table input:checked").each(function () {
+								chkStr += jQuery(this).val() + ",";
+							});
+							jQuery.ajax({
+								url: wcp_settings.ajax_url,
+								data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
+								method: 'post',
+								success: function (res) {
+									window.location.reload();
+								}
+							});
+						}
+					} else if (ui.draggable.hasClass('wcp-move-file')) {
+						postID = ui.draggable[0].attributes['data-id'].nodeValue;
+						nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
 						jQuery.ajax({
 							url: wcp_settings.ajax_url,
-							data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID,
+							data: "post_id=" + postID + "&type=" + wcp_settings.post_type + "&action=wcp_change_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
+							method: 'post',
+							success: function (res) {
+								window.location.reload();
+							}
+						});
+					} else if (ui.draggable.hasClass('attachment')) {
+						chkStr = ui.draggable[0].attributes['data-id'].nodeValue;
+						nonce = jQuery.trim(jQuery("#wcp_folder_" + folderID).data("nonce"));
+						if (jQuery(".attachments-browser li.attachment.selected").length > 1) {
+							chkStr = "";
+							jQuery(".attachments-browser li.attachment.selected").each(function () {
+								chkStr += jQuery(this).data("id") + ",";
+							});
+						}
+						jQuery.ajax({
+							url: wcp_settings.ajax_url,
+							data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
 							method: 'post',
 							success: function (res) {
 								window.location.reload();
 							}
 						});
 					}
-				} else if ( ui.draggable.hasClass( 'wcp-move-file' ) ) {
-					postID = ui.draggable[0].attributes['data-id'].nodeValue;
-					jQuery.ajax({
-						url: wcp_settings.ajax_url,
-						data: "post_id=" + postID + "&type=" + wcp_settings.post_type + "&action=wcp_change_post_folder&folder_id=" + folderID,
-						method: 'post',
-						success: function (res) {
-							window.location.reload();
-						}
-					});
-				} else if( ui.draggable.hasClass( 'attachment' ) ){
-					chkStr = ui.draggable[0].attributes['data-id'].nodeValue;
-					if(jQuery(".attachments-browser li.attachment.selected").length > 1) {
-						chkStr = "";
-						jQuery(".attachments-browser li.attachment.selected").each(function(){
-							chkStr += jQuery(this).data("id")+",";
-						});
-					}
-					jQuery.ajax({
-						url: wcp_settings.ajax_url,
-						data: "post_ids=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_change_multiple_post_folder&folder_id=" + folderID,
-						method: 'post',
-						success: function (res) {
-							window.location.reload();
-						}
-					});
 				}
-			}
+			});
 		});
-	});
+	//}
 
 	jQuery("#expand-collapse-list").click(function(e){
 		e.stopPropagation();
@@ -372,13 +395,23 @@ jQuery(document).ready(function(){
 		});
 		if(folderIDs != "") {
 			jQuery(".form-loader-count").css("width","100%");
+			nonce = wcp_settings.nonce;
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
-				data: "type=" + wcp_settings.post_type + "&action=wcp_change_all_status&status=" + statusType + "&folders="+folderIDs,
+				data: "type=" + wcp_settings.post_type + "&action=wcp_change_all_status&status=" + statusType + "&folders="+folderIDs+"&nonce="+nonce,
 				method: 'post',
 				success: function (res) {
 					jQuery(".form-loader-count").css("width","0");
 					add_menu_to_list();
+					res = jQuery.parseJSON(res);
+					if(res.status == "0") {
+						Swal.fire(
+							'',
+							res.message,
+							'error'
+						);
+						window.location.reload(true);
+					}
 				}
 			});
 		}
@@ -404,16 +437,18 @@ jQuery(document).ready(function(){
 				classString += " .space > .route >";
 				currentWidth = newWidth - (13+(20*i));
 				cssString += "#custom-menu > "+classString+" .title { width: "+currentWidth+"px !important; } ";
+				setStickyHeaderForMedia();
 			}
 			jQuery("#wcp-custom-style").html("<style>"+cssString+"</style>");
 		},
 		stop: function( e, ui ) {
+			nonce = wcp_settings.nonce;
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
-				data: "type=" + wcp_settings.post_type + "&action=wcp_change_post_width&width=" + ui.size.width,
+				data: "type=" + wcp_settings.post_type + "&action=wcp_change_post_width&width=" + ui.size.width+"&nonce="+nonce,
 				method: 'post',
 				success: function (res) {
-
+					setStickyHeaderForMedia();
 				}
 			});
 		}
@@ -444,6 +479,9 @@ jQuery(document).ready(function(){
 	jQuery("h3.title").livequery(function(){
 		jQuery(this).on("contextmenu",function(e) {
 			e.preventDefault();
+			if(wcp_settings.can_manage_folder == 0) {
+				return;
+			}
 			isHigh = jQuery(this).closest("li.route").hasClass("is-high");
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
@@ -483,14 +521,15 @@ jQuery(document).ready(function(){
 		jQuery(this).click(function(e){
 			e.stopPropagation();
 			folderID = jQuery(this).closest("li.route").data("folder-id");
-			//console.log("folderID :"+ folderID);
+			nonce = jQuery.trim(jQuery("#wcp_folder_"+folderID).data("star"));
 			jQuery(".form-loader-count").css("width","100%");
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
-				data: "term_id=" + folderID + "&type=" + wcp_settings.post_type + "&action=wcp_mark_un_mark_folder",
+				data: "term_id=" + folderID + "&type=" + wcp_settings.post_type + "&action=wcp_mark_un_mark_folder&nonce="+nonce,
 				method: 'post',
+				cache: false,
 				success: function (res) {
 					res = jQuery.parseJSON(res);
 					jQuery(".form-loader-count").css("width","0%");
@@ -500,8 +539,14 @@ jQuery(document).ready(function(){
 						} else {
 							jQuery("#wcp_folder_"+res.id).removeClass("is-high");
 						}
+						add_menu_to_list();
+					} else {
+						Swal.fire(
+							'',
+							res.message,
+							'error'
+						);
 					}
-					add_menu_to_list();
 				}
 			});
 		});
@@ -554,6 +599,7 @@ jQuery(document).ready(function(){
 			fileFolderID = jQuery("#custom-menu li.active-item").data("folder-id");
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
+			nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("delete"));
 			Swal.fire({
 				url: wcp_settings.ajax_url,
 				title: 'Are you sure you want to delete the selected folder?',
@@ -572,16 +618,16 @@ jQuery(document).ready(function(){
 				});
 				jQuery.ajax({
 					url: wcp_settings.ajax_url,
-					data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + fileFolderID,
+					data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + fileFolderID+"&nonce="+nonce,
 					method: 'post',
 					success: function (res) {
-						Swal.fire(
-							'Deleted!',
-							'Your folder has been deleted.',
-							'success'
-						);
 						res = jQuery.parseJSON(res);
 						if (res.status == '1') {
+							Swal.fire(
+								'Deleted!',
+								'Your folder has been deleted.',
+								'success'
+							);
 							jQuery("#wcp_folder_"+fileFolderID).remove();
 							jQuery("#folder_"+fileFolderID).remove();
 							isKeyActive = parseInt(res.is_key_active);
@@ -592,6 +638,12 @@ jQuery(document).ready(function(){
 							}
 							jQuery("#total-folder").text(folderLimitation);
 							add_menu_to_list();
+						} else {
+							Swal.fire(
+								'',
+								res.message,
+								'error'
+							);
 						}
 					}
 				});
@@ -600,73 +652,92 @@ jQuery(document).ready(function(){
 		}
 	});
 
-	jQuery('.space').livequery(function(){
-		jQuery(this).sortable({
-			placeholder: "ui-state-highlight",
-			connectWith:'.space',
-			tolerance:'intersect',
-			over:function(event,ui){
+	if(wcp_settings.can_manage_folder == "1") {
+		jQuery('.space').livequery(function () {
+			jQuery(this).sortable({
+				placeholder: "ui-state-highlight",
+				connectWith: '.space',
+				tolerance: 'intersect',
+				over: function (event, ui) {
 
-			},
-			update: function( event, ui ) {
-				thisId = ui.item.context.attributes['data-folder-id'].nodeValue;
-				orderString = "";
-				jQuery(this).children().each(function(){
-					if(jQuery(this).hasClass("route")) {
-						orderString += jQuery(this).data("folder-id")+",";
+				},
+				update: function (event, ui) {
+					thisId = ui.item.context.attributes['data-folder-id'].nodeValue;
+					orderString = "";
+					jQuery(this).children().each(function () {
+						if (jQuery(this).hasClass("route")) {
+							orderString += jQuery(this).data("folder-id") + ",";
+						}
+					});
+					if (orderString != "") {
+						jQuery(".form-loader-count").css("width", "100%");
+						jQuery.ajax({
+							url: wcp_settings.ajax_url,
+							data: "term_ids=" + orderString + "&action=wcp_save_folder_order&type=" + wcp_settings.post_type + "&nonce=" + wcp_settings.nonce,
+							method: 'post',
+							success: function (res) {
+								res = jQuery.parseJSON(res);
+								if (res.status == '1') {
+									jQuery("#wcp_folder_parent").html(res.options);
+									jQuery(".form-loader-count").css("width", "0");
+									add_menu_to_list();
+								} else {
+									Swal.fire(
+										'',
+										res.message,
+										'error'
+									);
+									window.location.reload(true);
+								}
+							}
+						});
 					}
-				});
-				if(orderString != "") {
-					jQuery(".form-loader-count").css("width","100%");
+				},
+				receive: function (event, ui) {
+					calcWidth(jQuery(this).siblings('.title'));
+					check_for_sub_menu();
+					jQuery(this).closest("li.route").addClass("active");
+					jQuery(this).closest("li.route").find("ul.ui-sortable:first-child > li").slideDown();
+					parentId = jQuery(this).closest("li.route").data("folder-id");
+					thisId = ui.item.context.attributes['data-folder-id'].nodeValue;
+					if (parentId == undefined) {
+						parentId = 0;
+					}
+					orderString = "";
+					if (jQuery("#wcp_folder_" + parentId + " .ui-sortable li").length) {
+						jQuery("#wcp_folder_" + parentId + " .ui-sortable li").each(function () {
+							orderString += jQuery(this).data("folder-id") + ",";
+						});
+					} else if (parentId == 0) {
+						jQuery("#custom-menu > ul.space > li").each(function () {
+							orderString += jQuery(this).data("folder-id") + ",";
+						});
+					}
+					jQuery(".form-loader-count").css("width", "100%");
+					nonce = jQuery.trim(jQuery("#wcp_folder_" + thisId).data("nonce"));
 					jQuery.ajax({
 						url: wcp_settings.ajax_url,
-						data: "term_ids=" + orderString + "&action=wcp_save_folder_order&&type=" + wcp_settings.post_type,
+						data: "term_id=" + thisId + "&action=wcp_update_parent_information&parent_id=" + parentId + "&type=" + wcp_settings.post_type + "&nonce=" + nonce,
 						method: 'post',
 						success: function (res) {
+							jQuery(".form-loader-count").css("width", "0%");
 							res = jQuery.parseJSON(res);
-							if (res.status == '1') {
-								jQuery("#wcp_folder_parent").html(res.options);
-								jQuery(".form-loader-count").css("width","0");
+							if (res.status == 0) {
+								Swal.fire(
+									'',
+									res.message,
+									'error'
+								);
+							} else {
 								add_menu_to_list();
 							}
 						}
 					});
 				}
-			},
-			receive:function(event, ui){
-				calcWidth(jQuery(this).siblings('.title'));
-				check_for_sub_menu();
-				jQuery(this).closest("li.route").addClass("active");
-				jQuery(this).closest("li.route").find("ul.ui-sortable:first-child > li").slideDown();
-				parentId = jQuery(this).closest("li.route").data("folder-id");
-				thisId = ui.item.context.attributes['data-folder-id'].nodeValue;
-				if(parentId == undefined) {
-					parentId = 0;
-				}
-				orderString = "";
-				if(jQuery("#wcp_folder_"+parentId+" .ui-sortable li").length) {
-					jQuery("#wcp_folder_"+parentId+" .ui-sortable li").each(function(){
-						orderString += jQuery(this).data("folder-id")+",";
-					});
-				} else if(parentId == 0) {
-					jQuery("#custom-menu > ul.space > li").each(function(){
-						orderString += jQuery(this).data("folder-id")+",";
-					});
-				}
-				jQuery(".form-loader-count").css("width","100%");
-				jQuery.ajax({
-					url: wcp_settings.ajax_url,
-					data: "term_id=" + thisId + "&action=wcp_update_parent_information&parent_id=" + parentId+"&type=" + wcp_settings.post_type,
-					method: 'post',
-					success: function (res) {
-						jQuery(".form-loader-count").css("width","0%");
-						add_menu_to_list();
-					}
-				});
-			}
+			});
+			jQuery(this).disableSelection();
 		});
-		jQuery(this).disableSelection();
-	});
+	}
 	jQuery(".update-inline-record").livequery(function(){
 		jQuery(this).click(function(e){
 			e.stopPropagation();
@@ -687,25 +758,40 @@ jQuery(document).ready(function(){
 	//jQuery(".has-sub-tree:first").addClass("active");
 	jQuery(".nav-icon").livequery(function(){
 		jQuery(this).click(function(){
-			if(jQuery(this).closest("li.route").hasClass("active")) {
-				jQuery(this).closest("li.route").removeClass("active");
-				jQuery(this).closest("li.route").find("ul.ui-sortable:first-child > li").slideUp();
+			folderID = jQuery(this).closest("li.route").data("folder-id");
+			if(jQuery("#wcp_folder_"+folderID).hasClass("active")) {
 				folderStatus = 0;
 			} else {
-				jQuery(this).closest("li.route").addClass("active");
-				jQuery(this).closest("li.route").find("ul.ui-sortable:first-child > li").slideDown();
 				folderStatus = 1;
 			}
-			folderID = jQuery(this).closest("li.route").data("folder-id");
 			jQuery(".form-loader-count").css("width","100%");
+			nonce = jQuery.trim(jQuery("#wcp_folder_"+folderID).data("nonce"));
 			checkForExpandCollapse();
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
-				data: "is_active=" + folderStatus + "&action=save_wcp_folder_state&term_id=" + folderID,
+				data: "is_active=" + folderStatus + "&action=save_wcp_folder_state&term_id=" + folderID+"&nonce="+nonce,
 				method: 'post',
 				success: function (res) {
 					jQuery(".form-loader-count").css("width","0");
-					add_menu_to_list();
+					res = jQuery.parseJSON(res);
+					if(res.status == "0") {
+						Swal.fire(
+							'',
+							res.message,
+							'error'
+						);
+					} else {
+						if(jQuery("#wcp_folder_"+folderID).hasClass("active")) {
+							jQuery("#wcp_folder_"+folderID).removeClass("active");
+							jQuery("#wcp_folder_"+folderID).find("ul.ui-sortable:first-child > li").slideUp();
+							folderStatus = 0;
+						} else {
+							jQuery("#wcp_folder_"+folderID).addClass("active");
+							jQuery("#wcp_folder_"+folderID).find("ul.ui-sortable:first-child > li").slideDown();
+							folderStatus = 1;
+						}
+						add_menu_to_list();
+					}
 				}
 			});
 		});
@@ -723,6 +809,7 @@ jQuery(document).ready(function(){
 			fileFolderID = folderID;
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
+			nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("delete"));
 			Swal.fire({
 				url: wcp_settings.ajax_url,
 				title: 'Are you sure you want to delete the selected folder?',
@@ -741,16 +828,16 @@ jQuery(document).ready(function(){
 					});
 					jQuery.ajax({
 						url: wcp_settings.ajax_url,
-						data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + folderID,
+						data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + folderID+"&nonce="+nonce,
 						method: 'post',
 						success: function (res) {
-							Swal.fire(
-								'Deleted!',
-								'Your folder has been deleted.',
-								'success'
-							);
 							res = jQuery.parseJSON(res);
 							if (res.status == '1') {
+								Swal.fire(
+									'Deleted!',
+									'Your folder has been deleted.',
+									'success'
+								);
 								jQuery("#wcp_folder_"+fileFolderID).remove();
 								jQuery("#folder_"+fileFolderID).remove();
 								isKeyActive = parseInt(res.is_key_active);
@@ -761,6 +848,12 @@ jQuery(document).ready(function(){
 								}
 								jQuery("#total-folder").text(folderLimitation);
 								add_menu_to_list();
+							} else {
+								Swal.fire(
+									'',
+									res.message,
+									'error'
+								);
 							}
 						}
 					});
@@ -783,10 +876,18 @@ jQuery(document).ready(function(){
 			add_menu_to_list();
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
-				data: "type=" + wcp_settings.post_type + "&action=wcp_save_parent_data&is_active=" + autoStatus,
+				data: "type=" + wcp_settings.post_type + "&action=wcp_save_parent_data&is_active=" + autoStatus+"&nonce="+wcp_settings.nonce,
 				method: 'post',
 				success: function (res) {
 					jQuery(".form-loader-count").css("width","0%");
+					res = jQuery.parseJSON(res);
+					if (res.status == '1') {
+						Swal.fire(
+							'',
+							res.message,
+							'error'
+						);
+					}
 				}
 			});
 		});
@@ -838,4 +939,100 @@ function calcWidth(obj){
 		calcWidth(element);
 	});
 
+}
+
+
+/* code for sticky menu for media screen*/
+
+if(wcp_settings.post_type == "attachment") {
+
+
+
+	jQuery(window).load(function() {
+		jQuery("button.button.media-button.select-mode-toggle-button").after("<button class='button organize-button'>Organize</button>");
+		if(jQuery(".wcp-custom-form").length) {
+			if (wp.Uploader !== undefined) {
+				wp.Uploader.queue.on('reset', function () {
+					resetMediaData(1);
+				});
+			}
+			jQuery(document).ajaxComplete(function(ev, jqXHR, settings) {
+				actionName = settings.data;
+				if(actionName.indexOf("action=delete-post&id=") == 0) {
+					resetMediaData(0);
+				}
+			});
+		}
+	});
+
+	function resetMediaData(loadData) {
+		jQuery.ajax({
+			url: wcp_settings.ajax_url,
+			data: "type=" + wcp_settings.post_type + "&action=wcp_get_default_list",
+			method: 'post',
+			success: function (res) {
+				res = jQuery.parseJSON(res);
+				jQuery("#custom-menu > ul#space_0").html(res.data);
+				jQuery(".header-posts .total-count").text(res.total_items);
+				selectedVal = jQuery("#media-attachment-taxonomy-filter").val();
+				if(selectedVal != "all" && loadData == 1) {
+					var wp1 = parent.wp;
+					wp1.media.frame.setState('insert');
+					if (wp1.media.frame.content.get() !== null) {
+						wp1.media.frame.content.get().collection.props.set({ignore: (+new Date())});
+						wp1.media.frame.content.get().options.selection.reset();
+					} else {
+						wp1.media.frame.library.props.set({ignore: (+new Date())});
+					}
+				}
+				if(res.taxonomies.length) {
+					var selectedDD = jQuery("#media-attachment-taxonomy-filter");
+					selectedDD.html("<option value='all'>All Folders</option><option value='unassigned'>(Unassigned)</option>");
+					for(i=0; i<res.taxonomies.length; i++) {
+						selectedDD.append("<option value='"+i+"'>"+res.taxonomies[i].name+" ("+res.taxonomies[i].count+")</option>");
+					}
+					selectedDD.val(selectedVal);
+				}
+			}
+		});
+	}
+
+	function setMediaBoxWidth() {
+		jQuery(".media-frame-content .media-toolbar").width(jQuery(".media-frame-content").width() - 20);
+	}
+
+	setMediaBoxWidth();
+
+	jQuery(window).resize(function(){
+		setMediaBoxWidth();
+	});
+
+	jQuery(document).on("click", ".button.organize-button", function(){
+		jQuery("button.button.media-button.select-mode-toggle-button").trigger("click");
+	});
+
+	function setStickyHeaderForMedia() {
+		if(!jQuery(".media-position").length) {
+			jQuery(".media-frame-content .media-toolbar").before("<div class='media-position'></div>")
+		}
+
+		if(jQuery(".media-position").length) {
+			setMediaBoxWidth();
+
+			thisPosition = jQuery(".media-position").offset().top - jQuery(window).scrollTop();
+			if(thisPosition <= 32) {
+				jQuery(".media-frame-content .media-toolbar").addClass("sticky-media");
+				jQuery(".media-position").height(jQuery(".media-frame-content .media-toolbar").outerHeight());
+			} else {
+				jQuery(".media-frame-content .media-toolbar").removeClass("sticky-media");
+				jQuery(".media-position").height(1);
+			}
+		}
+	}
+
+	jQuery(window).scroll(function(){
+		setStickyHeaderForMedia()
+	});
+} else {
+	function setStickyHeaderForMedia() {}
 }

@@ -1,0 +1,8 @@
+.media-modal-content .attachments-browser .media-toolbar-secondary {
+    max-width: 66%;
+    width: 66%;
+}
+.media-modal-content .media-frame select.attachment-filters {
+    width: auto;
+    max-width: 150px;
+}

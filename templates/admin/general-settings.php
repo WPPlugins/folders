@@ -1,3 +1,6 @@
+<?php
+defined('ABSPATH') or die('Nope, not accessing this');
+?>
 <style>
     span.upgrade-message {
         padding: 5px 10px;
@@ -23,10 +26,11 @@
 </style>
 <div class="wrap">
     <h1><?php _e( 'Folders Settings', WCP_FOLDER ); ?></h1>
-    <form action="options.php" method="post" id="setting-form"><?php
+    <form action="options.php" method="post" id="setting-form">
+        <?php
         settings_fields( 'folders_settings' );
-        do_settings_sections( __FILE__ );
         $options = get_option('folders_settings');
+        do_settings_sections( __FILE__ );
         ?>
         <table class="form-table">
             <?php
@@ -46,7 +50,16 @@
                         </td>
                     </tr>
                 <?php
-                } endforeach; ?>
+                } else { ?>
+                    <tr>
+                        <th>
+                            <label for="folders_<?php echo $post_type->name; ?>" ><?php echo __( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
+                        </th>
+                        <td>
+                            <input type="checkbox" id="folders_<?php echo $post_type->name; ?>" name="folders_settings[]" value="<?php echo $post_type->name; ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
+                        </td>
+                    </tr>
+                <?php } endforeach; ?>
             <tr>
                 <th>
                     <label for="folders_<?php echo $post_type->name; ?>" ><?php echo __( 'Show Folders in Menu:', WCP_FOLDER ); ?></label>

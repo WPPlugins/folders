@@ -1,3 +1,6 @@
+<?php
+defined('ABSPATH') or die('Nope, not accessing this');
+?>
 <link href="<?php echo WCP_FOLDER_URL ?>assets/css/admin-setting.css" type="text/css" rel="stylesheet" />
 <div class="wrap">
     <div class="key-table">

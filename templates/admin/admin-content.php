@@ -1,9 +1,12 @@
+<?php
+defined('ABSPATH') or die('Nope, not accessing this');
+?>
 <style>
     .ui-state-highlight {
         background: transparent;
         border: dashed 1px #0073AA;
-        width:150px;
-        height: 25px !important;
+        width:180px;
+        height: 30px !important;
     }
     <?php
     $string = "";

@@ -1,5 +1,7 @@
 <?php
 
+defined('ABSPATH') or die('Nope, not accessing this');
+
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
 

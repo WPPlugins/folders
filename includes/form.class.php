@@ -1,10 +1,13 @@
 <?php
+
+defined('ABSPATH') or die('Nope, not accessing this');
+
 class WCP_Forms {
     public function __construct() {
         parent::__construct();
     }
 
-    public function get_form_html($option_data = "") {
+    public static function get_form_html($option_data = "") {
         ob_start();
         ?>
         <div class="wcp-custom-form">
