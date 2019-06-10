@@ -54,6 +54,9 @@ defined('ABSPATH') or die('Nope, not accessing this');
                 <div class="header-posts">
                     <a href="javascript:;" class="all-posts"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php echo __("All ".$title, WCP_FOLDER) ?> <span class="total-count"><?php echo $total_posts ?></span></a>
                 </div>
+                <div class="un-categorised-items">
+                    <a href="javascript:;" class="un-categorized-posts"><?php echo __("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo $total_empty ?></span> </a>
+                </div>
                 <div id="custom-menu" class="wcp-custom-menu <?php echo ($status==1)?"active":"" ?>">
                     <!--<div class="wcp-parent" id="title0"><i class="fa fa-folder-o"></i> All Folders</div>-->
                     <ul class='space first-space' id='space_0'>

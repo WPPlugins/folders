@@ -317,6 +317,68 @@ jQuery(document).ready(function(){
 		window.location = wcp_settings.page_url;
 	});
 
+	jQuery(".un-categorised-items").click(function(){
+		window.location = wcp_settings.page_url+"-1";
+	});
+
+	jQuery(".un-categorised-items").livequery(function () {
+		jQuery(this).droppable({
+			accept: ".wcp-move-file, .wcp-move-multiple, .attachments-browser li.attachment",
+			hoverClass: 'wcp-hover-list',
+			classes: {
+				"ui-droppable-active": "ui-state-highlight"
+			},
+			drop: function (event, ui) {
+				folderID = -1;
+				nonce = wcp_settings.nonce;
+				if (ui.draggable.hasClass('wcp-move-multiple')) {
+					if (jQuery(".wp-list-table input:checked").length) {
+						chkStr = "";
+						jQuery(".wp-list-table input:checked").each(function () {
+							chkStr += jQuery(this).val() + ",";
+						});
+						jQuery.ajax({
+							url: wcp_settings.ajax_url,
+							data: "post_id=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_remove_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
+							method: 'post',
+							success: function (res) {
+								window.location.reload();
+							}
+						});
+					}
+				} else if (ui.draggable.hasClass('wcp-move-file')) {
+					postID = ui.draggable[0].attributes['data-id'].nodeValue;
+					jQuery.ajax({
+						url: wcp_settings.ajax_url,
+						data: "post_id=" + postID + "&type=" + wcp_settings.post_type + "&action=wcp_remove_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
+						method: 'post',
+						success: function (res) {
+							window.location.reload();
+						}
+					});
+				} else if (ui.draggable.hasClass('attachment')) {
+					chkStr = ui.draggable[0].attributes['data-id'].nodeValue;
+					if (jQuery(".attachments-browser li.attachment.selected").length > 1) {
+						chkStr = "";
+						jQuery(".attachments-browser li.attachment.selected").each(function () {
+							chkStr += jQuery(this).data("id") + ",";
+						});
+					}
+					jQuery.ajax({
+						url: wcp_settings.ajax_url,
+						data: "post_id=" + chkStr + "&type=" + wcp_settings.post_type + "&action=wcp_remove_post_folder&folder_id=" + folderID + "&nonce=" + nonce,
+						method: 'post',
+						success: function (res) {
+							window.location.reload();
+						}
+					});
+				}
+			}
+		});
+	});
+
+
+
 	//if(wcp_settings.can_manage_folder == "1") {
 		jQuery(".tree-structure .folder-item").livequery(function () {
 			jQuery(this).droppable({
@@ -974,6 +1036,7 @@ if(wcp_settings.post_type == "attachment") {
 				res = jQuery.parseJSON(res);
 				jQuery("#custom-menu > ul#space_0").html(res.data);
 				jQuery(".header-posts .total-count").text(res.total_items);
+				jQuery(".un-categorised-items .total-count").text(res.empty_items);
 				selectedVal = jQuery("#media-attachment-taxonomy-filter").val();
 				if(selectedVal != "all" && loadData == 1) {
 					var wp1 = parent.wp;

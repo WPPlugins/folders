@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.2
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a FREE WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -23,6 +23,9 @@ There are several ways professionals are using the Folders file manager plugin t
 * Mark certain folders as important to quickly find the content you need for your WordPress projects and tasks. No worries of your content getting lost in a sea of directories!
 
 <strong>Note:</strong> adding a page/post/image into a folder will not change its URL.
+
+= Live Demo =
+A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 = So How Does it Work? =
 
@@ -47,6 +50,7 @@ E-Commerce businesses: Quickly upload new products and descriptions and then pla
 * Drag and drop folders, change order, and hierarchy
 * Bulk select images and media files and drag them to any folder
 * Rename folders
+* Monitor all the unassigned media library files, posts, pages, and custom posts so you can organize them easily to your folders
 * Sticky toolbar for the media library so you can navigate and organize your folders with ease
 * Add stars to important directories
 * Simultaneously assign and organize media, pages, posts, templates and custom posts while adding them to directories
@@ -107,7 +111,13 @@ Your Folders plugin and all your settings will continue to work as before; howev
 = How do I activate my pro plan? =
 Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installation-guide/" target="_blank" title="WordPress installation guide">pro installation guide</a>.
 
+= Is there a live demo for Folders=
+A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
+
 == Changelog ==
+
+= 2.1.2 =
+* Now you can see all the unassinged media folder files, pages, posts and custom posts
 
 = 2.1.1 =
 * Some exciting updates including: select relevant folders when you add media, keep your media library toolbar sticky when you organize you media, we support custom posts now, security fixes, bug fixes and more!

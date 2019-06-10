@@ -55,6 +55,9 @@ class WCP_Folders
         /* Update Parent Data */
         add_action('wp_ajax_wcp_change_multiple_post_folder', array($this, 'wcp_change_multiple_post_folder'));
 
+        /* Update Parent Data */
+        add_action('wp_ajax_wcp_remove_post_folder', array($this, 'wcp_remove_post_folder'));
+
         /* Update width Data */
         add_action('wp_ajax_wcp_change_post_width', array($this, 'wcp_change_post_width'));
 
@@ -81,12 +84,59 @@ class WCP_Folders
         add_action('wp_enqueue_media', array($this, 'output_backbone_view_filters'));
         add_filter('ajax_query_attachments_args', array($this, 'filter_attachments_grid'));
         add_filter('add_attachment', array($this, 'save_media_terms'));
+
+        /* to filter un assigned items*/
+        add_filter('pre_get_posts', array($this, 'filter_record_list'));
+    }
+
+    public function wcp_remove_post_folder() {
+        $response = array();
+        $response['status'] = 0;
+        $response['error'] = 0;
+        $response['data'] = array();
+        $response['message'] = "";
+        $postData = $_POST;
+        $errorCounter = 0;
+        if (!isset($postData['post_id']) || empty($postData['post_id'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if (!isset($postData['type']) || empty($postData['type'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_nonce_'.$postData['type'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        }
+        if ($errorCounter == 0) {
+            $type = self::sanitize_options($postData['type']);
+            $post_id = self::sanitize_options($postData['post_id']);
+
+            $post_id = explode(",", $post_id);
+
+            $taxonomy = self::get_custom_post_type($type);
+
+            foreach($post_id as $id) {
+                if(!empty($id) && is_numeric($id) && $id > 0) {
+                    wp_delete_object_term_relationships($id, $taxonomy);
+                }
+            }
+
+            $response['status'] = 1;
+        }
+        echo json_encode($response);
+        die;
+//        wp_delete_object_term_relationships
     }
 
     public function wcp_get_default_list() {
         $post_type = 'attachment';
 
         $total_posts = wp_count_posts($post_type)->inherit;;
+
+        $empty_items = self::get_total_empty_posts('attachment');
 
         $post_type = self::get_custom_post_type($post_type);
         $terms_data = WCP_Tree::get_full_tree_data($post_type);
@@ -96,7 +146,8 @@ class WCP_Folders
             'status' => 1,
             'data' => $terms_data,
             'total_items' => $total_posts,
-            'taxonomies' => $taxonomies
+            'taxonomies' => $taxonomies,
+            'empty_items' => $empty_items
         );
         echo json_encode($response);
         die;
@@ -138,6 +189,45 @@ class WCP_Folders
         );
         $args = apply_filters( 'media_library_organizer_media_filter_attachments_grid', $args );
         return $args;
+    }
+
+    public function filter_record_list($query) {
+        global $typenow;
+
+        if($typenow == "attachment") {
+            return;
+        }
+
+        if(!self::is_for_this_post_type($typenow)) {
+            return $query;
+        }
+
+        $taxonomy = self::get_custom_post_type($typenow);
+
+        if ( ! isset( $query->query['post_type'] ) ) {
+            return $query;
+        }
+
+        if ( ! isset( $_REQUEST[$taxonomy] ) ) {
+            return $query;
+        }
+
+        $term = sanitize_text_field( $_REQUEST[$taxonomy] );
+        if ( $term != "-1" ) {
+            return $query;
+        }
+
+        unset( $query->query_vars[$taxonomy] );
+
+        $tax_query = array(
+            'taxonomy'  => $taxonomy,
+            'operator'  => 'NOT EXISTS',
+        );
+
+        $query->set( 'tax_query', array( $tax_query ) );
+        $query->tax_query = new WP_Tax_Query( array( $tax_query ) );
+
+        return $query;
     }
 
     public function output_backbone_view_filters() {
@@ -1216,6 +1306,8 @@ class WCP_Folders
 
             $total_posts = self::get_total_posts($typenow);
 
+            $total_empty = self::get_total_empty_posts($typenow);
+
             $folder_type = self::get_custom_post_type($typenow);
             $terms_data = WCP_Tree::get_full_tree_data($folder_type);
             $terms_html = WCP_Tree::get_option_data_for_select($folder_type);
@@ -1242,6 +1334,28 @@ class WCP_Folders
         } else {
             return wp_count_posts($post_type)->publish + wp_count_posts($post_type)->draft + wp_count_posts($post_type)->future + wp_count_posts($post_type)->private;
         }
+    }
+
+    public function get_total_empty_posts($post_type = "")
+    {
+        $taxonomy = self::get_custom_post_type($post_type);
+        $args = array(
+            'posts_per_page' => -1,
+            'post_type' => $post_type,
+            'post_status' => 'inherit'
+        );
+        if ($post_type != "attachment") {
+            $args['post_status'] = array('publish', 'draft', 'future', 'private');
+        }
+        $args['tax_query'] = array(
+            array(
+                'taxonomy'  => $taxonomy,
+                'operator'  => 'NOT EXISTS',
+            ),
+        );
+        $result = get_posts($args);
+
+        return (count($result));
     }
 
     public function autoload()

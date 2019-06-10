@@ -12,7 +12,7 @@
                 };
             });
             filters.all = {
-                text: 'All Folders',
+                text: 'Select a folder >>',
                 props: {
                     'media_folder': ''
                 },

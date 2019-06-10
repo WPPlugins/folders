@@ -327,7 +327,7 @@ a#expand-collapse-list.all-open span:before {
     display: inline-block;
     vertical-align: top;
 }
-.header-posts a {
+.header-posts a, .un-categorised-items a {
     color: #444444;
     padding: 7px;
     border-radius: 3px;
@@ -336,7 +336,7 @@ a#expand-collapse-list.all-open span:before {
     font-size: 14px;
     line-height: 18px;
 }
-.header-posts a:hover {
+.header-posts a:hover, .un-categorised-items:hover {
     background: #dfdfdf;
 }
 span.total-count {
@@ -518,6 +518,17 @@ span.wcp-item {
     color: #fff;
     border: solid 1px #fff;
     position: relative;
+}
+.wcp-hover-list {
+    background: #008ec2 !important;
+    color: #fff;
+    position: relative;
+}
+.wcp-hover-list a {
+    color: #fff;
+}
+.wcp-hover-list span.total-count {
+    color: #000;
 }
 .tree-structure .folder-view {
     display: block;

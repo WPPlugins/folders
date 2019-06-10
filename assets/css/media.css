@@ -4,5 +4,17 @@
 }
 .media-modal-content .media-frame select.attachment-filters {
     width: auto;
-    max-width: 150px;
+    max-width: 135px;
+}
+#media-attachment-taxonomy-filter {
+    border: solid 1px #FF5983;
+    color: #FF5983;
+    font-weight: bold;
+}
+#media-attachment-taxonomy-filter option {
+    color: #000000;
+}
+#media-attachment-taxonomy-filter option:first-child {
+    color: #FF5983;
+    font-weight: bold;
 }
