@@ -62,6 +62,10 @@ class WCP_Folders
         add_action('wp_ajax_wcp_change_post_width', array($this, 'wcp_change_post_width'));
 
         /* Update width Data */
+        add_action('wp_ajax_wcp_change_folder_display_status', array($this, 'wcp_change_folder_display_status'));
+
+
+        /* Update width Data */
         add_action('wp_ajax_wcp_change_all_status', array($this, 'wcp_change_all_status'));
 
         self::$folders = 10;
@@ -629,6 +633,49 @@ class WCP_Folders
                     update_term_meta($folder, "is_active", $status);
                 }
             }
+            $response['status'] = 1;
+        }
+        echo json_encode($response);
+        die;
+    }
+
+    public function wcp_change_folder_display_status()
+    {
+        $response = array();
+        $response['status'] = 0;
+        $response['error'] = 0;
+        $response['data'] = array();
+        $response['message'] = "";
+        $postData = $_POST;
+        $errorCounter = 0;
+        if (!isset($postData['status']) || empty($postData['status'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if (!isset($postData['type']) || empty($postData['type'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
+            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
+            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $errorCounter++;
+        } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
+            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $errorCounter++;
+        } else {
+            $type = self::sanitize_options($postData['type']);
+            $nonce = self::sanitize_options($postData['nonce']);
+            if(!wp_verify_nonce($nonce, 'wcp_folder_nonce_'.$type)) {
+                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $errorCounter++;
+            }
+        }
+        if ($errorCounter == 0) {
+            $type = self::sanitize_options($postData['type']);
+            $width = self::sanitize_options($postData['status']);
+            $optionName = "wcp_dynamic_display_status_" . $type;
+            update_option($optionName, $width);
             $response['status'] = 1;
         }
         echo json_encode($response);
@@ -1583,15 +1630,25 @@ class WCP_Folders
             global $typenow;
             $width = get_option("wcp_dynamic_width_for_" . $typenow);
             $width = esc_attr($width);
-            if (!empty($width) && is_numeric($width)) {
-                $css .= ".wcp-content{width:{$width}px}";
-                if ( function_exists( 'is_rtl' ) && is_rtl() ) {
-                    $css .= "html[dir='rtl']  body.wp-admin #wpcontent {padding-right:" . ($width + 20) . "px}";
+            $display_status = "wcp_dynamic_display_status_" . $typenow;
+            $display_status = get_option($display_status);
+            if($display_status != "hide") {
+                if (!empty($width) && is_numeric($width)) {
+                    $css .= ".wcp-content{width:{$width}px}";
+                    if (function_exists('is_rtl') && is_rtl()) {
+                        $css .= "html[dir='rtl']  body.wp-admin #wpcontent {padding-right:" . ($width + 20) . "px}";
+                        $css .= "html[dir='rtl'] body.wp-admin #wpcontent {padding-left:0px}";
+                    } else {
+                        $css .= "body.wp-admin #wpcontent {padding-left:" . ($width + 20) . "px}";
+                    }
+                }
+            } else {
+                if (function_exists('is_rtl') && is_rtl()) {
+                    $css .= "html[dir='rtl']  body.wp-admin #wpcontent {padding-right:20px}";
                     $css .= "html[dir='rtl'] body.wp-admin #wpcontent {padding-left:0px}";
                 } else {
-                    $css .= "body.wp-admin #wpcontent {padding-left:" . ($width + 20) . "px}";
+                    $css .= "body.wp-admin #wpcontent {padding-left:20px}";
                 }
-
             }
         }
         wp_add_inline_style('wcp-css-handle', $css);
@@ -1689,6 +1746,8 @@ class WCP_Folders
             }
 
             $can_manage_folder = current_user_can("manage_categories")?1:0;
+            $width = get_option("wcp_dynamic_width_for_" . $typenow);
+            $width = empty($width)||!is_numeric($width)?310:$width;
             wp_localize_script('wcp-folders-custom', 'wcp_settings', array(
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'post_type' => $typenow,
@@ -1699,7 +1758,8 @@ class WCP_Folders
                 'register_url' => $register_url,
                 'isRTL' => $is_rtl,
                 'nonce' => wp_create_nonce('wcp_folder_nonce_'.$typenow),
-                'can_manage_folder' => $can_manage_folder
+                'can_manage_folder' => $can_manage_folder,
+                'folder_width' => $width
             ));
 
             wp_enqueue_script('wcp-folders-alert');

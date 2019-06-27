@@ -18,7 +18,7 @@ defined('ABSPATH') or die('Nope, not accessing this');
                                     </div>
                                     <div class="rpt_price rpt_price_0">$19</div>
                                     <div class="rpt_description rpt_description_0">
-                                        <?php _e('Per year. Renewals for 50% off', WCP_FOLDER); ?>
+                                        <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
                                 </div>
@@ -47,7 +47,7 @@ defined('ABSPATH') or die('Nope, not accessing this');
                                     </div>
                                     <div class="rpt_price rpt_price_1">$39</div>
                                     <div class="rpt_description rpt_description_0">
-                                        <?php _e('Per year. Renewals for 50% off', WCP_FOLDER); ?>
+                                        <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
                                 </div>
@@ -78,7 +78,7 @@ defined('ABSPATH') or die('Nope, not accessing this');
                                     </div>
                                     <div class="rpt_price rpt_price_2">$79</div>
                                     <div class="rpt_description rpt_description_0">
-                                        <?php _e('Per year. Renewals for 50% off', WCP_FOLDER); ?>
+                                        <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
                                 </div>

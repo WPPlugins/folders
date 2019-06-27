@@ -122,6 +122,9 @@ li.active > span > i.fa-folder:before {
     box-sizing: border-box;
     z-index: 1;
     direction: ltr;
+    transition: all 0.15s linear;
+    -webkit-transition: all 0.15s linear;
+    -moz-transition: all 0.15s linear;
 }
 html[dir="rtl"] .wcp-content {
     left: auto;
@@ -129,6 +132,9 @@ html[dir="rtl"] .wcp-content {
 }
 body.wp-admin #wpcontent {
     padding-left: 310px;
+    transition: all 0.15s linear;
+    -webkit-transition: all 0.15s linear;
+    -moz-transition: all 0.15s linear;
 }
 html[dir="rtl"] body.wp-admin #wpcontent {
     padding-left: 0px;
@@ -800,6 +806,45 @@ span.upgrade-message a.pink, span.upgrade-message span.pink {
     cursor: no-drop;
     pointer-events: none;
 }
+.wcp-hide-show-buttons {
+    position: absolute;
+    top: 25px;
+    right: -20px;
+}
+.wcp-hide-show-buttons .toggle-buttons {
+    background: #f51366;
+    color: #fff;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    float: left;
+    -webkit-border-top-right-radius: 50%;
+    -webkit-border-bottom-right-radius: 50%;
+    -moz-border-radius-topright: 50%;
+    -moz-border-radius-bottomright: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
+    display: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+.wcp-hide-show-buttons .toggle-buttons:hover {
+    background: #bc0f50;
+}
+.hide-folders-area .wcp-content {
+    width: 0px !important;
+}
+.hide-folders-area .wcp-container {
+    display: none;
+}
+
+.wcp-hide-show-buttons .toggle-buttons.active {
+    display: block;
+}
+#wcp-content.no-transition .wcp-container {
+    display: none;
+}
 button.button.organize-button {
     vertical-align: middle;
     text-decoration: none;
@@ -859,9 +904,19 @@ button.button.organize-button:hover, button.button.organize-button:focus {
         padding-bottom: 100px;
         top: 0;
         right: 0;
+        display: block;
     }
     .ui-resizable-handle.ui-resizable-e {
         display: none !important;
+    }
+    .hide-folders-area .wcp-container {
+        display: block;
+    }
+    .wcp-hide-show-buttons {
+        display: none;
+    }
+    .hide-folders-area .wcp-content {
+        width: 100% !important;
     }
     body.wp-admin #wpcontent {
         padding: 0 !important;

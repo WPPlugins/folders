@@ -7,6 +7,7 @@ var totalFolders = -1;
 var isKeyActive = 0;
 var folderLimitation = 10;
 
+
 var listFolderString = "<li class='grid-view' data-id='__folder_id__' id='folder___folder_id__'>" +
 	"<div class='folder-item is-folder' data-id='__folder_id__'>" +
 	"<a title='__folder_name__' id='folder_view___folder_id__'" +
@@ -166,6 +167,8 @@ function add_menu_to_list() {
 }
 
 jQuery(document).ready(function(){
+
+	wcp_settings.folder_width = parseInt(wcp_settings.folder_width);
 
 	if(wcp_settings.can_manage_folder == "0") {
 		jQuery(".wcp-custom-form a:not(.pink)").addClass("button-disabled");
@@ -378,6 +381,44 @@ jQuery(document).ready(function(){
 	});
 
 
+	jQuery(".wcp-hide-show-buttons .toggle-buttons").click(function(){
+		var folderStatus = "show";
+		if(jQuery(this).hasClass("hide-folders")) {
+			folderStatus = "hide";
+		}
+		jQuery(".wcp-hide-show-buttons .toggle-buttons").toggleClass("active");
+		nonce = wcp_settings.nonce;
+		if(folderStatus == "show") {
+			jQuery("#wcp-content").addClass("no-transition");
+			jQuery("#wcp-content").removeClass("hide-folders-area");
+			if(wcp_settings.isRTL == "1") {
+				jQuery("#wpcontent").css("padding-right", (wcp_settings.folder_width + 20) + "px");
+				jQuery("#wpcontent").css("padding-left", "0px");
+			} else {
+				jQuery("#wpcontent").css("padding-left", (wcp_settings.folder_width + 20) + "px");
+			}
+			setTimeout(function(){
+				jQuery("#wcp-content").removeClass("no-transition");
+			}, 250);
+		} else {
+			jQuery("#wcp-content").addClass("hide-folders-area");
+			if(wcp_settings.isRTL == "1") {
+				jQuery("#wpcontent").css("padding-right", "20px");
+				jQuery("#wpcontent").css("padding-left", "0px");
+			} else {
+				jQuery("#wpcontent").css("padding-left", "20px");
+			}
+		}
+
+		jQuery.ajax({
+			url: wcp_settings.ajax_url,
+			data: "type=" + wcp_settings.post_type + "&action=wcp_change_folder_display_status&status=" + folderStatus +"&nonce="+nonce,
+			method: 'post',
+			success: function (res) {
+				setStickyHeaderForMedia();
+			}
+		});
+	});
 
 	//if(wcp_settings.can_manage_folder == "1") {
 		jQuery(".tree-structure .folder-item").livequery(function () {
@@ -505,6 +546,7 @@ jQuery(document).ready(function(){
 		},
 		stop: function( e, ui ) {
 			nonce = wcp_settings.nonce;
+			wcp_settings.folder_width = ui.size.width;
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
 				data: "type=" + wcp_settings.post_type + "&action=wcp_change_post_width&width=" + ui.size.width+"&nonce="+nonce,
