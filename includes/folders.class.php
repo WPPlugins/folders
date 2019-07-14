@@ -765,10 +765,23 @@ class WCP_Folders
             $folderID = self::sanitize_options($postData['folder_id']);
             $type = self::sanitize_options($postData['type']);
             $postArray = explode(",", $postID);
+            $status = 0;
+            if(isset($postData['status'])) {
+                $status = self::sanitize_options($postData['status']);
+            }
+            $status = true;
+
+            $taxonomy = "";
+            if(isset($postData['taxonomy'])) {
+                $taxonomy = self::sanitize_options($postData['taxonomy']);
+            }
             if (is_array($postArray)) {
                 foreach ($postArray as $post) {
                     $post_type = self::get_custom_post_type($type);
-                    wp_set_post_terms($post, $folderID, $post_type, false);
+                    if(!empty($taxonomy)) {
+                        wp_remove_object_terms($post, $taxonomy, $post_type);
+                    }
+                    wp_set_post_terms($post, $folderID, $post_type, $status);
                 }
             }
             $response['status'] = 1;
@@ -816,13 +829,24 @@ class WCP_Folders
             $folderID = self::sanitize_options($postData['folder_id']);
             $type = self::sanitize_options($postData['type']);
             $folder_post_type = self::get_custom_post_type($type);
+            $status = 0;
+            if(isset($postData['status'])) {
+                $status = self::sanitize_options($postData['status']);
+            }
+            $status = ($status == 1)?true:false;
+            $taxonomy = "";
+            if(isset($postData['taxonomy'])) {
+                $taxonomy = self::sanitize_options($postData['taxonomy']);
+            }
             $terms = get_the_terms($postID, $folder_post_type);
             if (!empty($terms)) {
                 foreach ($terms as $term) {
-                    wp_remove_object_terms($postID, $term->term_id, $folder_post_type);
+                       if(!empty($taxonomy) && ($term->term_id == $taxonomy || $term->slug == $taxonomy)) {
+                        wp_remove_object_terms($postID, $term->term_id, $folder_post_type);
+                    }
                 }
             }
-            wp_set_post_terms($postID, $folderID, $folder_post_type);
+            wp_set_post_terms($postID, $folderID, $folder_post_type, true);
             $response['status'] = 1;
         }
         echo json_encode($response);
@@ -1748,6 +1772,14 @@ class WCP_Folders
             $can_manage_folder = current_user_can("manage_categories")?1:0;
             $width = get_option("wcp_dynamic_width_for_" . $typenow);
             $width = empty($width)||!is_numeric($width)?310:$width;
+            $post_type = self::get_custom_post_type($typenow);
+            $taxonomy_status = 0;
+            $selected_taxonomy = "";
+            if(!isset($_GET[$post_type]) || empty($_GET[$post_type])) {
+                $taxonomy_status = 1;
+            } else if(isset($_GET[$post_type]) && !empty($_GET[$post_type])) {
+                $selected_taxonomy = $_GET[$post_type];
+            }
             wp_localize_script('wcp-folders-custom', 'wcp_settings', array(
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'post_type' => $typenow,
@@ -1759,7 +1791,9 @@ class WCP_Folders
                 'isRTL' => $is_rtl,
                 'nonce' => wp_create_nonce('wcp_folder_nonce_'.$typenow),
                 'can_manage_folder' => $can_manage_folder,
-                'folder_width' => $width
+                'folder_width' => $width,
+                'taxonomy_status' => $taxonomy_status,
+                'selected_taxonomy' => $selected_taxonomy
             ));
 
             wp_enqueue_script('wcp-folders-alert');
@@ -1869,8 +1903,13 @@ class WCP_Folders
     function wcp_manage_columns_head($defaults, $d = "")
     {
         global $typenow;
+        $type = $typenow;
+        if(isset($_REQUEST['action']) && $_REQUEST['action'] == 'inline-save') {
+            $type = self::sanitize_options($_REQUEST['post_type']);
+        }
+
         $options = get_option("folders_settings");
-        if (is_array($options) && in_array($typenow, $options)) {
+        if (is_array($options) && in_array($type, $options)) {
             $columns = array(
                     'wcp_move' => '<div class="wcp-move-multiple wcp-col" title="' . __('Move selected items', WCP_FOLDER) . '"><span class="dashicons dashicons-move"></span><div class="wcp-items"></div></div>',
                 ) + $defaults;
@@ -1882,8 +1921,13 @@ class WCP_Folders
     function wcp_manage_columns_content($column_name, $post_ID)
     {
         global $typenow;
+        $type = $typenow;
+        if(isset($_REQUEST['action']) && $_REQUEST['action'] == 'inline-save') {
+            $type = self::sanitize_options($_REQUEST['post_type']);
+        }
+
         $options = get_option("folders_settings");
-        if (is_array($options) && in_array($typenow, $options)) {
+        if (is_array($options) && in_array($type, $options)) {
             if ($column_name == 'wcp_move') {
                 $title = get_the_title();
                 if (strlen($title) > 20) {

@@ -1,9 +1,9 @@
-﻿=== Folders - Organize Pages, Posts and Media Library Folders with Drag and Drop ===
+﻿=== Folders - Organize Media Library Folders, Pages, Posts And Media Categories with Drag & Drop ===
 Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.2
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a FREE WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -11,6 +11,8 @@ Folders is a FREE WordPress plugin that will help you quickly organize and manag
 == Description ==
 
 Folders is a WordPress plugin that enables users to quickly organize all of their Pages, Posts and Media files in folders. You can easily drag and drop items into directories and change the folders tree view (hierarchy) as you wish. Need more than 10 folders? Check out <a href="https://premio.io/downloads/folders" target="_blank" title="Folders pro plans"><strong>Folders Pro Plans</strong></a>.
+
+[youtube  https://www.youtube.com/watch?v=FNtjAGQyB8U]
 
 = How Folders Plugin Can Help You =
 
@@ -40,6 +42,12 @@ Web developers: Design websites in an organized fashion by uploading graphics, a
 
 
 E-Commerce businesses: Quickly upload new products and descriptions and then place them in folders organized by categories. For example, shoes, dresses, suits, and under garments. 
+
+Photographers: As a photographer, you may take hundreds of photos per month and many media categories. If you're uploading them to your website, then things can get pretty hectic. Use folders to organize your photographs into media library folders by type, such as people, animals, nature, environment, real estate, weddings, and so on.
+
+Publishers: You have a lot of content to manage, edit, and publish. Wouldn't it be nice to have a way to organize it all? With Folders, you can organize every piece of content and media used in each piece into neat posts folders, pages folders, and media categories based on the media type, date, topic, and so on.
+
+Digital Agencies: You're creating all sorts of content for your clients daily - ads, blog posts, social media content, videos, media categories, and all kind of wordpress media library files. Now, you can easily organize it all by file type, topic, campaign, or other categories using the Folders plugin.
 
 = FOLDERS PLUGIN FEATURES: =
 
@@ -76,9 +84,11 @@ Download this plugin today for free and get 10 folders to organize your WP conte
 
 == Screenshots ==
 
-1. WordPress Media Folders
-2. WordPress Pages Folders
-3. WordPress Posts Folders
+1. Organize WordPress media library folders
+2. Organize WordPress pages folders
+3. Organize WordPress posts folders
+4. Check out the Folders plugin in action with the media library
+5. Organize posts, pages, and custom posts with ease
 
 == Installation ==
 
@@ -116,6 +126,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 2.1.4 =
+* Move one media file/post/page/custom post to more than one folder + quick edit bug fix :)
 
 = 2.1.3 =
 * You can now minimize the folders section if you need that extra space :)
