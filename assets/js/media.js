@@ -91,3 +91,36 @@
         }())
     });
 })(jQuery, _);
+
+var selectedFolderMediaId = -1;
+
+jQuery(document).on("change", ".folder_for_media", function(){
+    selectedFolderMediaId = $(this).val();
+});
+
+
+var wp = window.wp;
+//Upload on page Media Library (upload.php)
+if (typeof wp !== 'undefined' && typeof wp.Uploader === 'function') {
+    jQuery.extend(wp.Uploader.prototype, {
+        progress: function () {
+        },
+        init: function () {
+            if (this.uploader) {
+                this.uploader.bind('FileFiltered', function (up, file) {
+                });
+                this.uploader.bind('BeforeUpload', function (uploader, file) {
+                    var folder_id = selectedFolderMediaId;
+                    var params = uploader.settings.multipart_params;
+                    folder_id = parseInt(folder_id);
+                    if (folder_id > 0) {
+                        params.folder_for_media = folder_id;
+                    }
+                });
+                this.uploader.bind('UploadComplete', function (up, files) {
+                    selectedFolderMediaId = -1;
+                });
+            }
+        }
+    });
+}

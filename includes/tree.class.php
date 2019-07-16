@@ -81,7 +81,7 @@ class WCP_Tree {
         return $string;
     }
 
-    public static function get_folder_option_data($post_type, $parent = 0, $space) {
+    public static function get_folder_option_data($post_type, $parent = 0, $space = "") {
         $terms = get_terms( $post_type, array(
             'hide_empty' => false,
             'parent'   => $parent,
@@ -94,10 +94,14 @@ class WCP_Tree {
             ]]
         ) );
 
+        $selected_term = get_option("selected_" . $post_type . "_folder");
+
+
         $string = "";
         if(!empty($terms)) {
             foreach($terms as $term) {
-                $string .= "<option value='{$term->term_id}'>{$space}{$term->name}</option>";
+                $selected = ($selected_term == $term->term_id)?"selected":"";
+                $string .= "<option {$selected} value='{$term->term_id}'>{$space}{$term->name}</option>";
                 $string .= self::get_folder_option_data($post_type, $term->term_id, $space."&nbsp&nbsp");
             }
         }

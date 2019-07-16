@@ -254,6 +254,9 @@ button#wcp-save-folder {
     background: #dfdfdf;
     cursor: pointer;
 }
+body.no-hover-css .wcp-container .route .title:hover {
+    background: transparent;
+}
 .add-new-folder {
     text-decoration: none;
     display: block;
@@ -513,6 +516,18 @@ td.wcp_move.column-wcp_move {
 .ui-draggable-dragging {
     z-index: 1051 !important;
 }
+
+.wcp-hover-list {
+    background: #008ec2 !important;
+    color: #fff;
+    position: relative;
+}
+.wcp-hover-list a {
+    color: #fff;
+}
+.wcp-hover-list span.total-count {
+    color: #000;
+}
 span.wcp-item {
     display: none;
 }
@@ -524,17 +539,6 @@ span.wcp-item {
     color: #fff;
     border: solid 1px #fff;
     position: relative;
-}
-.wcp-hover-list {
-    background: #008ec2 !important;
-    color: #fff;
-    position: relative;
-}
-.wcp-hover-list a {
-    color: #fff;
-}
-.wcp-hover-list span.total-count {
-    color: #000;
 }
 .tree-structure .folder-view {
     display: block;
@@ -864,6 +868,68 @@ button.button.organize-button:hover, button.button.organize-button:focus {
     background: #bc0f50;
     color: #ffffff;
     border: solid 1px #bc0f50;
+}
+.tree-structure-content ul {
+    margin: 0;
+    padding: 0;
+}
+.tree-structure-content {
+    padding: 10px 20px 10px;
+    background: #fff;
+    margin: 10px 0 15px;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border: solid 1px #cccccc;
+}
+.tree-structure-content .tree-structure {
+    height: 55px;
+    overflow: hidden;
+    transition: 0.1s;
+    -webkit-transition: 0.1s;
+    -moz-transition: 0.1s;
+}
+.tree-structure-content.active .tree-structure {
+    height: auto;
+}
+.folders-toggle-button {
+    height: 15px;
+    text-align: center;
+    position: relative;
+}
+.folders-toggle-button span {
+    background: #F51366;
+    color: #fff;
+    height: 20px;
+    width: 30px;
+    text-align: center;
+    display: block;
+    margin: 0 auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    cursor: pointer;
+    font-family: dashicons;
+    font-size: 20px;
+    line-height: 20px;
+}
+.folders-toggle-button span:after {
+    content: "\f347";
+}
+.tree-structure-content.active .folders-toggle-button span:after {
+    content: "\f343";
+}
+span.media-info-message {
+    vertical-align: middle;
+    line-height: 50px;
+    font-weight: bold;
+    color: #f51366;
+    padding: 0 0 0 20px;
+    display: none !important;;
+}
+span.media-info-message.active {
+    display: inline-block !important;
 }
 @media screen and (max-width: 1300px) {
     .tree-structure li {

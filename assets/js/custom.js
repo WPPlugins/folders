@@ -291,16 +291,17 @@ jQuery(document).ready(function(){
 				selectedItems = (selectedItems == 0 || selectedItems == 1) ? "1 Item" : selectedItems + " Items";
 				return jQuery("<div class='selected-items'><span class='total-post-count'>" + selectedItems + " Selected</span></div>");
 			},
-			start: function (event, ui) {
-
+			start: function( event, ui){
+				jQuery("body").addClass("no-hover-css");
 			},
 			cursor: "move",
 			cursorAt: {
 				left: 0,
 				top: 0
 			},
-			stop: function (event, ui) {
+			stop: function( event, ui ) {
 				jQuery(".selected-items").remove();
+				jQuery("body").removeClass("no-hover-css");
 			}
 		});
 		jQuery(this).draggable("disable");
@@ -567,9 +568,11 @@ jQuery(document).ready(function(){
 			cursor: "move",
 			start: function( event, ui){
 				jQuery(this).closest("td").addClass("wcp-draggable");
+				jQuery("body").addClass("no-hover-css");
 			},
 			stop: function( event, ui ) {
 				jQuery(this).closest("td").removeClass("wcp-draggable");
+				jQuery("body").removeClass("no-hover-css");
 			}
 		});
 	});
@@ -579,7 +582,13 @@ jQuery(document).ready(function(){
 		revert: "invalid",
 		containment: "document",
 		helper: "clone",
-		cursor: "move"
+		cursor: "move",
+		start: function( event, ui){
+			jQuery("body").addClass("no-hover-css");
+		},
+		stop: function( event, ui ) {
+			jQuery("body").removeClass("no-hover-css");
+		}
 	});
 
 	jQuery("h3.title").livequery(function(){
@@ -1047,15 +1056,12 @@ function calcWidth(obj){
 
 }
 
-
 /* code for sticky menu for media screen*/
 
 if(wcp_settings.post_type == "attachment") {
-
-
-
 	jQuery(window).load(function() {
 		jQuery("button.button.media-button.select-mode-toggle-button").after("<button class='button organize-button'>Organize</button>");
+		jQuery(".media-toolbar-secondary").append("<span class='media-info-message'>Drag and drop your media files to the relevant folders</span>");
 		if(jQuery(".wcp-custom-form").length) {
 			if (wp.Uploader !== undefined) {
 				wp.Uploader.queue.on('reset', function () {
@@ -1069,6 +1075,24 @@ if(wcp_settings.post_type == "attachment") {
 				}
 			});
 		}
+		setTimeout(function(){
+			docReferrar = document.referrer;
+			if(docReferrar.indexOf("wp-admin/upload.php") != -1) {
+				mediaMode = getCookie("media-select-mode");
+				if (mediaMode === "on") {
+					jQuery("button.button.media-button.select-mode-toggle-button").trigger("click");
+					jQuery(".attachments-browser li.attachment").draggable("enable");
+
+					if (jQuery(".media-frame").hasClass("mode-select")) {
+						jQuery(".media-info-message").addClass("active");
+					} else {
+						jQuery(".media-info-message").removeClass("active");
+					}
+				}
+			} else {
+				eraseCookie("media-select-mode");
+			}
+		}, 1000)
 	});
 
 	function resetMediaData(loadData) {
@@ -1114,9 +1138,61 @@ if(wcp_settings.post_type == "attachment") {
 		setMediaBoxWidth();
 	});
 
-	jQuery(document).on("click", ".button.organize-button", function(){
-		jQuery("button.button.media-button.select-mode-toggle-button").trigger("click");
+	jQuery(document).ready(function(){
+
 	});
+
+	jQuery(document).on("click", ".button.organize-button", function(){
+		if(!jQuery(".media-frame").hasClass("mode-select")) {
+			setCookie("media-select-mode", "on", 7);
+		} else {
+			eraseCookie("media-select-mode");
+		}
+		jQuery("button.button.media-button.select-mode-toggle-button").trigger("click");
+		if(jQuery(".media-frame").hasClass("mode-select")) {
+			jQuery(".media-info-message").addClass("active");
+		} else {
+			jQuery(".media-info-message").removeClass("active");
+		}
+	});
+
+	jQuery(document).on("click", ".select-mode-toggle-button", function(){
+		setTimeout(function() {
+			if(!jQuery(".media-frame").hasClass("mode-select")) {
+				setCookie("media-select-mode", "off", -1);
+			}
+			if(jQuery(".media-frame").hasClass("mode-select")) {
+				jQuery(".media-info-message").addClass("active");
+			} else {
+				jQuery(".media-info-message").removeClass("active");
+			}
+		}, 10);
+	});
+
+	function setCookie(name,value,days) {
+		var expires = "";
+		if (days) {
+			var date = new Date();
+			date.setTime(date.getTime() + (days*24*60*60*1000));
+			expires = "; expires=" + date.toUTCString();
+		}
+		document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+	}
+	function getCookie(name) {
+		var nameEQ = name + "=";
+		var ca = document.cookie.split(';');
+		for(var i=0;i < ca.length;i++) {
+			var c = ca[i];
+			while (c.charAt(0)==' ') c = c.substring(1,c.length);
+			if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+		}
+		return null;
+	}
+
+
+	function eraseCookie(name) {
+		document.cookie = name+'=; Max-Age=-99999999;';
+	}
 
 	function setStickyHeaderForMedia() {
 		if(!jQuery(".media-position").length) {
