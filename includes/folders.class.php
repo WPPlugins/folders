@@ -1380,7 +1380,7 @@ class WCP_Folders
                 }
             } else {
                 $response['error'] = 1;
-                $response['message'] = __("Folder name already exists", WCP_FOLDER);
+                $response['message'] = __("Folder name is already exists", WCP_FOLDER);
             }
         } else {
             $response['error'] = 1;
@@ -1977,8 +1977,8 @@ class WCP_Folders
 
         foreach ($options as $option) {
             if ($option != "post" && $option != "page" && $option != "attachment") {
-                add_filter('manage_media_columns', array($this, 'wcp_manage_columns_head'));
-                add_action('manage_media_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
+                add_filter('manage_'.$option.'_posts_columns', array($this, 'wcp_manage_columns_head'), 99999);
+                add_action('manage_media'.$option.'_posts_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2, 99999);
             }
         }
 
