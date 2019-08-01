@@ -18,7 +18,7 @@ $pro_url = $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=
                                         <?php _e('For small website owners', WCP_FOLDER); ?>
                                     </div>
                                     <div class="rpt_price rpt_price_0">$19</div>
-                                    <div class="rpt_description rpt_description_0">
+                                    <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
@@ -57,7 +57,7 @@ $pro_url = $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=
                                         <?php _e('For businesses with multiple websites', WCP_FOLDER); ?>
                                     </div>
                                     <div class="rpt_price rpt_price_1">$39</div>
-                                    <div class="rpt_description rpt_description_0">
+                                    <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
@@ -98,7 +98,7 @@ $pro_url = $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=
                                         <?php _e('For agencies who manage clients', WCP_FOLDER); ?>
                                     </div>
                                     <div class="rpt_price rpt_price_2">$79</div>
-                                    <div class="rpt_description rpt_description_0">
+                                    <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php _e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
                                     <div style="clear:both;"></div>
