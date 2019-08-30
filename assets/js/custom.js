@@ -2,11 +2,13 @@ var defaultFolderHtml;
 var folderID = 0;
 var fileAddUpdateStatus = "add";
 var fileFolderID = 0;
-var folderNameDynamic = '';
+var folderNameDynamic = "";
 var totalFolders = -1;
 var isKeyActive = 0;
 var folderLimitation = 10;
-
+var nonce = "";
+var folderId = 0;
+var fID = 0;
 
 var listFolderString = "<li class='grid-view' data-id='__folder_id__' id='folder___folder_id__'>" +
 	"<div class='folder-item is-folder' data-id='__folder_id__'>" +
@@ -81,7 +83,7 @@ function addFolder() {
 	// 		// 			add_menu_to_list();
 	// 		// 		} else {
 	// 		// 			Swal.fire(
-	// 		// 				'',
+	// 		// 				"",
 	// 		// 				res.message,
 	// 		// 				'error'
 	// 		// 			);
@@ -142,7 +144,7 @@ function addFolder() {
 						Swal.close();
 					} else {
 						Swal.fire(
-							'',
+							"",
 							result.message,
 							'error'
 						);
@@ -160,8 +162,6 @@ function updateFolder() {
 	if(parentID == undefined) {
 		parentID = 0;
 	}
-	console.log("folderName");
-
 	Swal({
 		title: 'Update Folder',
 		input: 'text',
@@ -213,7 +213,7 @@ function updateFolder() {
 					Swal.close();
 				} else {
 					Swal.fire(
-						'',
+						"",
 						result.message,
 						'error'
 					);
@@ -353,7 +353,7 @@ jQuery(document).ready(function(){
 									window.location.reload();
 								} else {
 									Swal.fire(
-										'',
+										"",
 										res.message,
 										'error'
 									);
@@ -374,7 +374,7 @@ jQuery(document).ready(function(){
 								window.location.reload();
 							} else {
 								Swal.fire(
-									'',
+									"",
 									res.message,
 									'error'
 								);
@@ -632,7 +632,7 @@ jQuery(document).ready(function(){
 					res = jQuery.parseJSON(res);
 					if(res.status == "0") {
 						Swal.fire(
-							'',
+							"",
 							res.message,
 							'error'
 						);
@@ -778,7 +778,7 @@ jQuery(document).ready(function(){
 						add_menu_to_list();
 					} else {
 						Swal.fire(
-							'',
+							"",
 							res.message,
 							'error'
 						);
@@ -876,7 +876,7 @@ jQuery(document).ready(function(){
 							add_menu_to_list();
 						} else {
 							Swal.fire(
-								'',
+								"",
 								res.message,
 								'error'
 							);
@@ -919,7 +919,7 @@ jQuery(document).ready(function(){
 									add_menu_to_list();
 								} else {
 									Swal.fire(
-										'',
+										"",
 										res.message,
 										'error'
 									);
@@ -960,7 +960,7 @@ jQuery(document).ready(function(){
 							res = jQuery.parseJSON(res);
 							if (res.status == 0) {
 								Swal.fire(
-									'',
+									"",
 									res.message,
 									'error'
 								);
@@ -1012,7 +1012,7 @@ jQuery(document).ready(function(){
 					res = jQuery.parseJSON(res);
 					if(res.status == "0") {
 						Swal.fire(
-							'',
+							"",
 							res.message,
 							'error'
 						);
@@ -1086,7 +1086,7 @@ jQuery(document).ready(function(){
 								add_menu_to_list();
 							} else {
 								Swal.fire(
-									'',
+									"",
 									res.message,
 									'error'
 								);
@@ -1119,7 +1119,7 @@ jQuery(document).ready(function(){
 					res = jQuery.parseJSON(res);
 					if (res.status == '1') {
 						Swal.fire(
-							'',
+							"",
 							res.message,
 							'error'
 						);
@@ -1200,7 +1200,7 @@ if(wcp_settings.post_type == "attachment") {
 			docReferrar = document.referrer;
 			if(docReferrar.indexOf("wp-admin/upload.php") != -1) {
 				mediaMode = getCookie("media-select-mode");
-				if (mediaMode === "on") {
+				if (mediaMode == "on") {
 					jQuery("button.button.media-button.select-mode-toggle-button").trigger("click");
 					jQuery(".attachments-browser li.attachment").draggable("enable");
 

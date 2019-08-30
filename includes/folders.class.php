@@ -1,6 +1,5 @@
 <?php
-
-defined('ABSPATH') or die('Nope, not accessing this');
+defined('ABSPATH') or wp_die('Nope, not accessing this');
 
 class WCP_Folders
 {
@@ -29,61 +28,41 @@ class WCP_Folders
 
         /* Save Data */
         add_action('wp_ajax_wcp_add_new_folder', array($this, 'wcp_add_new_folder'));
-
         /* Update Data */
         add_action('wp_ajax_wcp_update_folder', array($this, 'wcp_update_folder'));
-
         /* Remove Data */
         add_action('wp_ajax_wcp_remove_folder', array($this, 'wcp_remove_folder'));
-
         /* Save State Data */
         add_action('wp_ajax_save_wcp_folder_state', array($this, 'save_wcp_folder_state'));
-
         /* Save State Data */
         add_action('wp_ajax_wcp_save_parent_data', array($this, 'wcp_save_parent_data'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_update_parent_information', array($this, 'wcp_update_parent_information'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_save_folder_order', array($this, 'wcp_save_folder_order'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_mark_un_mark_folder', array($this, 'wcp_mark_un_mark_folder'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_change_post_folder', array($this, 'wcp_change_post_folder'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_change_multiple_post_folder', array($this, 'wcp_change_multiple_post_folder'));
-
         /* Update Parent Data */
         add_action('wp_ajax_wcp_remove_post_folder', array($this, 'wcp_remove_post_folder'));
-
         /* Update width Data */
         add_action('wp_ajax_wcp_change_post_width', array($this, 'wcp_change_post_width'));
-
         /* Update width Data */
         add_action('wp_ajax_wcp_change_folder_display_status', array($this, 'wcp_change_folder_display_status'));
-
-
         /* Update width Data */
         add_action('wp_ajax_wcp_change_all_status', array($this, 'wcp_change_all_status'));
-
         self::$folders = 10;
-
         /* Send message on plugin deactivate */
         add_action( 'wp_ajax_folder_plugin_deactivate', array( $this, 'folder_plugin_deactivate' ) );
-
         /* Send message on owner */
         add_action( 'wp_ajax_wcp_folder_send_message_to_owner', array( $this, 'wcp_folder_send_message_to_owner' ) );
-
         /* Get default list */
         add_action( 'wp_ajax_wcp_get_default_list', array( $this, 'wcp_get_default_list' ) );
-
         /* Auto select folder for new page, post */
         add_action('new_to_auto-draft', array($this, 'new_to_auto_draft'), 10);
-
         /* for media */
         add_action('restrict_manage_posts', array($this, 'output_list_table_filters'), 10, 2);
         add_filter('pre_get_posts', array($this, 'filter_attachments_list'));
@@ -93,10 +72,7 @@ class WCP_Folders
 
         /* to filter un assigned items*/
         add_filter('pre_get_posts', array($this, 'filter_record_list'));
-
-        /**/
         add_filter('pre-upload-ui', array($this, 'show_dropdown_on_media_screen'));
-
         add_action('add_attachment', array($this, 'add_attachment_category'));
 
         $options = get_option("folders_settings");
@@ -158,11 +134,12 @@ class WCP_Folders
                     }
                 }
             }
-            $options = WCP_Tree::get_folder_option_data($post_type);;
-            echo '<p class="attachments-category">'.esc_html__("Select a folder (Optional)", WCP_FOLDER).'<br/></p>
+            $options = WCP_Tree::get_folder_option_data($post_type);
+            ?><p class="attachments-category"><?php esc_html_e("Select a folder (Optional)", WCP_FOLDER) ?><br/></p>
 	        <p>
-	            <select name="folder_for_media" class="folder_for_media"><option value="-1">- '.esc_html__('Uncategorized', WCP_FOLDER).'</option>'.$options.'</select>
-	        </p>';
+	            <select name="folder_for_media" class="folder_for_media"><option value="-1">- <?php esc_html_e('Uncategorized', WCP_FOLDER) ?></option><?php echo $options ?></select>
+	        </p>
+            <?php
         }
     }
 
@@ -173,28 +150,28 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['status']) || empty($postData['status'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             $nonce = self::sanitize_options($postData['nonce']);
             if(!wp_verify_nonce($nonce, 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -216,28 +193,28 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['status']) || empty($postData['status'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             $nonce = self::sanitize_options($postData['nonce']);
             if(!wp_verify_nonce($nonce, 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -258,19 +235,19 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['post_id']) || empty($postData['post_id'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_nonce_'.$postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         }
         if ($errorCounter == 0) {
@@ -375,7 +352,7 @@ class WCP_Folders
             return $query;
         }
 
-        $term = sanitize_text_field( $_REQUEST[$taxonomy] );
+        $term = sanitize_text_field(wp_unslash($_REQUEST[$taxonomy]));
         if ( $term != "-1" ) {
             return $query;
         }
@@ -494,12 +471,12 @@ class WCP_Folders
 
         $current_term = false;
         if ( isset( $_REQUEST['media_folder'] ) ) {
-            $current_term = sanitize_text_field($_REQUEST['media_folder']);
+            $current_term = sanitize_text_field(wp_unslash($_REQUEST['media_folder']));
         }
 
         wp_dropdown_categories( array(
-            'show_option_all'   => __( 'All Folders', WCP_FOLDER ),
-            'show_option_none'   => __( '(Unassigned)', WCP_FOLDER ),
+            'show_option_all'   =>  esc_html__('All Folders', WCP_FOLDER ),
+            'show_option_none'   =>  esc_html__('(Unassigned)', WCP_FOLDER ),
             'option_none_value' => -1,
             'orderby'           => 'name',
             'order'             => 'ASC',
@@ -544,12 +521,12 @@ class WCP_Folders
         $response['errors'] = array();
         $response['message'] = "";
         $errorArray = [];
-        $errorMessage = __("%s is required", WCP_FOLDER);
-        $postData = $_POST;
+        $errorMessage =  esc_html__("%s is required", WCP_FOLDER);
+        $postData = filter_input_array(INPUT_POST);
         if(!isset($postData['textarea_text']) || trim($postData['textarea_text']) == "") {
             $error = array(
                 "key"   => "textarea_text",
-                "message" => __("Please enter your message",WCP_FOLDER)
+                "message" =>  esc_html__("Please enter your message",WCP_FOLDER)
             );
             $errorArray[] = $error;
         }
@@ -570,14 +547,14 @@ class WCP_Folders
             if(!isset($postData['folder_help_nonce']) || trim($postData['folder_help_nonce']) == "") {
                 $error = array(
                     "key"   => "nonce",
-                    "message" => __("Your request is not valid", WCP_FOLDER)
+                    "message" =>  esc_html__("Your request is not valid", WCP_FOLDER)
                 );
                 $errorArray[] = $error;
             } else {
                 if(!wp_verify_nonce($postData['folder_help_nonce'], 'wcp_folder_help_nonce')) {
                     $error = array(
                         "key"   => "nonce",
-                        "message" => __("Your request is not valid", WCP_FOLDER)
+                        "message" =>  esc_html__("Your request is not valid", WCP_FOLDER)
                     );
                     $errorArray[] = $error;
                 }
@@ -600,21 +577,21 @@ class WCP_Folders
             <table border="0" cellspacing="0" cellpadding="5">
                 <tr>
                     <th>Domain</th>
-                    <td><?php echo $domain ?></td>
+                    <td><?php echo esc_attr($domain) ?></td>
                 </tr>
                 <tr>
                     <th>Email</th>
-                    <td><?php echo $email ?></td>
+                    <td><?php echo esc_attr($email) ?></td>
                 </tr>
                 <tr>
                     <th>Message</th>
-                    <td><?php echo nl2br($text_message) ?></td>
+                    <td><?php echo esc_attr(nl2br($text_message)) ?></td>
                 </tr>
             </table>
             <?php
             $message = ob_get_clean();
-            $to = "contact+fromwp@premio.io";
-            $status = wp_mail($to, $subject, $message, $headers);
+            $email_id = "contact+fromwp@premio.io";
+            $status = wp_mail($email_id, $subject, $message, $headers);
             if($status) {
                 $response['status'] = 1;
             } else {
@@ -630,7 +607,7 @@ class WCP_Folders
 
     public function folder_plugin_deactivate() {
         global $current_user;
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         $response = array();
         $response['status'] = 0;
@@ -640,13 +617,13 @@ class WCP_Folders
             $errorCounter++;
             $response['message'] = "Please provide reason";
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
             $response['valid'] = 0;
         } else {
             $nonce = self::sanitize_options($postData['nonce']);
             if(!wp_verify_nonce($nonce, 'wcp_folder_deactivate_nonce')) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
                 $response['valid'] = 0;
             }
@@ -671,33 +648,33 @@ class WCP_Folders
                 </tr>
                 <tr>
                     <th>Plugin Version</th>
-                    <td><?php echo WCP_FOLDER_VERSION ?></td>
+                    <td><?php echo esc_attr(WCP_FOLDER_VERSION) ?></td>
                 </tr>
                 <tr>
                     <th>Domain</th>
-                    <td><?php echo $domain ?></td>
+                    <td><?php echo esc_attr($domain) ?></td>
                 </tr>
                 <tr>
                     <th>Email</th>
-                    <td><?php echo $email ?></td>
+                    <td><?php echo esc_attr($email) ?></td>
                 </tr>
                 <tr>
                     <th>Comment</th>
-                    <td><?php echo nl2br($reason) ?></td>
+                    <td><?php echo esc_attr(nl2br($reason)) ?></td>
                 </tr>
                 <tr>
                     <th>WordPress Version</th>
-                    <td><?php echo get_bloginfo('version') ?></td>
+                    <td><?php echo esc_attr(get_bloginfo('version')) ?></td>
                 </tr>
                 <tr>
                     <th>PHP Version</th>
-                    <td><?php echo PHP_VERSION ?></td>
+                    <td><?php echo esc_attr(PHP_VERSION) ?></td>
                 </tr>
             </table>
             <?php
             $content = ob_get_clean();
-            $to = "contact+removed@premio.io";
-            wp_mail($to, $subject, $content, $headers);
+            $email_id = "contact+removed@premio.io";
+            wp_mail($email_id, $subject, $content, $headers);
             $response['status'] = 1;
         }
         echo json_encode($response);
@@ -743,7 +720,7 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         if (isset($postData['post_id']) && !empty($postData['post_id'])) {
             wp_delete_post($postData['post_id']);
             $response['status'] = 1;
@@ -759,25 +736,25 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else  if (!current_user_can("manage_categories") || ($postData['type'] == "page" && !current_user_can("edit_pages"))) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else if (!current_user_can("manage_categories") || ($postData['type'] != "page" && !current_user_can("edit_posts"))) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             $nonce = self::sanitize_options($postData['nonce']);
             if(!wp_verify_nonce($nonce, 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -805,28 +782,28 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['width']) || empty($postData['width'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
-            $response['message'] = __("You have not permission to update width", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update width", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             $nonce = self::sanitize_options($postData['nonce']);
             if(!wp_verify_nonce($nonce, 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -848,30 +825,30 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['post_ids']) || empty($postData['post_ids'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['folder_id']) || empty($postData['folder_id'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else {
             $folder_id = self::sanitize_options($postData['folder_id']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_term_'.$folder_id)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -913,30 +890,30 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['post_id']) || empty($postData['post_id'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['folder_id']) || empty($postData['folder_id'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['type']) || empty($postData['type'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] == "page" && !current_user_can("edit_pages")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if ($postData['type'] != "page" && !current_user_can("edit_posts")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else {
             $term_id = self::sanitize_options($postData['folder_id']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_term_'.$term_id)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -976,21 +953,21 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $term_id = self::sanitize_options($postData['term_id']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_highlight_term_'.$term_id)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1019,24 +996,24 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $response['message'] = __("You have not permission to update folder order", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder order", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_ids']) || empty($postData['term_ids'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['type']) || empty($postData['type'])) {
             $errorCounter++;
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1068,13 +1045,13 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
             $response['message'] = "Unable to create folder, Your request is not valid";
@@ -1082,7 +1059,7 @@ class WCP_Folders
         } else {
             $term_id = self::sanitize_options($postData['term_id']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_term_'.$term_id)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1108,27 +1085,27 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $response['message'] = __("You have not permission to update folder", WCP_FOLDER);
+            $response['message'] =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['parent_id'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $term_id = self::sanitize_options($postData['term_id']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_term_'.$term_id)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1154,18 +1131,18 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!isset($postData['type']) || empty($postData['type'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", WCP_FOLDER);
+            $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_nonce_'.$type)) {
-                $response['message'] = __("Your request is not valid", WCP_FOLDER);
+                $response['message'] =  esc_html__("Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1192,16 +1169,16 @@ class WCP_Folders
         $response['error'] = 0;
         $response['data'] = array();
         $response['message'] = "";
-        $postData = $_POST;
+        $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $error = __("You have not permission to remove folder", WCP_FOLDER);
+            $error =  esc_html__("You have not permission to remove folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
-            $error = __("Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $error = __("Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
             $error = "Unable to delete folder, Your request is not valid";
@@ -1262,19 +1239,19 @@ class WCP_Folders
         $postData = $_REQUEST;
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $error = __("You have not permission to update folder", WCP_FOLDER);
+            $error =  esc_html__("You have not permission to update folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
-            $error = __("Unable to rename folder, Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Unable to rename folder, Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['name']) || empty($postData['name'])) {
-            $error = __("Folder name can no be empty", WCP_FOLDER);
+            $error =  esc_html__("Folder name can no be empty", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $error = __("Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $error = __("Unable to rename folder, Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Unable to rename folder, Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $term_id = self::sanitize_options($postData['term_id']);
@@ -1300,7 +1277,7 @@ class WCP_Folders
                 $response['status'] = 1;
                 $response['term_title'] = $postData['name'];
             } else {
-                $response['message'] = __("Unable to rename folder", WCP_FOLDER);
+                $response['message'] =  esc_html__("Unable to rename folder", WCP_FOLDER);
             }
         } else {
             $response['error'] = 1;
@@ -1340,23 +1317,23 @@ class WCP_Folders
         $postData = $_REQUEST;
         $errorCounter = 0;
         if (!current_user_can("manage_categories")) {
-            $error = __("You have not permission to add folder", WCP_FOLDER);
+            $error =  esc_html__("You have not permission to add folder", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['name']) || empty($postData['name'])) {
-            $error = __("Folder name can no be empty", WCP_FOLDER);
+            $error =  esc_html__("Folder name can no be empty", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['type']) || empty($postData['type'])) {
-            $error = __("Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
             $response['login'] = 0;
-            $error = __("Unable to create folder, Your request is not valid", WCP_FOLDER);
+            $error =  esc_html__("Unable to create folder, Your request is not valid", WCP_FOLDER);
             $errorCounter++;
         } else {
             $type = self::sanitize_options($postData['type']);
             if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_nonce_'.$type)) {
                 $response['login'] = 0;
-                $error = __("Unable to create folder, Your request is not valid", WCP_FOLDER);
+                $error =  esc_html__("Unable to create folder, Your request is not valid", WCP_FOLDER);
                 $errorCounter++;
             }
         }
@@ -1404,11 +1381,11 @@ class WCP_Folders
                     $response['is_key_active'] = $is_active;
                     $response['folders'] = $folders;
                 } else {
-                    $response['message'] = __("Error during server request", WCP_FOLDER);
+                    $response['message'] =  esc_html__("Error during server request", WCP_FOLDER);
                 }
             } else {
                 $response['error'] = 1;
-                $response['message'] = __("Folder name is already exists", WCP_FOLDER);
+                $response['message'] =  esc_html__("Folder name is already exists", WCP_FOLDER);
             }
         } else {
             $response['error'] = 1;
@@ -1430,7 +1407,9 @@ class WCP_Folders
 
         global $typenow, $current_screen;
 
-        if ((isset($_POST['action']) && $_POST['action'] == 'inline-save') && (isset($_POST['post_type']) && self::is_for_this_post_type($_POST['post_type']))) {
+        $postData = filter_input_array(INPUT_POST);
+
+        if ((isset($postData['action']) && $postData['action'] == 'inline-save') && (isset($postData['post_type']) && self::is_for_this_post_type($postData['post_type']))) {
             return true;
         }
         global $current_screen;
@@ -1591,20 +1570,20 @@ class WCP_Folders
         if (!empty($posts)) {
             foreach ($posts as $post_type) {
                 $labels = array(
-                    'name' => __('Folders', WCP_FOLDER),
-                    'singular_name' => __('Folder', WCP_FOLDER),
-                    'all_items' => __('All Folders', WCP_FOLDER),
-                    'edit_item' => __('Edit Folder', WCP_FOLDER),
-                    'update_item' => __('Update Folder', WCP_FOLDER),
-                    'add_new_item' => __('Add New Folder', WCP_FOLDER),
-                    'new_item_name' => __('Add Folder Name', WCP_FOLDER),
-                    'menu_name' => __('Folders', WCP_FOLDER),
-                    'search_items' => __('Search Folders', WCP_FOLDER),
-                    'parent_item' => __('Parent Folder', WCP_FOLDER),
+                    'name' =>  esc_html__('Folders', WCP_FOLDER),
+                    'singular_name' =>  esc_html__('Folder', WCP_FOLDER),
+                    'all_items' =>  esc_html__('All Folders', WCP_FOLDER),
+                    'edit_item' =>  esc_html__('Edit Folder', WCP_FOLDER),
+                    'update_item' =>  esc_html__('Update Folder', WCP_FOLDER),
+                    'add_new_item' =>  esc_html__('Add New Folder', WCP_FOLDER),
+                    'new_item_name' =>  esc_html__('Add Folder Name', WCP_FOLDER),
+                    'menu_name' =>  esc_html__('Folders', WCP_FOLDER),
+                    'search_items' =>  esc_html__('Search Folders', WCP_FOLDER),
+                    'parent_item' =>  esc_html__('Parent Folder', WCP_FOLDER),
                 );
 
                 $args = array(
-                    'label' => __('Folder'),
+                    'label' =>  esc_html__('Folder', WCP_FOLDER),
                     'labels' => $labels,
                     'show_tagcloud' => false,
                     'hierarchical' => true,
@@ -1628,19 +1607,21 @@ class WCP_Folders
             }
         }
 
+        $postData = filter_input_array(INPUT_POST);
+
         if(current_user_can("manage_categories")) {
-            if (isset($_POST['folders_show_in_menu']) && !empty($_POST['folders_show_in_menu'])) {
+            if (isset($postData['folders_show_in_menu']) && !empty($postData['folders_show_in_menu'])) {
                 $show_menu = "off";
-                if ($_POST['folders_show_in_menu'] == "on") {
+                if ($postData['folders_show_in_menu'] == "on") {
                     $show_menu = "on";
                 }
                 update_option("folders_show_in_menu", $show_menu);
             }
 
-            if (isset($_POST['folders_settings1'])) {
+            if (isset($postData['folders_settings1'])) {
                 $posts = array();
-                if (isset($_POST['folders_settings']) && is_array($_POST['folders_settings'])) {
-                    foreach ($_POST['folders_settings'] as $key => $val) {
+                if (isset($postData['folders_settings']) && is_array($postData['folders_settings'])) {
+                    foreach ($postData['folders_settings'] as $key => $val) {
                         $posts[] = $val;
                     }
                 }
@@ -1922,7 +1903,7 @@ class WCP_Folders
 
     public function plugin_action_links($links)
     {
-        array_unshift($links, '<a href="' . admin_url("admin.php?page=wcp_folders_settings") . '" >' . __('Settings', WCP_FOLDER) . '</a>');
+        array_unshift($links, '<a href="' . admin_url("admin.php?page=wcp_folders_settings") . '" >' .  esc_html__('Settings', WCP_FOLDER) . '</a>');
         $links['pro'] = '<a class="wcp-folder-upgrade-button" href="'.admin_url("admin.php?page=wcp_folders_upgrade").'" >'.__( 'Upgrade', WCP_FOLDER ).'</a>';
         return $links;
     }
@@ -2007,7 +1988,7 @@ class WCP_Folders
 //        echo "<pre>"; print_r($defaults);
         if (is_array($options) && in_array($type, $options)) {
             $columns = array(
-                    'wcp_move' => '<div class="wcp-move-multiple wcp-col" title="' . __('Move selected items', WCP_FOLDER) . '"><span class="dashicons dashicons-move"></span><div class="wcp-items"></div></div>',
+                    'wcp_move' => '<div class="wcp-move-multiple wcp-col" title="' .  esc_html__('Move selected items', WCP_FOLDER) . '"><span class="dashicons dashicons-move"></span><div class="wcp-items"></div></div>',
                 ) + $defaults;
             return $columns;
         }
@@ -2064,8 +2045,8 @@ class WCP_Folders
     public function admin_menu()
     {
         // Add menu item for settings page
-        $page_title = __('Folders', WCP_FOLDER);
-        $menu_title = __('Folders Settings', WCP_FOLDER);
+        $page_title =  esc_html__('Folders', WCP_FOLDER);
+        $menu_title =  esc_html__('Folders Settings', WCP_FOLDER);
         $capability = 'manage_options';
         $menu_slug = 'wcp_folders_settings';
         $callback = array($this, "wcp_folders_settings");
@@ -2076,8 +2057,8 @@ class WCP_Folders
 
         add_submenu_page(
             $menu_slug,
-            __('Upgrade to Pro', WCP_FOLDER),
-            __('Upgrade to Pro', WCP_FOLDER),
+             esc_html__('Upgrade to Pro', WCP_FOLDER),
+             esc_html__('Upgrade to Pro', WCP_FOLDER),
             'manage_options',
             'wcp_folders_upgrade',
             array($this, 'wcp_folders_upgrade')

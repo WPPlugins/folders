@@ -1,6 +1,5 @@
 <?php
-
-defined('ABSPATH') or die('Nope, not accessing this');
+defined('ABSPATH') or wp_die('Nope, not accessing this');
 
 class WCP_Forms {
     public function __construct() {
@@ -12,17 +11,17 @@ class WCP_Forms {
         ?>
         <div class="wcp-custom-form">
             <div class="form-title">
-                <?php echo __("Folders", WCP_FOLDER) ?>
-                <a href="javascript:;" class="add-new-folder" id="add-new-folder"><span class="folder-icon-create_new_folder"></span> <span><?php echo __("New Folder", WCP_FOLDER) ?></span></a>
+                <?php esc_html_e("Folders", WCP_FOLDER) ?>
+                <a href="javascript:;" class="add-new-folder" id="add-new-folder"><span class="folder-icon-create_new_folder"></span> <span><?php esc_html_e("New Folder", WCP_FOLDER) ?></span></a>
                 <div class="clear"></div>
             </div>
             <div class="form-options">
                 <ul>
                     <li>
-                        <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text"><?php echo __("Rename", WCP_FOLDER) ?></span> </a>
+                        <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text"><?php esc_html_e("Rename", WCP_FOLDER) ?></span> </a>
                     </li>
                     <li>
-                        <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php echo __("Delete", WCP_FOLDER) ?></span> </a>
+                        <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php esc_html_e("Delete", WCP_FOLDER) ?></span> </a>
                     </li>
                     <li class="last">
                         <a href="javascript:;" id="expand-collapse-list"><span class="icon folder-icon-expand_more"></span></span> </a>
@@ -39,9 +38,9 @@ class WCP_Forms {
                         $total_folders = $total;
                     }
                     ?>
-                    <span class="upgrade-message">You have used <?php echo "<span class='pink' id='current-folder'>".$total."</span>/<span id='total-folder'>".$total_folders."</span>" ?> Folders. <a class="pink" href="<?php echo admin_url("admin.php?page=wcp_folders_upgrade") ?>"><?php echo __("Upgrade", WCP_FOLDER) ?></a></span>
+                    <span class="upgrade-message">You have used <span class='pink' id='current-folder'><?php echo esc_attr($total) ?></span>/<span id='total-folder'><?php echo esc_attr($total_folders) ?></span> Folders. <a class="pink" href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>"><?php esc_html_e("Upgrade", WCP_FOLDER) ?></a></span>
                     <script>
-                        folderLimitation = <?php echo $total_folders; ?>;
+                        folderLimitation = <?php echo esc_attr($total_folders); ?>;
                     </script>
                 </div>
             </div>

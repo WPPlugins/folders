@@ -128,6 +128,13 @@ html[dir="rtl"] .wcp-content {
     left: auto;
     right: 160px;
 }
+body.folded .wcp-content {
+    left: 36px;
+}
+html[dir="rtl"] body.folded .wcp-content {
+    left: auto;
+    right: 36px;
+}
 body.wp-admin #wpcontent {
     padding-left: 310px;
     transition: all 0.15s linear;

@@ -1,5 +1,5 @@
 <?php
-defined('ABSPATH') or die('Nope, not accessing this');
+defined('ABSPATH') or wp_die('Nope, not accessing this');
 ?>
 <style>
     .ui-state-highlight {
@@ -23,9 +23,11 @@ defined('ABSPATH') or die('Nope, not accessing this');
         <?php
             $string = "";
             for($i=0;$i<=15;$i++) {
-            $string .= " .space > .route >";
-            $new_width = $width - (13+(20*$i));
-                echo "#custom-menu > {$string} .title { width: {$new_width}px !important; } ";
+                $string .= " .space > .route >";
+                $new_width = $width - (13+(20*$i));
+                ?>
+                #custom-menu > <?php echo $string ?> .title { width: <?php echo esc_attr($new_width) ?>px !important; }
+                <?php
             }
         ?>
     </style>
@@ -48,20 +50,20 @@ if($typenow == "page") {
 $display_status = "wcp_dynamic_display_status_" . $typenow;
 $display_status = get_option($display_status);
 ?>
-<div id="wcp-content" class="<?php echo isset($display_status) && $display_status == "hide"?"hide-folders-area":""  ?>" >
+<div id="wcp-content" class="<?php echo esc_attr(isset($display_status) && $display_status == "hide"?"hide-folders-area":"")  ?>" >
     <div id="wcp-content-resize">
         <div class="wcp-content">
             <div class="wcp-hide-show-buttons">
-                <div class="toggle-buttons hide-folders <?php echo !isset($display_status) || $display_status != "hide"?"active":""  ?>"><span class="dashicons dashicons-arrow-left"></span></div>
-                <div class="toggle-buttons show-folders <?php echo isset($display_status) && $display_status == "hide"?"active":""  ?>"><span class="dashicons dashicons-arrow-right"></span></div>
+                <div class="toggle-buttons hide-folders <?php echo esc_attr(!isset($display_status) || $display_status != "hide"?"active":"")  ?>"><span class="dashicons dashicons-arrow-left"></span></div>
+                <div class="toggle-buttons show-folders <?php echo esc_attr(isset($display_status) && $display_status == "hide"?"active":"")  ?>"><span class="dashicons dashicons-arrow-right"></span></div>
             </div>
             <div class='wcp-container'>
                 <?php echo $form_html ?>
                 <div class="header-posts">
-                    <a href="javascript:;" class="all-posts"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php echo __("All ".$title, WCP_FOLDER) ?> <span class="total-count"><?php echo $total_posts ?></span></a>
+                    <a href="javascript:;" class="all-posts"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_html_e("All ".$title, WCP_FOLDER) ?> <span class="total-count"><?php echo esc_attr($total_posts) ?></span></a>
                 </div>
                 <div class="un-categorised-items">
-                    <a href="javascript:;" class="un-categorized-posts"><?php echo __("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo $total_empty ?></span> </a>
+                    <a href="javascript:;" class="un-categorized-posts"><?php esc_html_e("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo esc_attr($total_empty) ?></span> </a>
                 </div>
                 <div id="custom-menu" class="wcp-custom-menu <?php echo ($status==1)?"active":"" ?>">
                     <!--<div class="wcp-parent" id="title0"><i class="fa fa-folder-o"></i> All Folders</div>-->

@@ -1,5 +1,5 @@
 <?php
-defined('ABSPATH') or die('Nope, not accessing this');
+defined('ABSPATH') or wp_die('Nope, not accessing this');
 ?>
 <style>
     span.upgrade-message {
@@ -25,7 +25,7 @@ defined('ABSPATH') or die('Nope, not accessing this');
     <?php } ?>
 </style>
 <div class="wrap">
-    <h1><?php _e( 'Folders Settings', WCP_FOLDER ); ?></h1>
+    <h1><?php esc_attr_e( 'Folders Settings', WCP_FOLDER ); ?></h1>
     <form action="options.php" method="post" id="setting-form">
         <?php
         settings_fields( 'folders_settings' );
@@ -43,26 +43,26 @@ defined('ABSPATH') or die('Nope, not accessing this');
                     ?>
                     <tr>
                         <th>
-                            <label for="folders_<?php echo $post_type->name; ?>" ><?php echo __( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
+                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
                         </th>
                         <td>
-                            <input type="checkbox" id="folders_<?php echo $post_type->name; ?>" name="folders_settings[]" value="<?php echo $post_type->name; ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
+                            <input type="checkbox" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
                         </td>
                     </tr>
                 <?php
                 } else { ?>
                     <tr>
                         <th>
-                            <label for="folders_<?php echo $post_type->name; ?>" ><?php echo __( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
+                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
                         </th>
                         <td>
-                            <input type="checkbox" id="folders_<?php echo $post_type->name; ?>" name="folders_settings[]" value="<?php echo $post_type->name; ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
+                            <input type="checkbox" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
                         </td>
                     </tr>
                 <?php } endforeach; ?>
             <tr>
                 <th>
-                    <label for="folders_<?php echo $post_type->name; ?>" ><?php echo __( 'Show Folders in Menu:', WCP_FOLDER ); ?></label>
+                    <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Show Folders in Menu:', WCP_FOLDER ); ?></label>
                 </th>
                 <td>
                     <?php $val = get_option("folders_show_in_menu"); ?>
@@ -82,7 +82,7 @@ defined('ABSPATH') or die('Nope, not accessing this');
                         $total_folders = $total;
                     }
                     ?>
-                    <span class="upgrade-message">You have used <?php echo "<span class='pink'>".$total."</span>/".$total_folders ?> Folders. <a class="pink" href="<?php echo admin_url("admin.php?page=wcp_folders_upgrade") ?>"><?php echo __("Upgrade", WCP_FOLDER) ?></a></span>
+                    <span class="upgrade-message">You have used <span class='pink'><?php echo esc_attr($total) ?></span>/<?php echo esc_attr($total_folders) ?> Folders. <a class="pink" href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>"><?php esc_html_e("Upgrade", WCP_FOLDER) ?></a></span>
                 </td>
             </tr>
         </table>
