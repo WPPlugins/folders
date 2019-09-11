@@ -43,7 +43,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                     ?>
                     <tr>
                         <th>
-                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
+                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', WCP_FOLDER )." ".esc_html_e($post_type->label); ?></label>
                         </th>
                         <td>
                             <input type="checkbox" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
@@ -53,7 +53,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                 } else { ?>
                     <tr>
                         <th>
-                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with:', WCP_FOLDER )." ".$post_type->label; ?></label>
+                            <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', WCP_FOLDER )." ".esc_html_e($post_type->label); ?></label>
                         </th>
                         <td>
                             <input type="checkbox" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
