@@ -938,6 +938,122 @@ span.media-info-message {
 span.media-info-message.active {
     display: inline-block !important;
 }
+
+/* custom popup css */
+.folder-popup-form {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    z-index: 10001;
+    display: none;
+}
+.folder-popup-form.disabled {
+    pointer-events: none;
+}
+.popup-form-content {
+    background: #ffffff;
+    min-height: 100px;
+    width: 400px;
+    text-align: center;
+    margin: 0 auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translate(0, -50%);
+    -webkit-transform: translate(0, -50%);
+    -moz-transform: translate(0, -50%);
+    -o-transform: translate(0, -50%);
+    -ms-transform: translate(0, -50%);
+    padding: 20px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+}
+.folder-form-buttons a {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    margin: 10px 3px;
+    font-size: 18px;
+    line-height: 22px;
+    border-radius: .25em;
+    color: #ffffff;
+}
+.folder-form-buttons a span {
+    -webkit-animation: fa-spin 0.75s infinite linear;
+    animation: fa-spin 0.75s infinite linear;
+}
+@-webkit-keyframes fa-spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(359deg);
+        transform: rotate(359deg);
+    }
+}
+.folder-form-buttons a:hover, .folder-form-buttons a:focus {
+    color: #ffffff;
+    background-image: linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1));
+}
+.folder-form-buttons a:focus {
+    outline: 0;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(50,100,150,.4);
+}
+.form-cancel-btn {
+    background-color: #aaaaaa;
+}
+.form-submit-btn {
+    background-color: #3085d6;
+}
+.add-update-folder-title {
+    display: block;
+    position: relative;
+    max-width: 100%;
+    margin: 0 0 .4em;
+    padding: 0;
+    color: #595959;
+    font-size: 1.875em;
+    font-weight: 600;
+    text-align: center;
+    text-transform: none;
+    word-wrap: break-word;
+    line-height: 30px;
+}
+.folder-form-input input {
+    width: 100%;
+    transition: border-color .3s,box-shadow .3s;
+    border: 1px solid #d9d9d9;
+    border-radius: .1875em;
+    font-size: 1.125em;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.06);
+    box-sizing: border-box;
+    height: 2.625em;
+    padding: 0 .75em;
+    margin: 1em auto;
+}
+.folder-form-message {
+    font-size: 16px;
+    line-height: 20px;
+    margin: 25px 0;
+}
+.folder-form-errors {
+    margin: 0 0 10px 0;
+    padding: 8px 0;
+    background: #ffe4e4;
+    color: #a20000;
+    display: none;
+}
+.folder-form-errors.active {
+    display: block;
+}
+
+
 @media screen and (max-width: 1300px) {
     .tree-structure li {
         width: 20%;

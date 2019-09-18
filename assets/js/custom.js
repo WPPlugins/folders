@@ -21,108 +21,28 @@ var listFolderString = "<li class='grid-view' data-id='__folder_id__' id='folder
 	"</div>" +
 	"</li>";
 
-function addFolder() {
-	if(isKeyActive == 0 && totalFolders >= folderLimitation) {
-		Swal.fire({
-			title: "You've reached the "+totalFolders+" folder limitation!",
-			text: "Unlock unlimited amount of folders by upgrading to one of our pro plans.",
-			type: 'warning',
-			showCancelButton: true,
-			confirmButtonColor: '#3085d6',
-			cancelButtonColor: '#d33',
-			confirmButtonText: 'See Pro Plans'
-		}).then((result) => {
-			if (result.value) {
-				window.location = wcp_settings.register_url;
-			}
-		});
-		return false;
-	}
-	folderOrder = jQuery("#space_"+fileFolderID+" > li").length+1;
-	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + fileFolderID + "&type=" + wcp_settings.post_type + "&action=wcp_add_new_folder&nonce=" + wcp_settings.nonce + "&term_id=" + fileFolderID + "&order=" + folderOrder+"&name=";
-	// Swal.fire({
-	// 	url: wcp_settings.ajax_url,
-	// 	input: 'text',
-	// 	inputAttributes: {
-	// 		autocapitalize: 'off',
-	// 		placeholder: "Folder name"
-	// 	},
-	// 	showCancelButton: true,
-	// 	confirmButtonText: 'Submit',
-	// 	showLoaderOnConfirm: true,
-	// 	reverseButtons: true,
-	// 	}).then((result) => {
-	// 		if (result.value) {
-	// 		Swal({
-	// 			title: 'Please wait..',
-	// 			imageUrl: wcp_settings.ajax_image,
-	// 			imageAlt: 'The uploaded picture',
-	// 			showConfirmButton: false
-	// 		});
-	// 		// jQuery.ajax({
-	// 		// 	url: wcp_settings.ajax_url,
-	// 		// 	data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + fileFolderID+"&nonce="+nonce,
-	// 		// 	method: 'post',
-	// 		// 	success: function (res) {
-	// 		// 		res = jQuery.parseJSON(res);
-	// 		// 		if (res.status == '1') {
-	// 		// 			Swal.fire(
-	// 		// 				'Deleted!',
-	// 		// 				'Your folder has been deleted.',
-	// 		// 				'success'
-	// 		// 			);
-	// 		// 			jQuery("#wcp_folder_"+fileFolderID).remove();
-	// 		// 			jQuery("#folder_"+fileFolderID).remove();
-	// 		// 			isKeyActive = parseInt(res.is_key_active);
-	// 		// 			totalFolders = parseInt(res.folders);
-	// 		// 			jQuery("#current-folder").text(totalFolders);
-	// 		// 			if(totalFolders > folderLimitation) {
-	// 		// 				folderLimitation = totalFolders;
-	// 		// 			}
-	// 		// 			jQuery("#total-folder").text(folderLimitation);
-	// 		// 			add_menu_to_list();
-	// 		// 		} else {
-	// 		// 			Swal.fire(
-	// 		// 				"",
-	// 		// 				res.message,
-	// 		// 				'error'
-	// 		// 			);
-	// 		// 		}
-	// 		// 	}
-	// 		// });
-	// 	}
-	// });
-	Swal({
-		title: 'Add Folder',
-		input: 'text',
-		inputAttributes: {
-			autocapitalize: 'off',
-			placeholder: "Folder name"
-		},
-		showCancelButton: true,
-		confirmButtonText: 'Submit',
-		showLoaderOnConfirm: true,
-		reverseButtons: true,
-		preConfirm: (folderName) => {
-			if(folderName == "")
-			{
-				swal.showValidationError(
-					'Please enter folder name'
-				)
-				return false;
-			} else {
-				folderNameDynamic = folderName;
-			}
-		}
-	}).then((result) => {
-		if(typeof(result.value) != "undefined")
-		{
-			Swal({
-				title: 'Please wait..',
-				imageUrl: wcp_settings.ajax_image,
-				imageAlt: 'The uploaded picture',
-				showConfirmButton: false
-			});
+jQuery(document).ready(function(){
+	jQuery(document).on("click", ".form-cancel-btn", function(){
+		jQuery(".folder-popup-form").hide();
+	});
+	jQuery(document).on("click", ".folder-popup-form", function (e) {
+		jQuery(".folder-popup-form").hide();
+	});
+	jQuery(document).on("click", ".popup-form-content", function (e) {
+		e.stopPropagation();
+	});
+	jQuery(document).on("click", "#save-folder-data", function(e){
+		e.stopPropagation();
+
+		folderNameDynamic = jQuery("#add-update-folder-name").val();
+
+		if(jQuery.trim(folderNameDynamic) == "") {
+			jQuery(".folder-form-errors").addClass("active");
+			jQuery("#add-update-folder-name").focus();
+		} else {
+			jQuery("#save-folder-data").html('<span class="dashicons dashicons-update"></span>');
+			jQuery("#add-update-folder").addClass("disabled");
+
 			jQuery.ajax({
 				url: wcp_settings.ajax_url,
 				data: "parent_id=" + fileFolderID + "&type=" + wcp_settings.post_type + "&action=wcp_add_new_folder&nonce=" + wcp_settings.nonce + "&term_id=" + fileFolderID + "&order=" + folderOrder + "&name=" + folderNameDynamic,
@@ -141,134 +61,131 @@ function addFolder() {
 						jQuery("#total-folder").text(folderLimitation);
 						checkForExpandCollapse();
 						add_menu_to_list();
-						Swal.close();
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
 					} else {
-						Swal.fire(
-							"",
-							result.message,
-							'error'
-						);
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(result.message);
+						jQuery("#error-folder-popup").show();
 					}
 				}
 			});
 		}
 	});
+	jQuery(document).on("click", "#update-folder-data", function(e){
+		e.stopPropagation();
+
+		folderNameDynamic = jQuery("#update-folder-item-name").val();
+
+		if(jQuery.trim(folderNameDynamic) == "") {
+			jQuery(".folder-form-errors").addClass("active");
+			jQuery("#update-folder-item-name").focus();
+		} else {
+			jQuery("#update-folder-data").html('<span class="dashicons dashicons-update"></span>');
+			jQuery("#update-folder-item").addClass("disabled");
+
+			nonce = jQuery.trim(jQuery("#wcp_folder_" + fileFolderID).data("rename"));
+			parentID = jQuery("#wcp_folder_" + fileFolderID).closest("li.route").data("folder-id");
+			if (parentID == undefined) {
+				parentID = 0;
+			}
+			jQuery.ajax({
+				url: wcp_settings.ajax_url,
+				data: "parent_id=" + parentID + "&nonce=" + nonce + "&type=" + wcp_settings.post_type + "&action=wcp_update_folder&term_id=" + fileFolderID + "&name=" + folderNameDynamic,
+				method: 'post',
+				success: function (res) {
+					result = jQuery.parseJSON(res);
+					if (result.status == '1') {
+						jQuery("#wcp_folder_" + result.id + " > h3 > .title-text").text(result.term_title);
+						jQuery("#wcp_folder_" + result.id + " > h3").attr("title", result.term_title);
+						add_menu_to_list();
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+					} else {
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(result.message);
+						jQuery("#error-folder-popup").show();
+					}
+				}
+			});
+		}
+	});
+	jQuery(document).on("click", "#remove-folder-item", function (e){
+		e.stopPropagation();
+		jQuery(".folder-popup-form").addClass("disabled");
+		jQuery("#remove-folder-item").html('<span class="dashicons dashicons-update"></span>');
+		nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("delete"));
+		jQuery.ajax({
+			url: wcp_settings.ajax_url,
+			data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + fileFolderID+"&nonce="+nonce,
+			method: 'post',
+			success: function (res) {
+				res = jQuery.parseJSON(res);
+				if (res.status == '1') {
+					jQuery("#wcp_folder_"+fileFolderID).remove();
+					jQuery("#folder_"+fileFolderID).remove();
+					isKeyActive = parseInt(res.is_key_active);
+					totalFolders = parseInt(res.folders);
+					jQuery("#current-folder").text(totalFolders);
+					if(totalFolders > folderLimitation) {
+						folderLimitation = totalFolders;
+					}
+					jQuery("#total-folder").text(folderLimitation);
+					add_menu_to_list()
+					jQuery(".folder-popup-form").hide();
+					jQuery(".folder-popup-form").removeClass("disabled");
+				} else {
+					jQuery(".folder-popup-form").hide();
+					jQuery(".folder-popup-form").removeClass("disabled");
+					jQuery("#error-folder-popup-message").html(res.message);
+					jQuery("#error-folder-popup").show();
+				}
+			}
+		});
+	});
+});
+
+function addFolder() {
+	if(isKeyActive == 0 && totalFolders >= folderLimitation) {
+		jQuery("#folder-limitation-message").html("You've reached the "+totalFolders+" folder limitation!");
+		jQuery("#no-more-folder-credit").show();
+		return false;
+	}
+	folderOrder = jQuery("#space_"+fileFolderID+" > li").length+1;
+	ajaxURL = wcp_settings.ajax_url+"?parent_id=" + fileFolderID + "&type=" + wcp_settings.post_type + "&action=wcp_add_new_folder&nonce=" + wcp_settings.nonce + "&term_id=" + fileFolderID + "&order=" + folderOrder+"&name=";
+
+	jQuery("#add-update-folder-title").text("Add Folder");
+	jQuery("#save-folder-data").text("Submit");
+	jQuery(".folder-form-errors").removeClass("active");
+	jQuery("#add-update-folder-name").val("");
+	jQuery("#add-update-folder").removeClass("disabled");
+	jQuery("#add-update-folder").show();
+	jQuery("#add-update-folder-name").focus();
 }
 
 
 function updateFolder() {
-	folderName = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID+" > h3").text());
+	folderName = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID+" > h3 > .title-text").text());
 	parentID = jQuery("#wcp_folder_"+fileFolderID).closest("li.route").data("folder-id");
 	if(parentID == undefined) {
 		parentID = 0;
 	}
-	Swal({
-		title: 'Update Folder',
-		input: 'text',
-		inputValue: folderName,
-		inputAttributes: {
-			autocapitalize: 'off',
-			placeholder: "Folder name",
-			value: folderName
-		},
-		showCancelButton: true,
-		confirmButtonText: 'Submit',
-		showLoaderOnConfirm: true,
-		reverseButtons: true,
-		preConfirm: (folderName) => {
-			if(folderName == "")
-				{
-					swal.showValidationError(
-						'Please enter folder name'
-					)
-					return false;
-				} else {
-					folderNameDynamic = folderName;
-				}
-			}
-		}).then((result) => {
-		if(typeof(result.value) != "undefined" )
-	{
-		Swal({
-			title: 'Please wait..',
-			imageUrl: wcp_settings.ajax_image,
-			imageAlt: 'The uploaded picture',
-			showConfirmButton: false
-		});
-		nonce = jQuery.trim(jQuery("#wcp_folder_" + fileFolderID).data("rename"));
-		parentID = jQuery("#wcp_folder_" + fileFolderID).closest("li.route").data("folder-id");
-		if (parentID == undefined) {
-			parentID = 0;
-		}
-		jQuery.ajax({
-			url: wcp_settings.ajax_url,
-			data: "parent_id=" + parentID + "&nonce=" + nonce + "&type=" + wcp_settings.post_type + "&action=wcp_update_folder&term_id=" + fileFolderID + "&name=" + folderNameDynamic,
-			method: 'post',
-			success: function (res) {
-				result = jQuery.parseJSON(res);
-				if (result.status == '1') {
-					jQuery("#wcp_folder_" + result.id + " > h3 > .title-text").text(result.term_title);
-					jQuery("#wcp_folder_" + result.id + " > h3").attr("title", result.term_title);
-					add_menu_to_list();
-					Swal.close();
-				} else {
-					Swal.fire(
-						"",
-						result.message,
-						'error'
-					);
-				}
-			}
-		});
-	}
-		});
 
-	// Swal({
-	// 	title: 'Update Folder',
-	// 	input: 'text',
-	// 	inputValue: folderName,
-	// 	inputAttributes: {
-	// 		autocapitalize: 'off',
-	// 		placeholder: "Folder name",
-	// 		value: folderName
-	// 	},
-	// 	showCancelButton: true,
-	// 	confirmButtonText: 'Submit',
-	// 	showLoaderOnConfirm: true,
-	// 	reverseButtons: true,
-	// 	preConfirm: (folderName) => {
-	// 	if(folderName == "") {
-	// 	swal.showValidationError(
-	// 		'Please enter folder name'
-	// 	)
-	// 	return false;
-	// }
-	// return fetch(ajaxURL+folderName)
-	// 		.then(response => {
-	// 		if (!response.ok) {
-	// 	throw new Error(response.statusText);
-	// }
-	// return response.json();
-	// }).catch(error => {
-	// 		Swal.showValidationMessage(
-	// 		"Request failed: "+error
-	// 		)
-	// 	});
-	// },
-	// allowOutsideClick: () => !Swal.isLoading()
-	// }).then((result) => {
-	// 	if(result.value.error == 1) {
-	// 	Swal({
-	// 		type: 'error',
-	// 		title: 'Oops...',
-	// 		text: result.value.message
-	// 	});
-	// } else if(result.value.status == 1) {
-	// 	jQuery("#wcp_folder_"+result.value.id+" > h3 > .title-text").text(result.value.term_title);
-	// 	jQuery("#wcp_folder_"+result.value.id+" > h3").attr("title",result.value.term_title);
-	// 	add_menu_to_list();
-	// }
-	// });
+	jQuery("#update-folder-data").text("Submit");
+	jQuery(".folder-form-errors").removeClass("active");
+	jQuery("#update-folder-item-name").val(folderName);
+	jQuery("#update-folder-item").removeClass("disabled");
+	jQuery("#update-folder-item").show();
+	jQuery("#update-folder-item-name").focus();
+}
+
+function removeFolderFromID() {
+	jQuery(".folder-popup-form").hide();
+	jQuery(".folder-popup-form").removeClass("disabled");
+	jQuery("#remove-folder-item").text("Yes, Delete it!");
+	jQuery("#confirm-remove-folder").show();
 }
 
 function add_menu_to_list() {
@@ -352,11 +269,10 @@ jQuery(document).ready(function(){
 								if(res.status == "1") {
 									window.location.reload();
 								} else {
-									Swal.fire(
-										"",
-										res.message,
-										'error'
-									);
+									jQuery(".folder-popup-form").hide();
+									jQuery(".folder-popup-form").removeClass("disabled");
+									jQuery("#error-folder-popup-message").html(result.message);
+									jQuery("#error-folder-popup").show()
 								}
 							}
 						});
@@ -373,11 +289,10 @@ jQuery(document).ready(function(){
 							if(res.status == "1") {
 								window.location.reload();
 							} else {
-								Swal.fire(
-									"",
-									res.message,
-									'error'
-								);
+								jQuery(".folder-popup-form").hide();
+								jQuery(".folder-popup-form").removeClass("disabled");
+								jQuery("#error-folder-popup-message").html(result.message);
+								jQuery("#error-folder-popup").show()
 							}
 						}
 					});
@@ -631,11 +546,10 @@ jQuery(document).ready(function(){
 					add_menu_to_list();
 					res = jQuery.parseJSON(res);
 					if(res.status == "0") {
-						Swal.fire(
-							"",
-							res.message,
-							'error'
-						);
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(res.message);
+						jQuery("#error-folder-popup").show();
 						window.location.reload(true);
 					}
 				}
@@ -777,11 +691,10 @@ jQuery(document).ready(function(){
 						}
 						add_menu_to_list();
 					} else {
-						Swal.fire(
-							"",
-							res.message,
-							'error'
-						);
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(res.message);
+						jQuery("#error-folder-popup").show();
 					}
 				}
 			});
@@ -833,58 +746,9 @@ jQuery(document).ready(function(){
 	jQuery("#inline-remove").click(function(){
 		if(jQuery("#custom-menu li.active-item").length) {
 			fileFolderID = jQuery("#custom-menu li.active-item").data("folder-id");
+			removeFolderFromID()
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
-			nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("delete"));
-			Swal.fire({
-				url: wcp_settings.ajax_url,
-				title: 'Are you sure you want to delete the selected folder?',
-				text: 'Items in the folder will not be deleted.',
-				type: 'warning',
-				showCancelButton: true,
-				confirmButtonText: 'Yes, delete it!',
-				cancelButtonText: 'No, keep it',
-			}).then((result) => {
-				if (result.value) {
-				Swal({
-					title: 'Please wait..',
-					imageUrl: wcp_settings.ajax_image,
-					imageAlt: 'The uploaded picture',
-					showConfirmButton: false
-				});
-				jQuery.ajax({
-					url: wcp_settings.ajax_url,
-					data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + fileFolderID+"&nonce="+nonce,
-					method: 'post',
-					success: function (res) {
-						res = jQuery.parseJSON(res);
-						if (res.status == '1') {
-							Swal.fire(
-								'Deleted!',
-								'Your folder has been deleted.',
-								'success'
-							);
-							jQuery("#wcp_folder_"+fileFolderID).remove();
-							jQuery("#folder_"+fileFolderID).remove();
-							isKeyActive = parseInt(res.is_key_active);
-							totalFolders = parseInt(res.folders);
-							jQuery("#current-folder").text(totalFolders);
-							if(totalFolders > folderLimitation) {
-								folderLimitation = totalFolders;
-							}
-							jQuery("#total-folder").text(folderLimitation);
-							add_menu_to_list();
-						} else {
-							Swal.fire(
-								"",
-								res.message,
-								'error'
-							);
-						}
-					}
-				});
-			}
-		});
 		}
 	});
 
@@ -918,11 +782,10 @@ jQuery(document).ready(function(){
 									jQuery(".form-loader-count").css("width", "0");
 									add_menu_to_list();
 								} else {
-									Swal.fire(
-										"",
-										res.message,
-										'error'
-									);
+									jQuery(".folder-popup-form").hide();
+									jQuery(".folder-popup-form").removeClass("disabled");
+									jQuery("#error-folder-popup-message").html(res.message);
+									jQuery("#error-folder-popup").show();
 									window.location.reload(true);
 								}
 							}
@@ -959,11 +822,10 @@ jQuery(document).ready(function(){
 							jQuery(".form-loader-count").css("width", "0%");
 							res = jQuery.parseJSON(res);
 							if (res.status == 0) {
-								Swal.fire(
-									"",
-									res.message,
-									'error'
-								);
+								jQuery(".folder-popup-form").hide();
+								jQuery(".folder-popup-form").removeClass("disabled");
+								jQuery("#error-folder-popup-message").html(res.message);
+								jQuery("#error-folder-popup").show();
 							} else {
 								add_menu_to_list();
 							}
@@ -1011,11 +873,10 @@ jQuery(document).ready(function(){
 					jQuery(".form-loader-count").css("width","0");
 					res = jQuery.parseJSON(res);
 					if(res.status == "0") {
-						Swal.fire(
-							"",
-							res.message,
-							'error'
-						);
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(res.message);
+						jQuery("#error-folder-popup").show();
 					} else {
 						if(jQuery("#wcp_folder_"+folderID).hasClass("active")) {
 							jQuery("#wcp_folder_"+folderID).removeClass("active");
@@ -1043,58 +904,9 @@ jQuery(document).ready(function(){
 		jQuery(this).click(function() {
 			folderID = jQuery(this).closest("li.route").data("folder-id");
 			fileFolderID = folderID;
+			removeFolderFromID();
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
-			nonce = jQuery.trim(jQuery("#wcp_folder_"+fileFolderID).data("delete"));
-			Swal.fire({
-				url: wcp_settings.ajax_url,
-				title: 'Are you sure you want to delete the selected folder?',
-				text: 'Items in the folder will not be deleted.',
-				type: 'warning',
-				showCancelButton: true,
-				confirmButtonText: 'Yes, delete it!',
-				cancelButtonText: 'No, keep it',
-				}).then((result) => {
-				if (result.value) {
-					Swal({
-						title: 'Please wait..',
-						imageUrl: wcp_settings.ajax_image,
-						imageAlt: 'The uploaded picture',
-						showConfirmButton: false
-					});
-					jQuery.ajax({
-						url: wcp_settings.ajax_url,
-						data: "type=" + wcp_settings.post_type + "&action=wcp_remove_folder&term_id=" + folderID+"&nonce="+nonce,
-						method: 'post',
-						success: function (res) {
-							res = jQuery.parseJSON(res);
-							if (res.status == '1') {
-								Swal.fire(
-									'Deleted!',
-									'Your folder has been deleted.',
-									'success'
-								);
-								jQuery("#wcp_folder_"+fileFolderID).remove();
-								jQuery("#folder_"+fileFolderID).remove();
-								isKeyActive = parseInt(res.is_key_active);
-								totalFolders = parseInt(res.folders);
-								jQuery("#current-folder").text(totalFolders);
-								if(totalFolders > folderLimitation) {
-									folderLimitation = totalFolders;
-								}
-								jQuery("#total-folder").text(folderLimitation);
-								add_menu_to_list();
-							} else {
-								Swal.fire(
-									"",
-									res.message,
-									'error'
-								);
-							}
-						}
-					});
-				}
-			});
 		});
 	});
 	jQuery(".wcp-parent .fa-caret-right").livequery(function(){
@@ -1118,11 +930,10 @@ jQuery(document).ready(function(){
 					jQuery(".form-loader-count").css("width","0%");
 					res = jQuery.parseJSON(res);
 					if (res.status == '1') {
-						Swal.fire(
-							"",
-							res.message,
-							'error'
-						);
+						jQuery(".folder-popup-form").hide();
+						jQuery(".folder-popup-form").removeClass("disabled");
+						jQuery("#error-folder-popup-message").html(res.message);
+						jQuery("#error-folder-popup").show();
 					}
 				}
 			});

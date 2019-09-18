@@ -100,6 +100,26 @@ class WCP_Folders
                 add_action('manage_'.$option.'_posts_custom_column', array($this, 'wcp_manage_columns_content'), 2, 2);
             }
         }
+
+        add_action("wp_ajax_folder_update_status", array($this, 'folder_update_status'));
+    }
+
+    public function folder_update_status() {
+        if(!empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], 'folder_update_status')) {
+            $status = filter_input(INPUT_POST, 'status', FILTER_SANITIZE_STRING);
+            $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_STRING);
+            update_option("folder_update_message", 2);
+            if($status == 1) {
+                $url = 'https://go.premio.io/api/update.php?email='.$email.'&plugin=folders';
+                $handle = curl_init();
+                curl_setopt($handle, CURLOPT_URL, $url);
+                curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
+                $response = curl_exec($handle);
+                curl_close($handle);
+            }
+        }
+        echo "1";
+        die;
     }
 
     public function add_attachment_category($post_ID)
@@ -1839,7 +1859,7 @@ class WCP_Folders
     {
         if (self::is_active_for_screen()) {
             global $typenow;
-            wp_register_script('wcp-folders-alert', plugin_dir_url(dirname(__FILE__)) . 'assets/js/sweetalert.all.min.js', array(), WCP_FOLDER_VERSION);
+            wp_register_script('wcp-folders-alert', plugin_dir_url(dirname(__FILE__)) . 'assets/js/livequery.min.js', array(), WCP_FOLDER_VERSION);
             wp_register_script('wcp-folders-custom', plugin_dir_url(dirname(__FILE__)) . 'assets/js/custom.js', array('jquery', 'jquery-ui-resizable', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable', 'backbone'), WCP_FOLDER_VERSION);
 
             if ($typenow == "attachment") {
@@ -2081,7 +2101,13 @@ class WCP_Folders
     public function wcp_folders_settings()
     {
         self::set_default_values_if_not_exists();
-        include_once dirname(dirname(__FILE__)) . "/templates/admin/general-settings.php";
+        $is_shown = get_option("folder_update_message");
+        if($is_shown === false) {
+            include_once dirname(dirname(__FILE__)) . "/templates/admin/update.php";
+        } else {
+            include_once dirname(dirname(__FILE__)) . "/templates/admin/general-settings.php";
+        }
+
     }
 
     public function set_default_values_if_not_exists()

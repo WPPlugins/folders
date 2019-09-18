@@ -75,3 +75,79 @@ $display_status = get_option($display_status);
         </div>
     </div>
 </div>
+<div class="folder-popup-form" id="add-update-folder">
+    <div class="popup-form-content">
+        <div id="add-update-folder-title" class="add-update-folder-title">
+            Add Folder
+        </div>
+        <div class="folder-form-input">
+            <input id="add-update-folder-name" autocomplete="off" placeholder="Folder name">
+        </div>
+        <div class="folder-form-errors">
+            <span class="dashicons dashicons-info"></span> Please enter folder name
+        </div>
+        <div class="folder-form-buttons">
+            <a href="javascript:;" class="form-submit-btn" id="save-folder-data" style="width: 56px">Submit</a>
+            <a href="javascript:;" class="form-cancel-btn">Cancel</a>
+        </div>
+    </div>
+</div>
+
+<div class="folder-popup-form" id="update-folder-item">
+    <div class="popup-form-content">
+        <div id="update-folder-title" class="add-update-folder-title">
+            Rename Folder
+        </div>
+        <div class="folder-form-input">
+            <input id="update-folder-item-name" autocomplete="off" placeholder="Folder name">
+        </div>
+        <div class="folder-form-errors">
+            <span class="dashicons dashicons-info"></span> Please enter folder name
+        </div>
+        <div class="folder-form-buttons">
+            <a href="javascript:;" class="form-submit-btn" id="update-folder-data" style="width: 56px">Submit</a>
+            <a href="javascript:;" class="form-cancel-btn">Cancel</a>
+        </div>
+    </div>
+</div>
+
+<div class="folder-popup-form" id="confirm-remove-folder">
+    <div class="popup-form-content">
+        <div class="add-update-folder-title">
+            Are you sure you want to delete the selected folder?
+        </div>
+        <div class="folder-form-message">
+            Items in the folder will not be deleted.
+        </div>
+        <div class="folder-form-buttons">
+            <a href="javascript:;" class="form-cancel-btn">No, Keep it</a>
+            <a href="javascript:;" class="form-submit-btn" id="remove-folder-item">Yes, Delete it!</a>
+        </div>
+    </div>
+</div>
+
+<div class="folder-popup-form" id="no-more-folder-credit">
+    <div class="popup-form-content">
+        <div class="add-update-folder-title" id="folder-limitation-message">
+
+        </div>
+        <div class="folder-form-message">
+            Unlock unlimited amount of folders by upgrading to one of our pro plans.
+        </div>
+        <div class="folder-form-buttons">
+            <a href="javascript:;" class="form-cancel-btn">Cancel</a>
+            <a href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>" target="_blank" class="form-submit-btn">See Pro Plans</a>
+        </div>
+    </div>
+</div>
+
+<div class="folder-popup-form" id="error-folder-popup">
+    <div class="popup-form-content">
+        <div class="add-update-folder-title" id="error-folder-popup-message">
+
+        </div>
+        <div class="folder-form-buttons">
+            <a href="javascript:;" class="form-cancel-btn">Close</a>
+        </div>
+    </div>
+</div>
