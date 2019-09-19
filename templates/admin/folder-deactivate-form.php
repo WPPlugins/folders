@@ -109,6 +109,8 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
     .folder-hidden-input textarea {
         padding: 10px;
         width: 100%;
+        height: 100px;
+        margin: 0 0 10px 0;
     }
 
     span.folder-error-message {
@@ -212,7 +214,9 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
     }
 
     .folder-form-field textarea {
-        height: 70px
+        width: 100%;
+        height: 100px;
+        margin-bottom: 10px;
     }
 
     .folder-help-button {
@@ -289,6 +293,10 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
     .folder-popup-body h3 {
         line-height: 24px;
     }
+    .folder-popup-overlay .form-control input {
+        width: 100%;
+        margin: 0 0 15px 0;
+    }
 </style>
 
 <div class="folder-popup-overlay">
@@ -299,6 +307,9 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
             </div>
             <div class="folder-popup-body">
                 <h3><?php esc_html_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Folders :)', WCP_FOLDER); ?></h3>
+                <div class="form-control">
+                    <input type="email" value="<?php echo get_option( 'admin_email' ) ?>" placeholder="<?php echo _e("Email address", WCP_FOLDER) ?>" id="folder-deactivate-email_id">
+                </div>
                 <div class="form-control">
                     <label></label>
                     <textarea placeholder="<?php esc_html_e("Your comment", WCP_FOLDER) ?>" id="folder-comment"></textarea>
@@ -367,6 +378,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                 event.preventDefault();
 
                 var _reason = jQuery('#folder-comment').val();
+                var _email_id = jQuery('#folder-deactivate-email_id').val();
 
                 $.ajax({
                     url: ajaxurl,
@@ -374,6 +386,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                     data: {
                         action: 'folder_plugin_deactivate',
                         reason: _reason,
+                        email_id: _email_id,
                         nonce: '<?php echo esc_attr(wp_create_nonce('wcp_folder_deactivate_nonce')) ?>'
                     },
                     beforeSend: function () {

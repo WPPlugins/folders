@@ -1001,9 +1001,11 @@ if(wcp_settings.post_type == "attachment") {
 				});
 			}
 			jQuery(document).ajaxComplete(function(ev, jqXHR, settings) {
-				actionName = settings.data;
-				if(actionName.indexOf("action=delete-post&id=") == 0) {
-					resetMediaData(0);
+				var actionName = settings.data;
+				if (typeof actionName != "undefined") {
+					if (actionName.indexOf("action=delete-post&id=") == 0) {
+						resetMediaData(0);
+					}
 				}
 			});
 		}
