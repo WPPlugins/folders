@@ -413,9 +413,13 @@ class WCP_Folders
         $hierarchy = _get_term_hierarchy( $taxonomy );
 
         $hierarchical_terms = array();
-        foreach ( $terms as $term ) {
-            $hierarchical_terms[] = $term;
-            $hierarchical_terms = self::add_child_terms_recursive( $taxonomy, $hierarchical_terms, $hierarchy, $term->term_id, 1 );
+        if(!empty($terms)) {
+            foreach ($terms as $term) {
+                if(isset($term->term_id)) {
+                    $hierarchical_terms[] = $term;
+                    $hierarchical_terms = self::add_child_terms_recursive($taxonomy, $hierarchical_terms, $hierarchy, $term->term_id, 1);
+                }
+            }
         }
 
         return $hierarchical_terms;
