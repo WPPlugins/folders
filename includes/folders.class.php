@@ -61,6 +61,8 @@ class WCP_Folders
         add_action( 'wp_ajax_wcp_folder_send_message_to_owner', array( $this, 'wcp_folder_send_message_to_owner' ) );
         /* Get default list */
         add_action( 'wp_ajax_wcp_get_default_list', array( $this, 'wcp_get_default_list' ) );
+        /* Get default list */
+        add_action( 'wp_ajax_get_folders_default_list', array( $this, 'get_folders_default_list' ) );
         /* Auto select folder for new page, post */
         add_action('new_to_auto-draft', array($this, 'new_to_auto_draft'), 10);
         /* for media */
@@ -313,6 +315,34 @@ class WCP_Folders
         die;
     }
 
+    function get_folders_default_list() {
+        $postData = filter_input_array(INPUT_POST);
+
+        $post_type = $postData['type'];
+
+        if($post_type != 'attachment') {
+            $total_posts = self::get_total_posts($post_type);
+        } else {
+            $total_posts = wp_count_posts($post_type)->inherit;
+        }
+
+        $empty_items = self::get_total_empty_posts($post_type);
+
+        $post_type = self::get_custom_post_type($post_type);
+
+        $terms_data = WCP_Tree::get_full_tree_data($post_type);
+
+        $response = array(
+            'status' => 1,
+            'data' => $terms_data,
+            'total_items' => $total_posts,
+            'empty_items' => $empty_items
+        );
+        echo json_encode($response);
+        die;
+
+    }
+
     function save_media_terms( $post_id ) {
         if ( wp_is_post_revision( $post_id ) ) {
             return;
@@ -400,28 +430,74 @@ class WCP_Folders
     }
 
     public function get_terms_hierarchical( $taxonomy ) {
+//        $terms = get_terms( array(
+//            'taxonomy'      => $taxonomy,
+//            'hide_empty'    => false,
+//            'parent'        => 0,
+//            'orderby' => 'meta_value_num',
+//            'order' => 'ASC',
+//            'update_count_callback' => '_update_generic_term_count',
+//            'meta_query' => [[
+//                'key' => 'wcp_custom_order',
+//                'type' => 'NUMERIC',
+//            ]]
+//        ) );
+//
+//        if ( empty( $terms ) ) {
+//            return false;
+//        }
+//
+//        $hierarchy = _get_term_hierarchy( $taxonomy );
+//
+//        $hierarchical_terms = array();
+//        if(!empty($terms)) {
+//            foreach ($terms as $term) {
+//                if(isset($term->term_id)) {
+//                    $hierarchical_terms[] = $term;
+//                    $hierarchical_terms = self::add_child_terms_recursive($taxonomy, $hierarchical_terms, $hierarchy, $term->term_id, 1);
+//                }
+//            }
+//        }
+//
+//        return $hierarchical_terms;
         $terms = get_terms( array(
             'taxonomy'      => $taxonomy,
             'hide_empty'    => false,
             'parent'        => 0,
-        ) );
-
-        if ( empty( $terms ) ) {
-            return false;
-        }
-
-        $hierarchy = _get_term_hierarchy( $taxonomy );
-
+            'orderby' => 'meta_value_num',
+            'order' => 'ASC',
+            'update_count_callback' => '_update_generic_term_count',
+            'meta_query' => [[
+                'key' => 'wcp_custom_order',
+                'type' => 'NUMERIC',
+            ]]
+        ));
         $hierarchical_terms = array();
-        if(!empty($terms)) {
-            foreach ($terms as $term) {
-                if(isset($term->term_id)) {
-                    $hierarchical_terms[] = $term;
-                    $hierarchical_terms = self::add_child_terms_recursive($taxonomy, $hierarchical_terms, $hierarchy, $term->term_id, 1);
-                }
-            }
+        foreach ($terms as $term) {
+            $hierarchical_terms[] = $term;
+            $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, "-");
         }
+        return $hierarchical_terms;
+    }
 
+    public static function get_child_terms($taxonomy, $hierarchical_terms, $term_id, $separator = "-") {
+        $terms = get_terms( array(
+            'taxonomy'      => $taxonomy,
+            'hide_empty'    => false,
+            'parent'        => $term_id,
+            'orderby' => 'meta_value_num',
+            'order' => 'ASC',
+            'update_count_callback' => '_update_generic_term_count',
+            'meta_query' => [[
+                'key' => 'wcp_custom_order',
+                'type' => 'NUMERIC',
+            ]]
+        ));
+        foreach ($terms as $term) {
+            $term->name = $separator." ".$term->name;
+            $hierarchical_terms[] = $term;
+            $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, $separator."-");
+        }
         return $hierarchical_terms;
     }
 
@@ -896,10 +972,15 @@ class WCP_Folders
                 $taxonomy = self::sanitize_options($postData['taxonomy']);
             }
             if (is_array($postArray)) {
+                $post_type = self::get_custom_post_type($type);
                 foreach ($postArray as $post) {
-                    $post_type = self::get_custom_post_type($type);
-                    if(!empty($taxonomy)) {
-                        wp_remove_object_terms($post, $taxonomy, $post_type);
+                    $terms = get_the_terms($post, $post_type);
+                    if (!empty($terms)) {
+                        foreach ($terms as $term) {
+                            if(!empty($taxonomy) && ($term->term_id == $taxonomy || $term->slug == $taxonomy)) {
+                                wp_remove_object_terms($post, $term->term_id, $post_type);
+                            }
+                        }
                     }
                     wp_set_post_terms($post, $folderID, $post_type, $status);
                 }
@@ -961,7 +1042,7 @@ class WCP_Folders
             $terms = get_the_terms($postID, $folder_post_type);
             if (!empty($terms)) {
                 foreach ($terms as $term) {
-                       if(!empty($taxonomy) && ($term->term_id == $taxonomy || $term->slug == $taxonomy)) {
+                    if(!empty($taxonomy) && ($term->term_id == $taxonomy || $term->slug == $taxonomy)) {
                         wp_remove_object_terms($postID, $term->term_id, $folder_post_type);
                     }
                 }
@@ -1394,10 +1475,11 @@ class WCP_Folders
                     $rename_nonce = wp_create_nonce('wcp_folder_rename_term_'.$result['term_id']);
                     $highlight_nonce = wp_create_nonce('wcp_folder_highlight_term_'.$result['term_id']);
                     $term_nonce = wp_create_nonce('wcp_folder_term_'.$result['term_id']);
-                    $string = "<li data-nonce='{$term_nonce}' data-star='{$highlight_nonce}' data-rename='{$rename_nonce}' data-delete='{$delete_nonce}' data-slug='{$result['term_id']}' class='ui-state-default route' id='wcp_folder_{$result['term_id']}' data-folder-id='{$result['term_id']}'><h3 class='title' id='title_{$result['term_id']}'><span class='title-text'>{$postData['name']}</span> <span class='update-inline-record'></span><span class='star-icon'></span> </h3><span class='nav-icon'><i class='wcp-icon folder-icon-arrow_right'></i></span><span class='ui-icon'><i class='wcp-icon folder-icon-folder'></i></span>	<ul class='space' id='space_{$result['term_id']}'>";
+                    $string = "<li data-nonce='{$term_nonce}' data-star='{$highlight_nonce}' data-rename='{$rename_nonce}' data-delete='{$delete_nonce}' data-slug='{$result['term_id']}' class='ui-state-default route new-folders' id='wcp_folder_{$result['term_id']}' data-folder-id='{$result['term_id']}'><h3 class='title is-new-item' id='title_{$result['term_id']}'><span class='title-text'>{$postData['name']}</span> <span class='update-inline-record'></span><span class='star-icon'></span> </h3><span class='nav-icon'><i class='wcp-icon folder-icon-arrow_right'></i></span><span class='ui-icon'><i class='wcp-icon folder-icon-folder'></i></span>	<ul class='space' id='space_{$result['term_id']}'>";
                     $string .= "</ul></li>";
                     $response['term_data'] = $string;
                     $response['parent_id'] = $parent;
+                    $response['term_id'] = $result['term_id'];
 
                     $is_active = 1;
                     $folders = -1;

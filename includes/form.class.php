@@ -12,7 +12,13 @@ class WCP_Forms {
         <div class="wcp-custom-form">
             <div class="form-title">
                 <?php esc_html_e("Folders", WCP_FOLDER) ?>
-                <a href="javascript:;" class="add-new-folder" id="add-new-folder"><span class="folder-icon-create_new_folder"></span> <span><?php esc_html_e("New Folder", WCP_FOLDER) ?></span></a>
+                <a href="javascript:;" class="add-new-folder" id="add-new-folder">
+                    <span class="folder-icon-create_new_folder"></span>
+                    <span><?php esc_html_e("New Folder", WCP_FOLDER) ?></span>
+                </a>
+                <span class="folder-loader-ajax">
+                    <img src="<?php echo esc_url(admin_url('/images/spinner.gif')); ?>" alt="">
+                </span>
                 <div class="clear"></div>
             </div>
             <div class="form-options">

@@ -1053,7 +1053,18 @@ span.media-info-message.active {
     display: block;
 }
 
-
+.sticky-menu #adminmenuwrap {
+    position: relative !important;
+}
+span.folder-loader-ajax {
+    float: right;
+    margin: 0px 8px 0 0;
+    line-height: 30px;
+    display:none;
+}
+.folder-loader-ajax.active {
+    display: inline-block;
+}
 @media screen and (max-width: 1300px) {
     .tree-structure li {
         width: 20%;

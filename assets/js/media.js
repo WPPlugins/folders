@@ -4,7 +4,34 @@
         createFilters: function() {
             var filters = {};
             _.each(folders_media_options.terms || {}, function(term, index) {
-                filters[index] = {
+                filters[term.term_id] = {
+                    text: term.name + ' (' + term.count + ')',
+                    props: {
+                        'media_folder': term.slug
+                    }
+                };
+            });
+            filters.all = {
+                text: 'Select a folder >>',
+                props: {
+                    'media_folder': ''
+                },
+                priority: 10
+            };
+            filters.unassigned = {
+                text: '(Unassigned)',
+                props: {
+                    'media_folder': "-1"
+                },
+                priority: 10
+            };
+            console.log(filters);
+            this.filters = filters;
+        },
+        change: function() {
+            var filters = {};
+            _.each(folders_media_options.terms || {}, function(term, index) {
+                filters[term.term_id] = {
                     text: term.name + ' (' + term.count + ')',
                     props: {
                         'media_folder': term.slug
@@ -26,6 +53,10 @@
                 priority: 10
             };
             this.filters = filters;
+            var filter = this.filters[ this.el.value ];
+            if ( filter ) {
+                this.model.set( filter.props );
+            }
         }
     });
 
