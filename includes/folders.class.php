@@ -493,10 +493,14 @@ class WCP_Folders
                 'type' => 'NUMERIC',
             ]]
         ));
-        foreach ($terms as $term) {
-            $term->name = $separator." ".$term->name;
-            $hierarchical_terms[] = $term;
-            $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, $separator."-");
+        if(!empty($terms)) {
+            foreach ($terms as $term) {
+                if(isset($term->name)) {
+                    $term->name = $separator . " " . $term->name;
+                    $hierarchical_terms[] = $term;
+                    $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, $separator . "-");
+                }
+            }
         }
         return $hierarchical_terms;
     }
