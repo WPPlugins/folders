@@ -239,6 +239,7 @@ button#wcp-save-folder {
     cursor: move;
     left: 5px;
     top: 2px;
+    height: 26px;
 }
 .route.active-item > span.ui-icon {
     background: #008ec2;
@@ -255,9 +256,21 @@ button#wcp-save-folder {
 .wcp-parent.active > i.fa-folder:before {
     content: "\f07c";
 }
+.wcp-container .route .title img {
+    display: none;
+    width: 14px;
+    height: 14px;
+    margin: 5px auto 0;
+}
 .wcp-container .route .title:hover {
     background: #dfdfdf;
     cursor: pointer;
+}
+.wcp-container .route .title:hover img {
+    display: block;
+}
+.wcp-container .route .title:hover .ui-icon i {
+    display: none;
 }
 body.no-hover-css .wcp-container .route .title:hover {
     background: transparent;
