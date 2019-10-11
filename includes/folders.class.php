@@ -462,10 +462,11 @@ class WCP_Folders
 //        return $hierarchical_terms;
         $terms = get_terms( array(
             'taxonomy'      => $taxonomy,
-            'hide_empty'    => false,
-            'parent'        => 0,
+            'hide_empty' => false,
+            'parent'   => 0,
             'orderby' => 'meta_value_num',
             'order' => 'ASC',
+            'hierarchical' => false,
             'update_count_callback' => '_update_generic_term_count',
             'meta_query' => [[
                 'key' => 'wcp_custom_order',
@@ -487,6 +488,7 @@ class WCP_Folders
             'parent'        => $term_id,
             'orderby' => 'meta_value_num',
             'order' => 'ASC',
+            'hierarchical' => false,
             'update_count_callback' => '_update_generic_term_count',
             'meta_query' => [[
                 'key' => 'wcp_custom_order',
@@ -582,7 +584,7 @@ class WCP_Folders
             'show_option_all'   =>  esc_html__('All Folders', WCP_FOLDER ),
             'show_option_none'   =>  esc_html__('(Unassigned)', WCP_FOLDER ),
             'option_none_value' => -1,
-            'orderby'           => 'name',
+            'orderby'           => 'meta_value_num',
             'order'             => 'ASC',
             'show_count'        => true,
             'hide_empty'        => false,
@@ -594,6 +596,10 @@ class WCP_Folders
             'class'             => '',
             'taxonomy'          => 'media_folder',
             'value_field'       => 'slug',
+            'meta_query' => [[
+                'key' => 'wcp_custom_order',
+                'type' => 'NUMERIC',
+            ]]
         ) );
 
     }

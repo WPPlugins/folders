@@ -1170,6 +1170,10 @@ if(wcp_settings.post_type == "attachment") {
 			} else {
 				eraseCookie("media-select-mode");
 			}
+
+			if(jQuery("#media-attachment-taxonomy-filter").length) {
+				resetMediaData(0);
+			}
 		}, 1000);
 	});
 
