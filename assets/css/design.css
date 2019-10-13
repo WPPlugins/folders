@@ -787,6 +787,7 @@ div#custom-menu {
     -webkit-border-radius: 5px;
     margin-top: 0px;
     cursor: none;
+    font-size: 12px;
 }
 .media-frame, .media-frame-content, .media-frame .attachments-browser {
     overflow: inherit;

@@ -755,18 +755,33 @@ jQuery(document).ready(function(){
 		});
 	});
 
-	jQuery(".wcp-move-multiple").draggable({
-		/*cancel: "a.ui-icon",*/
-		revert: "invalid",
-		containment: "document",
-		helper: "clone",
-		cursor: "move",
-		start: function( event, ui){
-			jQuery("body").addClass("no-hover-css");
-		},
-		stop: function( event, ui ) {
-			jQuery("body").removeClass("no-hover-css");
-		}
+	jQuery(".wcp-move-multiple").livequery(function(){
+		jQuery(this).draggable({
+			revert: "invalid",
+			containment: "document",
+			helper: function (event, ui) {
+				jQuery(".selected-items").remove();
+				selectedItems = jQuery("#the-list th input:checked").length;
+				if(selectedItems > 0) {
+					selectedItems = (selectedItems == 0 || selectedItems == 1) ? "1 Item" : selectedItems + " Items";
+					return jQuery("<div class='selected-items'><span class='total-post-count'>" + selectedItems + " Selected</span></div>");
+				} else {
+					return  jQuery("<div class='selected-items'><span class='total-post-count'>Select Items to move</span></div>");
+				}
+			},
+			start: function( event, ui){
+				jQuery("body").addClass("no-hover-css");
+			},
+			cursor: "move",
+			cursorAt: {
+				left: 0,
+				top: 0
+			},
+			stop: function( event, ui ) {
+				jQuery(".selected-items").remove();
+				jQuery("body").removeClass("no-hover-css");
+			}
+		});
 	});
 
 	jQuery("h3.title").livequery(function(){
@@ -1199,13 +1214,15 @@ if(wcp_settings.post_type == "attachment") {
 					}
 				}
 				if(res.taxonomies.length) {
-					folders_media_options.terms = res.taxonomies;
-					var selectedDD = jQuery("#media-attachment-taxonomy-filter");
-					selectedDD.html("<option value='all'>All Folders</option><option value='unassigned'>(Unassigned)</option>");
-					for(i=0; i<res.taxonomies.length; i++) {
-						selectedDD.append("<option value='"+res.taxonomies[i].term_id+"'>"+res.taxonomies[i].name+" ("+res.taxonomies[i].count+")</option>");
+					if(jQuery("#media-attachment-taxonomy-filter").length) {
+						folders_media_options.terms = res.taxonomies;
+						var selectedDD = jQuery("#media-attachment-taxonomy-filter");
+						selectedDD.html("<option value='all'>All Folders</option><option value='unassigned'>(Unassigned)</option>");
+						for (i = 0; i < res.taxonomies.length; i++) {
+							selectedDD.append("<option value='" + res.taxonomies[i].term_id + "'>" + res.taxonomies[i].name + " (" + res.taxonomies[i].count + ")</option>");
+						}
+						selectedDD.val(selectedVal);
 					}
-					selectedDD.val(selectedVal);
 				}
 				if(activeRecordID != "") {
 					jQuery("#wcp_folder_"+activeRecordID).addClass("active-item");

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Folders
  * Description: Arrange media, pages, custom post types and posts into folders
- * Version: 2.2.8
+ * Version: 2.2.9
  * Author: Premio
  * Author URI: https://premio.io/downloads/folders/
  */
@@ -15,8 +15,13 @@ define('WCP_FOLDER', 'folders');
 define('WCP_FOLDER_VAR', 'folders_settings');
 define("WCP_DS", DIRECTORY_SEPARATOR);
 define('WCP_FOLDER_URL',plugin_dir_url(__FILE__));
-define('WCP_FOLDER_VERSION',"2.2.8");
+define('WCP_FOLDER_VERSION',"2.2.9");
 
 include_once plugin_dir_path(__FILE__)."includes/folders.class.php";
 register_activation_hook( __FILE__, array( 'WCP_Folders', 'activate' ) );
 WCP_Folders::get_instance();
+
+/* Affiliate Class*/
+if(is_admin()) {
+    include_once plugin_dir_path(__FILE__)."includes/class-affiliate.php";
+}
