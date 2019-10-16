@@ -298,6 +298,8 @@ jQuery(document).ready(function(){
 
 	jQuery(document).on("click", "h3.title", function(e) {
 		e.stopPropagation();
+		jQuery(".un-categorised-items").removeClass("active-item");
+		jQuery(".header-posts a").removeClass("active-item");
 		activeRecordID = jQuery(this).closest("li.route").data("folder-id");
 		if(!jQuery("#media-attachment-taxonomy-filter").length) {
 			folderCurrentURL = wcp_settings.page_url + jQuery(this).closest("li.route").data("slug");
@@ -462,6 +464,8 @@ jQuery(document).ready(function(){
 	jQuery(".header-posts").click(function(){
 		activeRecordID = "";
 		jQuery(".wcp-container .route").removeClass("active-item");
+		jQuery(".un-categorised-items").removeClass("active-item");
+		jQuery(".header-posts a").addClass("active-item");
 		if(!jQuery("#media-attachment-taxonomy-filter").length) {
 			folderCurrentURL = wcp_settings.page_url;
 			jQuery(".folder-loader-ajax").addClass("active");
@@ -482,6 +486,8 @@ jQuery(document).ready(function(){
 	jQuery(".un-categorised-items").click(function(){
 		activeRecordID = "-1";
 		jQuery(".wcp-container .route").removeClass("active-item");
+		jQuery(".header-posts a").removeClass("active-item");
+		jQuery(".un-categorised-items").addClass("active-item");
 		if(!jQuery("#media-attachment-taxonomy-filter").length) {
 			folderCurrentURL = wcp_settings.page_url+"-1";
 			jQuery(".folder-loader-ajax").addClass("active");

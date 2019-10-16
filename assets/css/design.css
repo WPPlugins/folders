@@ -354,6 +354,9 @@ a#expand-collapse-list.all-open span:before {
     display: inline-block;
     vertical-align: top;
 }
+.un-categorised-items {
+    border-radius: 3px;
+}
 .header-posts a, .un-categorised-items a {
     color: #444444;
     padding: 7px;
@@ -363,8 +366,19 @@ a#expand-collapse-list.all-open span:before {
     font-size: 14px;
     line-height: 18px;
 }
-.header-posts a:hover, .un-categorised-items:hover {
+.header-posts a:hover, .un-categorised-items:hover, .un-categorised-items.active-item {
     background: #dfdfdf;
+    border-radius: 3px;
+}
+.header-posts a.active-item, .un-categorised-items.active-item {
+    background: #008ec2 !important;
+    color: #fff !important;
+}
+.un-categorised-items.active-item a {
+    color: #fff !important;
+}
+.un-categorised-items.active-item a span, .header-posts a.active-item span.total-count {
+    color: #444444 !important;
 }
 span.total-count {
     float: right;
@@ -517,11 +531,11 @@ li.active-menu {
 th#wcp_move {
     width: 20px;
 }
-td.wcp_move.column-wcp_move {
+.wp-list-table tr td .wcp-move-file {
     vertical-align: middle;
     opacity: 0;
 }
-.wp-list-table tr:hover .column-wcp_move:hover, .wp-list-table td.wcp_move.column-wcp_move.wcp-draggable {
+.wp-list-table tr:hover td .wcp-move-file, .wp-list-table td.wcp_move.column-wcp_move.wcp-draggable {
     opacity: 1;
 }
 .wcp-drop-hover {

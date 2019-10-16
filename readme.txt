@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.2
-Stable tag: 2.2.9
+Stable tag: 2.3
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -59,6 +59,7 @@ Digital Agencies: You're creating all sorts of content for your clients daily - 
 * Drag and drop pages, posts, and media library
 * Select specific folders when you add media to your pages, posts or any other post type.
 * Drag and drop folders, change order, and hierarchy
+* Select a default folder for your media library, posts, pages, and custom posts - you can select the folder that will load by default when you open your media library, pages, posts, and custom posts. For example, you can show all the unassigned files whenever you open the media library.
 * Bulk select images and media files and drag them to any folder. No worries, you can also drag and drop media library files one-by-one if you want :)
 * Rename folders
 * Monitor all the unassigned media library files, posts, pages, and custom posts so you can organize them easily to your folders
@@ -132,6 +133,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 2.3 =
+Select a default folder for your media library, pages, posts, and custom posts. We've also added a knowledge base with all FAQs.
 
 = 2.2.9 =
 Better media library to folders bulk drag and drop in list mode

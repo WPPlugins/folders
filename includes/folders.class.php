@@ -77,6 +77,9 @@ class WCP_Folders
         add_filter('pre-upload-ui', array($this, 'show_dropdown_on_media_screen'));
         add_action('add_attachment', array($this, 'add_attachment_category'));
 
+        /* check for default folders */
+        add_filter('pre_get_posts', array($this, 'check_for_default_folders'));
+
         $options = get_option("folders_settings");
 
         $options = is_array($options)?$options:array();
@@ -104,6 +107,42 @@ class WCP_Folders
         }
 
         add_action("wp_ajax_folder_update_status", array($this, 'folder_update_status'));
+    }
+
+    public function check_for_default_folders() {
+        global $typenow;
+        $isAjax = (defined('DOING_AJAX') && DOING_AJAX)?1:0;
+        $options = get_option('folders_settings');
+        $options = (empty($options) || !is_array($options))?array():$options;
+        if(!$isAjax && in_array($typenow, $options)) {
+            $default_folders = get_option('default_folders');
+            $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
+            if ($typenow == "attachment") {
+                $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
+                if(!isset($_REQUEST['media_folder'])) {
+                    if(isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
+                        $admin_url .= $default_folders[$typenow];
+                        wp_redirect($admin_url);
+                        exit;
+                    }
+                }
+            } else {
+                $admin_url = admin_url("edit.php?post_type=" . $typenow);
+                if (isset($_GET['s']) && !empty($_GET['s'])) {
+                    $admin_url .= "&s=" . $_GET['s'];
+                }
+                $post_type = self::get_custom_post_type($typenow);
+                $admin_url .= "&{$post_type}=";
+                if(!isset($_REQUEST[$post_type])) {
+                    if(isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
+                        $admin_url .= $default_folders[$typenow];
+                        wp_redirect($admin_url);
+                        exit;
+                    }
+                }
+            }
+        }
+//        echo "2121"; die;
     }
 
     public function folder_update_status() {
@@ -2023,6 +2062,7 @@ class WCP_Folders
     public function plugin_action_links($links)
     {
         array_unshift($links, '<a href="' . admin_url("admin.php?page=wcp_folders_settings") . '" >' .  esc_html__('Settings', WCP_FOLDER) . '</a>');
+        $links['need_help'] = '<a target="_blank" href="https://premio.io/help/folders/?utm_source=pluginspage" >'.__( 'Need help?', WCP_FOLDER ).'</a>';
         $links['pro'] = '<a class="wcp-folder-upgrade-button" href="'.admin_url("admin.php?page=wcp_folders_upgrade").'" >'.__( 'Upgrade', WCP_FOLDER ).'</a>';
         return $links;
     }
@@ -2081,6 +2121,7 @@ class WCP_Folders
     function folders_register_settings()
     {
         register_setting('folders_settings', 'folders_settings1', 'folders_settings_validate');
+        register_setting('default_folders', 'default_folders');
 
         self::check_and_set_post_type();
 
@@ -2204,6 +2245,21 @@ class WCP_Folders
         if($is_shown === false) {
             include_once dirname(dirname(__FILE__)) . "/templates/admin/update.php";
         } else {
+            $options = get_option('folders_settings');
+            $options = (empty($options) || !is_array($options)) ?array():$options;
+            $post_types = get_post_types( array( 'public' => true ), 'objects' );
+            $terms_data = array();
+            foreach ($post_types as $post_type) {
+                if(in_array($post_type->name, $options)) {
+                    $term = $post_type->name;
+                    $term = self::get_custom_post_type($term);
+                    $categories = self::get_terms_hierarchical($term);
+                    $terms_data[$post_type->name] = $categories;
+                } else {
+                    $terms_data[$post_type->name] = array();
+                }
+            }
+
             include_once dirname(dirname(__FILE__)) . "/templates/admin/general-settings.php";
         }
 

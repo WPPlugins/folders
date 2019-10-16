@@ -49,6 +49,18 @@ if($typenow == "page") {
 }
 $display_status = "wcp_dynamic_display_status_" . $typenow;
 $display_status = get_option($display_status);
+$post_type = WCP_Folders::get_custom_post_type($typenow);
+$active_class = "";
+$active_all_class = "";
+if(!empty($post_type)) {
+    if(isset($_REQUEST[$post_type]) && $_REQUEST[$post_type] == -1) {
+        $active_class = "active-item";
+    }
+
+    if(!isset($_REQUEST[$post_type]) || $_REQUEST[$post_type] == "") {
+        $active_all_class = "active-item";
+    }
+}
 ?>
 <div id="wcp-content" class="<?php echo esc_attr(isset($display_status) && $display_status == "hide"?"hide-folders-area":"")  ?>" >
     <div id="wcp-content-resize">
@@ -60,9 +72,9 @@ $display_status = get_option($display_status);
             <div class='wcp-container'>
                 <?php echo $form_html ?>
                 <div class="header-posts">
-                    <a href="javascript:;" class="all-posts"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_html_e("All ".$title, WCP_FOLDER) ?> <span class="total-count"><?php echo esc_attr($total_posts) ?></span></a>
+                    <a href="javascript:;" class="all-posts <?php echo esc_attr($active_all_class) ?>"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_html_e("All ".$title, WCP_FOLDER) ?> <span class="total-count"><?php echo esc_attr($total_posts) ?></span></a>
                 </div>
-                <div class="un-categorised-items">
+                <div class="un-categorised-items <?php echo esc_attr($active_class) ?>">
                     <a href="javascript:;" class="un-categorized-posts"><?php esc_html_e("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo esc_attr($total_empty) ?></span> </a>
                 </div>
                 <div id="custom-menu" class="wcp-custom-menu <?php echo ($status==1)?"active":"" ?>">
