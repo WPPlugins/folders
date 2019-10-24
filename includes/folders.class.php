@@ -110,11 +110,11 @@ class WCP_Folders
     }
 
     public function check_for_default_folders() {
-        global $typenow;
+        global $typenow, $current_screen;
         $isAjax = (defined('DOING_AJAX') && DOING_AJAX)?1:0;
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
-        if(!$isAjax && in_array($typenow, $options)) {
+        if(!$isAjax && in_array($typenow, $options) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
             $default_folders = get_option('default_folders');
             $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
             if ($typenow == "attachment") {

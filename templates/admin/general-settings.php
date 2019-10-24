@@ -92,7 +92,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         </th>
                         <td>
                             <select class="hide-show-option <?php echo esc_attr($is_checked) ?>" id="folders_for_<?php echo esc_attr($post_type->name); ?>" name="default_folders[<?php echo esc_attr($post_type->name); ?>]" ?>">
-                                <option value="">All <?php echo esc_attr($post_type->label) ?> Folders</option>
+                                <option value="">All <?php echo esc_attr($post_type->label) ?> Folder</option>
                                 <option value="-1" <?php echo ($selected_id == -1)?"selected":"" ?>>Unassigned <?php echo esc_attr($post_type->label) ?></option>
                                 <?php
                                 if(isset($terms_data[$post_type->name]) && !empty($terms_data[$post_type->name])) {
@@ -118,7 +118,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         </th>
                         <td>
                             <select class="hide-show-option <?php echo esc_attr($is_checked) ?>" id="folders_for_<?php echo esc_attr($post_type->name); ?>" name="default_folders[<?php echo esc_attr($post_type->name); ?>]" ?>">
-                                <option value="">All <?php echo esc_attr($post_type->label) ?> Folders</option>
+                                <option value="">All <?php echo esc_attr($post_type->label) ?> Folder</option>
                                 <option value="-1" <?php echo ($selected_id == -1)?"selected":"" ?>>Unassigned <?php echo esc_attr($post_type->label) ?></option>
                                 <?php
                                 if(isset($terms_data[$post_type->name]) && !empty($terms_data[$post_type->name])) {
