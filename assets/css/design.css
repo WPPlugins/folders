@@ -76,6 +76,7 @@
 
 .wcp-container .first-space {
     margin-left: 10px;
+    top: 10px;
 }
 
 i.fa-caret-right {
@@ -290,11 +291,21 @@ body.no-hover-css .wcp-container .route .title:hover {
     -webkit-box-shadow: 0 3px 5px -3px #333333;
     -moz-box-shadow: 0 3px 5px -3px #333333;
     box-shadow: 0 3px 5px -3px #333333;
+    position: relative;
 }
 .add-new-folder:hover, .add-new-folder:focus {
-    background: #bc0f50;
+    /*background: #bc0f50;*/
     color: #ffffff;
-    border: solid 1px #bc0f50
+    /*border: solid 1px #bc0f50;*/
+}
+.add-new-folder:hover:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.10);
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 .add-new-folder span {
     display: block;
@@ -309,7 +320,7 @@ body.no-hover-css .wcp-container .route .title:hover {
 .form-options {
     background: #fff;
     padding: 10px 10px 0 10px;
-    margin: 10px 0 0px;
+    margin: 0 0px;
 }
 .form-options ul {
     margin: 0;
@@ -333,7 +344,7 @@ body.no-hover-css .wcp-container .route .title:hover {
     vertical-align: middle;
     border: solid 1px #ccc;
     border-radius: 3px;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
 }
 .form-options li.last a {
     padding: 3px;
@@ -496,7 +507,7 @@ display: inline;
 .form-loader {
     width: 100%;
     height: 5px;
-    margin: 0 0 20px;
+    margin: 0 0 10px;
 }
 .form-loader-count {
     width: 0;
@@ -899,11 +910,22 @@ button.button.organize-button {
     -webkit-box-shadow: 0 3px 5px -3px #333333;
     -moz-box-shadow: 0 3px 5px -3px #333333;
     box-shadow: 0 3px 5px -3px #333333;
+    position: relative;
 }
 button.button.organize-button:hover, button.button.organize-button:focus {
-    background: #bc0f50;
+    /*background: #bc0f50;*/
     color: #ffffff;
-    border: solid 1px #bc0f50;
+    /*border: solid 1px #bc0f50;*/
+}
+
+button.button.organize-button:hover:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.10);
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 .tree-structure-content ul {
     margin: 0;
@@ -1002,7 +1024,7 @@ span.media-info-message.active {
     -moz-border-radius: 10px;
     border-radius: 10px;
 }
-.folder-form-buttons a {
+.folder-form-buttons a, .folder-form-buttons button {
     display: inline-block;
     padding: 10px 20px;
     text-decoration: none;
@@ -1011,11 +1033,83 @@ span.media-info-message.active {
     line-height: 22px;
     border-radius: .25em;
     color: #ffffff;
+    border: none;
 }
-.folder-form-buttons a span {
+.folder-form-buttons a span, .folder-form-buttons button span {
     -webkit-animation: fa-spin 0.75s infinite linear;
     animation: fa-spin 0.75s infinite linear;
 }
+
+[data-tooltip] {
+    position: relative; /* opinion 1 */
+}
+
+/* Applies to all tooltips */
+[data-tooltip]::before,
+[data-tooltip]::after {
+    text-transform: none; /* opinion 2 */
+    font-size: .9em; /* opinion 3 */
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    position: absolute;
+    display: none;
+    opacity: 0;
+}
+[data-tooltip]::before {
+    content: '';
+    border: 5px solid transparent; /* opinion 4 */
+    z-index: 1001; /* absurdity 1 */
+}
+[data-tooltip]::after {
+    content: attr(data-tooltip); /* magic! */
+
+    /* most of the rest of this is opinion */
+    font-family: Helvetica, sans-serif;
+    text-align: center;
+
+    /*
+      Let the content set the size of the tooltips
+      but this will also keep them from being obnoxious
+      */
+    min-width: 3em;
+    max-width: 21em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 1ch 1.5ch;
+    border-radius: .3ch;
+    box-shadow: 0 1em 2em -.5em rgba(0, 0, 0, 0.35);
+    background: #333;
+    color: #fff;
+    z-index: 1000; /* absurdity 2 */
+}
+
+/* Make the tooltips respond to hover */
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after {
+    display: block;
+    opacity: 1;
+}
+/* FLOW: UP */
+[data-tooltip]:not([flow])::before,
+[data-tooltip][flow^="up"]::before {
+    bottom: 100%;
+    border-bottom-width: 0;
+    border-top-color: #333;
+}
+[data-tooltip]:not([flow])::after,
+[data-tooltip][flow^="up"]::after {
+    bottom: calc(100% + 5px);
+}
+[data-tooltip]:not([flow])::before,
+[data-tooltip]:not([flow])::after,
+[data-tooltip][flow^="up"]::before,
+[data-tooltip][flow^="up"]::after {
+    left: 50%;
+    transform: translate(-50%, -.5em);
+}
+
 @-webkit-keyframes fa-spin {
     0% {
         -webkit-transform: rotate(0deg);
@@ -1026,7 +1120,7 @@ span.media-info-message.active {
         transform: rotate(359deg);
     }
 }
-.folder-form-buttons a:hover, .folder-form-buttons a:focus {
+.folder-form-buttons a:hover, .folder-form-buttons a:focus, .folder-form-buttons button:hover, .folder-form-buttons button:focus {
     color: #ffffff;
     background-image: linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1));
 }

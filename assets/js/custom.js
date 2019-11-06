@@ -34,8 +34,9 @@ jQuery(document).ready(function(){
 	jQuery(document).on("click", ".popup-form-content", function (e) {
 		e.stopPropagation();
 	});
-	jQuery(document).on("click", "#save-folder-data", function(e){
+	jQuery(document).on("submit", "#save-folder-form", function(e){
 		e.stopPropagation();
+		e.preventDefault();
 
 		folderNameDynamic = jQuery("#add-update-folder-name").val();
 
@@ -79,9 +80,11 @@ jQuery(document).ready(function(){
 				}
 			});
 		}
+		return false;
 	});
-	jQuery(document).on("click", "#update-folder-data", function(e){
+	jQuery(document).on("submit", "#update-folder-form", function(e){
 		e.stopPropagation();
+		e.preventDefault();
 
 		folderNameDynamic = jQuery("#update-folder-item-name").val();
 
@@ -122,6 +125,7 @@ jQuery(document).ready(function(){
 				}
 			});
 		}
+		return false;
 	});
 	jQuery(document).on("click", "#remove-folder-item", function (e){
 		e.stopPropagation();
@@ -230,6 +234,7 @@ function removeFolderFromID() {
 	jQuery(".folder-popup-form").removeClass("disabled");
 	jQuery("#remove-folder-item").text("Yes, Delete it!");
 	jQuery("#confirm-remove-folder").show();
+	jQuery("#remove-folder-item").focus();
 }
 
 function resetMediaAndPosts() {
@@ -285,6 +290,19 @@ function add_active_item_to_list() {
 		jQuery(".tree-structure ul").append(liHtml);
 	});
 }
+
+document.onkeydown = function(evt) {
+	evt = evt || window.event;
+	var isEscape = false;
+	if ("key" in evt) {
+		isEscape = (evt.key === "Escape" || evt.key === "Esc");
+	} else {
+		isEscape = (evt.keyCode === 27);
+	}
+	if (isEscape) {
+		jQuery(".folder-popup-form").hide();
+	}
+};
 
 function add_menu_to_list() {
 	folderId = 0;
@@ -716,10 +734,12 @@ jQuery(document).ready(function(){
 			jQuery(this).removeClass("all-open");
 			jQuery(".has-sub-tree").removeClass("active");
 			statusType = 0;
+			jQuery(this).attr("data-tooltip","Expand");
 		} else {
 			jQuery(this).addClass("all-open");
 			statusType = 1;
 			jQuery(".has-sub-tree").addClass("active");
+			jQuery(this).attr("data-tooltip","Collapse");
 		}
 		folderIDs = "";
 		jQuery(".has-sub-tree").each(function(){
@@ -1150,17 +1170,18 @@ jQuery(document).ready(function(){
 			});
 		});
 	});
-
 	checkForExpandCollapse();
-})
+});
 
 function checkForExpandCollapse() {
 	add_menu_to_list();
 	currentStatus = true;
 	if((jQuery("#custom-menu .has-sub-tree").length == jQuery("#custom-menu .has-sub-tree.active").length) && jQuery("#custom-menu .has-sub-tree").length) {
 		jQuery("#expand-collapse-list").addClass("all-open");
+		jQuery("#expand-collapse-list").attr("data-tooltip","Collapse");
 	} else {
 		jQuery("#expand-collapse-list").removeClass("all-open");
+		jQuery("#expand-collapse-list").attr("data-tooltip","Expand");
 	}
 }
 

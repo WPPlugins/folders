@@ -104,7 +104,7 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div style="clear:both;"></div>
                                 </div>
                                 <div class="rpt_features rpt_features_2">
-                                    <div class="rpt_feature rpt_feature_2-0"><a href="javascript:void(0)" class="rpt_tooltip"><span                                                class="intool"><b></b><?php esc_html_e('Use Folders on 20 domains', WCP_FOLDER); ?></span><?php esc_html_e('20 website', WCP_FOLDER); ?>                                            <span                                                class="rpt_tooltip_plus"> +</span></a> </div>
+                                    <div class="rpt_feature rpt_feature_2-0"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b><?php esc_html_e('Use Folders on 50 domains', WCP_FOLDER); ?></span><?php esc_html_e('50 website', WCP_FOLDER); ?><span class="rpt_tooltip_plus"> +</span></a> </div>
                                     <div class="rpt_feature rpt_feature_1-1">
                                         <?php esc_html_e('Organize Pages, Posts and Media files', WCP_FOLDER); ?>
                                     </div>
@@ -113,20 +113,20 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_feature rpt_feature_0-4"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>You can create unlimited folders and sub-folders. On the Free plan it is limited to 10 folders in total</span>Unlimited folders<span class="rpt_tooltip_plus"> +</span></a></div>
                                     <div class="rpt_feature rpt_feature_0-5">
                                         <select data-key="0" class="multiple-options">
-                                            <option data-header="Renewals for 25% off" data-price="79" value="<?php echo esc_url($pro_url."3") ?>">
+                                            <option data-header="Renewals for 25% off" data-price="79" value="<?php echo esc_url($pro_url."10") ?>">
                                                 <?php esc_html_e("Updates & support for 1 year") ?>
                                             </option>
-                                            <option data-header="For 3 years" data-price="139" value="<?php echo esc_url($pro_url."8") ?>">
+                                            <option data-header="For 3 years" data-price="139" value="<?php echo esc_url($pro_url."11") ?>">
                                                 <?php esc_html_e("Updates & support for 3 years") ?>
                                             </option>
-                                            <option data-header="For lifetime" data-price="199" value="<?php echo esc_url($pro_url."9") ?>">
+                                            <option data-header="For lifetime" data-price="199" value="<?php echo esc_url($pro_url."12") ?>">
                                                 <?php esc_html_e("Updates & support for lifetime") ?>
                                             </option>
                                         </select>
                                     </div>
                                 </div>
                                 <div style="clear:both;"></div>
-                                <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=687&amp;edd_options[price_id]=3" class="rpt_foot rpt_foot_2">
+                                <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=687&amp;edd_options[price_id]=10" class="rpt_foot rpt_foot_2">
                                     <?php esc_html_e('Buy now', WCP_FOLDER); ?>
                                 </a>
                             </div>

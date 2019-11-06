@@ -35,7 +35,7 @@ class WCP_Forms {
                         <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php esc_html_e("Delete", WCP_FOLDER) ?></span> </a>
                     </li>
                     <li class="last">
-                        <a href="javascript:;" id="expand-collapse-list"><span class="icon folder-icon-expand_more"></span></span> </a>
+                        <a href="javascript:;" id="expand-collapse-list" class="folder-tooltip" data-tooltip=""><span class="icon folder-icon-expand_more"></span></a>
                     </li>
                 </ul>
                 <div class="upgrade-message">
