@@ -1,6 +1,5 @@
 <?php
-defined('ABSPATH') or wp_die('Nope, not accessing this');
-
+defined('ABSPATH') or die('Nope, not accessing this');
 class WCP_Forms {
     public function __construct() {
         parent::__construct();
@@ -9,13 +8,11 @@ class WCP_Forms {
     public static function get_form_html($option_data = "") {
         ob_start();
         ?>
+
         <div class="wcp-custom-form">
             <div class="form-title">
-                <?php esc_html_e("Folders", WCP_FOLDER) ?>
-                <a href="javascript:;" class="add-new-folder" id="add-new-folder">
-                    <span class="folder-icon-create_new_folder"></span>
-                    <span><?php esc_html_e("New Folder", WCP_FOLDER) ?></span>
-                </a>
+                <?php esc_html_e("Folders", WCP_FOLDER ) ?>
+                <a href="javascript:;" class="add-new-folder" id="add-new-folder"><span class="folder-icon-create_new_folder"></span> <span><?php esc_html_e("New Folder", WCP_FOLDER ) ?></span></a>
                 <span class="folder-loader-ajax">
                     <img class="active" src="<?php echo esc_url(admin_url('/images/spinner.gif')); ?>" alt="">
                     <svg id="successAnimation" fill="#F51366" class="animated" xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">
@@ -29,13 +26,16 @@ class WCP_Forms {
             <div class="form-options">
                 <ul>
                     <li>
-                        <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text"><?php esc_html_e("Rename", WCP_FOLDER) ?></span> </a>
+                        <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text"><?php esc_html_e("Rename", WCP_FOLDER ) ?></span> </a>
                     </li>
                     <li>
-                        <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php esc_html_e("Delete", WCP_FOLDER) ?></span> </a>
+                        <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php esc_html_e("Delete", WCP_FOLDER ) ?></span> </a>
                     </li>
                     <li class="last">
-                        <a href="javascript:;" id="expand-collapse-list" class="folder-tooltip" data-tooltip=""><span class="icon folder-icon-expand_more"></span></a>
+                        <a href="javascript:;" id="expand-collapse-list"><span class="icon folder-icon-expand_more"></span></a>
+                    </li>
+                    <li class="last folder-checkbox">
+                        <input type="checkbox" id="folder-hide-show-checkbox">
                     </li>
                 </ul>
                 <div class="upgrade-message">

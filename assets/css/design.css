@@ -258,6 +258,10 @@ button#wcp-save-folder {
 .wcp-parent.active > i.fa-folder:before {
     content: "\f07c";
 }
+.wcp-container .route .title:hover {
+    background: #dfdfdf;
+    cursor: pointer;
+}
 .wcp-container .route .title img {
     display: none;
     width: 14px;
@@ -319,7 +323,7 @@ body.no-hover-css .wcp-container .route .title:hover {
 }
 .form-options {
     background: #fff;
-    padding: 10px 10px 0 10px;
+    padding: 10px 0px 0 10px;
     margin: 0 0px;
 }
 .form-options ul {
@@ -337,7 +341,7 @@ body.no-hover-css .wcp-container .route .title:hover {
 .form-options li a {
     display: inline-block;
     text-decoration: none;
-    padding: 5px 12px;
+    padding: 5px 10px;
     color: #000;
     background: #ccc;
     box-shadow: 0 1px 0 #ccc;
@@ -543,6 +547,9 @@ li.active-menu {
 th#wcp_move {
     width: 20px;
 }
+td.wcp_move.column-wcp_move {
+    vertical-align: middle;
+}
 .wp-list-table tr td .wcp-move-file {
     vertical-align: middle;
     opacity: 0;
@@ -679,6 +686,7 @@ span.wcp-item {
 
 div#custom-menu {
     padding-bottom: 120px;
+    padding-left: 4px;
 }
 .wcp-container .route span.star-icon {
     position: relative;
@@ -879,9 +887,22 @@ span.upgrade-message a.pink, span.upgrade-message span.pink {
     width: 20px;
     height: 20px;
     cursor: pointer;
+    position: relative;
 }
-.wcp-hide-show-buttons .toggle-buttons:hover {
-    background: #bc0f50;
+.wcp-hide-show-buttons:hover .toggle-buttons:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.10);
+    position: absolute;
+    top: 0;
+    left: 0;
+    -webkit-border-top-right-radius: 50%;
+    -webkit-border-bottom-right-radius: 50%;
+    -moz-border-radius-topright: 50%;
+    -moz-border-radius-bottomright: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
 }
 .hide-folders-area .wcp-content {
     width: 0px !important;
@@ -980,15 +1001,16 @@ button.button.organize-button:hover:after {
 }
 span.media-info-message {
     vertical-align: middle;
-    line-height: 50px;
+    line-height: 20px;
     font-weight: bold;
     color: #f51366;
     padding: 0 0 0 20px;
     display: none !important;;
 }
 span.media-info-message.active {
-    display: inline-block !important;
+    display: block !important;
 }
+
 
 /* custom popup css */
 .folder-popup-form {
@@ -1110,6 +1132,29 @@ span.media-info-message.active {
     transform: translate(-50%, -.5em);
 }
 
+#remove-folder-item {
+    width: 126px !important;
+}
+.wp-core-ui .button-primary.select-all-item-btn {
+    margin: 11px 11px 11px 0;
+    display: none !important;
+}
+.wp-core-ui .button-primary.select-all-item-btn.active {
+    display: inline-block !important;
+}
+.form-options li.last.folder-checkbox {
+    padding: 8px 0 0 6px;
+}
+#custom-menu input.checkbox {
+    display: none;
+}
+#custom-menu.show-folder-checkbox input.checkbox {
+    display: block;
+    margin: 5px 0 0 0;
+}
+#custom-menu.show-folder-checkbox h3.title > .ui-icon > i, #custom-menu.show-folder-checkbox h3.title > .ui-icon > img{
+    display: none !important;
+}
 @-webkit-keyframes fa-spin {
     0% {
         -webkit-transform: rotate(0deg);
@@ -1324,7 +1369,9 @@ svg#successAnimation {
     -webkit-animation: 0.3s linear 0.9s both fadeIn;
     animation: 0.3s linear 0.9s both fadeIn;
 }
-
+.mCSB_scrollTools a+.mCSB_draggerContainer {
+    margin: 10px 0 !important;
+}
 @media screen and (max-width: 1300px) {
     .tree-structure li {
         width: 20%;

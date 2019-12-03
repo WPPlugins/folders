@@ -17,7 +17,7 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_description rpt_description_0">
                                         <?php esc_html_e('For small website owners', WCP_FOLDER); ?>
                                     </div>
-                                    <div class="rpt_price rpt_price_0">$19</div>
+                                    <div class="rpt_price rpt_price_0">$25</div>
                                     <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php esc_html_e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
@@ -33,13 +33,13 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_feature rpt_feature_0-4"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>You can create unlimited folders and sub-folders. On the Free plan it is limited to 10 folders in total</span>Unlimited folders<span class="rpt_tooltip_plus"> +</span></a></div>
                                     <div class="rpt_feature rpt_feature_0-5">
                                         <select data-key="0" class="multiple-options">
-                                            <option data-header="Renewals for 25% off" data-price="19" value="<?php echo esc_url($pro_url."1") ?>">
+                                            <option data-header="Renewals for 25% off" data-price="25" value="<?php echo esc_url($pro_url."1") ?>">
                                                 <?php esc_html_e("Updates & support for 1 year") ?>
                                             </option>
-                                            <option data-header="For 3 years" data-price="35" value="<?php echo esc_url($pro_url."4") ?>">
+                                            <option data-header="For 3 years" data-price="49" value="<?php echo esc_url($pro_url."4") ?>">
                                                 <?php esc_html_e("Updates & support for 3 years") ?>
                                             </option>
-                                            <option data-header="For lifetime" data-price="59" value="<?php echo esc_url($pro_url."5") ?>">
+                                            <option data-header="For lifetime" data-price="79" value="<?php echo esc_url($pro_url."5") ?>">
                                                 <?php esc_html_e("Updates & support for lifetime") ?>
                                             </option>
                                         </select>
@@ -51,12 +51,12 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                 </a>
                             </div>
                             <div class="rpt_plan  rpt_plan_1 rpt_recommended_plan ">
-                                <div style="text-align:left;" class="rpt_title rpt_title_1">Pro<img class="rpt_recommended" src="<?php echo esc_url(WCP_FOLDER_URL."assets/images/rpt_recommended.png") ?>" style="top: 27px;"></div>
+                                <div style="text-align:left;" class="rpt_title rpt_title_1">Plus<img class="rpt_recommended" src="<?php echo esc_url(WCP_FOLDER_URL."assets/images/rpt_recommended.png") ?>" style="top: 27px;"></div>
                                 <div class="rpt_head rpt_head_1">
                                     <div class="rpt_description rpt_description_1">
                                         <?php esc_html_e('For businesses with multiple websites', WCP_FOLDER); ?>
                                     </div>
-                                    <div class="rpt_price rpt_price_1">$39</div>
+                                    <div class="rpt_price rpt_price_1">$59</div>
                                     <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php esc_html_e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
@@ -72,13 +72,13 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_feature rpt_feature_0-4"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>You can create unlimited folders and sub-folders. On the Free plan it is limited to 10 folders in total</span>Unlimited folders<span class="rpt_tooltip_plus"> +</span></a></div>
                                     <div class="rpt_feature rpt_feature_0-5">
                                         <select data-key="0" class="multiple-options">
-                                            <option data-header="Renewals for 25% off" data-price="39" value="<?php echo esc_url($pro_url."2") ?>">
+                                            <option data-header="Renewals for 25% off" data-price="59" value="<?php echo esc_url($pro_url."2") ?>">
                                                 <?php esc_html_e("Updates & support for 1 year") ?>
                                             </option>
-                                            <option data-header="For 3 years" data-price="65" value="<?php echo esc_url($pro_url."6") ?>">
+                                            <option data-header="For 3 years" data-price="99" value="<?php echo esc_url($pro_url."6") ?>">
                                                 <?php esc_html_e("Updates & support for 3 years") ?>
                                             </option>
-                                            <option data-header="For lifetime" data-price="99" value="<?php echo esc_url($pro_url."7") ?>">
+                                            <option data-header="For lifetime" data-price="149" value="<?php echo esc_url($pro_url."7") ?>">
                                                 <?php esc_html_e("Updates & support for lifetime") ?>
                                             </option>
                                         </select>
@@ -97,7 +97,7 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_description rpt_description_2">
                                         <?php esc_html_e('For agencies who manage clients', WCP_FOLDER); ?>
                                     </div>
-                                    <div class="rpt_price rpt_price_2">$79</div>
+                                    <div class="rpt_price rpt_price_2">$99</div>
                                     <div class="rpt_description rpt_description_0 rpt_desc">
                                         <?php esc_html_e('Per year. Renewals for 25% off', WCP_FOLDER); ?>
                                     </div>
@@ -113,13 +113,13 @@ $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=687&edd_opt
                                     <div class="rpt_feature rpt_feature_0-4"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>You can create unlimited folders and sub-folders. On the Free plan it is limited to 10 folders in total</span>Unlimited folders<span class="rpt_tooltip_plus"> +</span></a></div>
                                     <div class="rpt_feature rpt_feature_0-5">
                                         <select data-key="0" class="multiple-options">
-                                            <option data-header="Renewals for 25% off" data-price="79" value="<?php echo esc_url($pro_url."10") ?>">
+                                            <option data-header="Renewals for 25% off" data-price="99" value="<?php echo esc_url($pro_url."10") ?>">
                                                 <?php esc_html_e("Updates & support for 1 year") ?>
                                             </option>
-                                            <option data-header="For 3 years" data-price="139" value="<?php echo esc_url($pro_url."11") ?>">
+                                            <option data-header="For 3 years" data-price="179" value="<?php echo esc_url($pro_url."11") ?>">
                                                 <?php esc_html_e("Updates & support for 3 years") ?>
                                             </option>
-                                            <option data-header="For lifetime" data-price="199" value="<?php echo esc_url($pro_url."12") ?>">
+                                            <option data-header="For lifetime" data-price="249" value="<?php echo esc_url($pro_url."12") ?>">
                                                 <?php esc_html_e("Updates & support for lifetime") ?>
                                             </option>
                                         </select>
