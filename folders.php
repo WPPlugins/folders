@@ -2,7 +2,9 @@
 /**
  * Plugin Name: Folders
  * Description: Arrange media, pages, custom post types and posts into folders
- * Version: 2.3.5
+ * Text Domain: folders
+ * Domain Path: /languages
+ * Version: 2.3.6
  * Author: Premio
  * Author URI: https://premio.io/downloads/folders/
  */
@@ -28,7 +30,7 @@ if(!defined("WCP_FOLDER_URL")) {
     define('WCP_FOLDER_URL', plugin_dir_url(__FILE__));
 }
 if(!defined("WCP_FOLDER_VERSION")) {
-    define('WCP_FOLDER_VERSION', "2.3.5");
+    define('WCP_FOLDER_VERSION', "2.3.6");
 }
 
 include_once plugin_dir_path(__FILE__)."includes/folders.class.php";

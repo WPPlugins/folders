@@ -65,14 +65,14 @@
 <div class="updates-form-form" >
     <div class="popup-form-content">
         <div id="add-update-title" class="add-update-title">
-            Would you like to get feature updates for Folders in real-time?
+            <?php esc_html_e("Would you like to get feature updates for Folders in real-time?", "folders"); ?>
         </div>
         <div class="folder-update-input">
             <input id="folder_update_email" autocomplete="off" value="<?php echo get_option( 'admin_email' ) ?>" placeholder="Email address">
         </div>
         <div class="updates-content-buttons">
-            <button href="javascript:;" class="button button-primary form-submit-btn yes">Yes, I want</button>
-            <button href="javascript:;" class="button button-secondary form-cancel-btn no">Skip</button>
+            <button href="javascript:;" class="button button-primary form-submit-btn yes"><?php esc_html_e("Yes, I want", "folders") ?></button>
+            <button href="javascript:;" class="button button-secondary form-cancel-btn no"><?php esc_html_e("Skip", "folders") ?></button>
             <div style="clear: both"></div>
         </div>
         <input type="hidden" id="folder_update_status" value="<?php echo wp_create_nonce("folder_update_status") ?>">

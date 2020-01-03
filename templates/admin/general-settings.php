@@ -90,7 +90,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
 
 </div>
 <div class="wrap">
-    <h1><?php esc_attr_e( 'Folders Settings', WCP_FOLDER ); ?></h1>
+    <h1><?php esc_attr_e( 'Folders Settings', "folders"); ?></h1>
     <form action="options.php" method="post" id="setting-form">
         <?php
         settings_fields('folders_settings');
@@ -119,13 +119,13 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                                 ?>
                                 <tr>
                                     <th width="220px">
-                                        <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', WCP_FOLDER )." ".esc_html_e($post_type->label); ?></label>
+                                        <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', "folders")." ".esc_html_e($post_type->label); ?></label>
                                     </th>
                                     <td>
                                         <input type="checkbox" class="folder-select" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
                                     </td>
                                     <th class="default-folder">
-                                        <label class="hide-show-option <?php echo esc_attr($is_checked) ?>" for="folders_for_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Default folder: ', WCP_FOLDER ) ?></label>
+                                        <label class="hide-show-option <?php echo esc_attr($is_checked) ?>" for="folders_for_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Default folder: ', "folders") ?></label>
                                     </th>
                                     <td>
                                         <select class="hide-show-option <?php echo esc_attr($is_checked) ?>" id="folders_for_<?php echo esc_attr($post_type->name); ?>" name="default_folders[<?php echo esc_attr($post_type->name); ?>]" ?>">
@@ -145,17 +145,17 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                             } else { ?>
                                 <tr>
                                     <th>
-                                        <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', WCP_FOLDER )." ".esc_html_e($post_type->label); ?></label>
+                                        <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Use folders with: ', "folders")." ".esc_html_e($post_type->label); ?></label>
                                     </th>
                                     <td>
                                         <input type="checkbox" class="folder-select" id="folders_<?php echo esc_attr($post_type->name); ?>" name="folders_settings[]" value="<?php echo esc_attr($post_type->name); ?>"<?php if ( in_array( $post_type->name, $options ) ) echo ' checked="checked"'; ?>/>
                                     </td>
                                     <th class="default-folder">
-                                        <label class="hide-show-option <?php echo esc_attr($is_checked) ?>" for="folders_for_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Default folder: ', WCP_FOLDER ) ?></label>
+                                        <label class="hide-show-option <?php echo esc_attr($is_checked) ?>" for="folders_for_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Default folder: ', "folders") ?></label>
                                     </th>
                                     <td>
                                         <select class="hide-show-option <?php echo esc_attr($is_checked) ?>" id="folders_for_<?php echo esc_attr($post_type->name); ?>" name="default_folders[<?php echo esc_attr($post_type->name); ?>]" ?>">
-                                            <option value="">All <?php echo esc_attr($post_type->label) ?> Folder</option>
+                                            <option value="">All <?php echo esc_attr($post_type->label) ?> <?php esc_html_e( 'Folder:', "folders"); ?></option>
                                             <option value="-1" <?php echo ($selected_id == -1)?"selected":"" ?>>Unassigned <?php echo esc_attr($post_type->label) ?></option>
                                             <?php
                                             if(isset($terms_data[$post_type->name]) && !empty($terms_data[$post_type->name])) {
@@ -170,7 +170,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                             <?php } endforeach; ?>
                         <tr>
                             <th>
-                                <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Show Folders in Menu:', WCP_FOLDER ); ?></label>
+                                <label for="folders_<?php echo esc_attr($post_type->name); ?>" ><?php esc_html_e( 'Show Folders in Menu:', "folders"); ?></label>
                             </th>
                             <td>
                                 <?php $val = get_option("folders_show_in_menu"); ?>
@@ -192,7 +192,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                                     $total_folders = $total;
                                 }
                                 ?>
-                                <span class="upgrade-message">You have used <span class='pink'><?php echo esc_attr($total) ?></span>/<?php echo esc_attr($total_folders) ?> Folders. <a class="pink" href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>"><?php esc_html_e("Upgrade", WCP_FOLDER) ?></a></span>
+                                <span class="upgrade-message">You have used <span class='pink'><?php echo esc_attr($total) ?></span>/<?php echo esc_attr($total_folders) ?> Folders. <a class="pink" href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>"><?php esc_html_e("Upgrade", "folders") ?></a></span>
                             </td>
                         </tr>
 
@@ -210,7 +210,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
             </div>
         </div>
         <div class="accordion">
-            <div class="accordion-header">Customize Folders <span class="dashicons dashicons-arrow-down-alt2"></span></div>
+            <div class="accordion-header"><?php esc_html_e( 'Customize Folders', "folders"); ?> <span class="dashicons dashicons-arrow-down-alt2"></span></div>
             <div class="accordion-content">
                 <div class="accordion-left">
                     <table class="form-table">
@@ -219,7 +219,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         ?>
                         <tr>
                             <th width="220px">
-                                <label for="new_folder_color" >New Folder button color</label>
+                                <label for="new_folder_color" ><?php esc_html_e( 'New Folder button color', "folders"); ?></label>
                             </th>
                             <td width="32px">
                                 <input type="text" class="color-field" name="customize_folders[new_folder_color]" id="new_folder_color" value="<?php echo esc_attr($color) ?>" />
@@ -233,7 +233,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         ?>
                         <tr>
                             <th>
-                                <label for="bulk_organize_button_color" >Bulk Organize button color</label>
+                                <label for="bulk_organize_button_color" ><?php esc_html_e( 'Bulk Organize button color', "folders"); ?></label>
                             </th>
                             <td>
                                 <input type="text" class="color-field" name="customize_folders[bulk_organize_button_color]" id="bulk_organize_button_color" value="<?php echo esc_attr($color) ?>" />
@@ -244,7 +244,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         ?>
                         <tr>
                             <th>
-                                <label for="dropdown_color" >Dropdown color</label>
+                                <label for="dropdown_color" ><?php esc_html_e( 'Dropdown color', "folders"); ?></label>
                             </th>
                             <td>
                                 <input type="text" class="color-field" name="customize_folders[dropdown_color]" id="dropdown_color" value="<?php echo esc_attr($color) ?>" />
@@ -255,7 +255,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         ?>
                         <tr>
                             <th>
-                                <label for="folder_bg_color" >Folders background color</label>
+                                <label for="folder_bg_color" ><?php esc_html_e( 'Folders background color', "folders"); ?></label>
                             </th>
                             <td>
                                 <input type="text" class="color-field" name="customize_folders[folder_bg_color]" id="folder_bg_color" value="<?php echo esc_attr($color) ?>" />
@@ -263,7 +263,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         </tr>
                         <tr>
                             <th>
-                                <label for="folder_font" >Folders font</label>
+                                <label for="folder_font" ><?php esc_html_e( 'Folders font', "folders"); ?></label>
                             </th>
                             <td colspan="2">
                                 <?php
@@ -290,7 +290,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                         </tr>
                         <tr>
                             <th>
-                                <label for="folder_size" >Folders size</label>
+                                <label for="folder_size" ><?php esc_html_e( 'Folders size', "folders"); ?></label>
                             </th>
                             <td colspan="2">
                                 <?php
@@ -315,27 +315,27 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                 </div>
                 <div class="accordion-right">
                     <div class="preview-text">
-                        Preview
-                        <div class="preview-text-info">See the full functionality on your media library, posts, pages, and custom posts</div>
+                        <?php esc_html_e( 'Preview', "folders"); ?>
+                        <div class="preview-text-info"><?php esc_html_e( 'See the full functionality on your media library, posts, pages, and custom posts', "folders"); ?></div>
                     </div>
                     <div class="preview-inner-box">
                         <div class="preview-box">
                             <div class="wcp-custom-form">
                                 <div class="form-title">
-                                    Folders
+                                    <?php esc_html_e( 'Folders', "folders"); ?>
                                     <a href="javascript:;" class="add-new-folder" id="add-new-folder">
                                         <span class="folder-icon-create_new_folder"></span>
-                                        <span>New Folder</span>
+                                        <span><?php esc_html_e( 'New Folder', "folders"); ?></span>
                                     </a>
                                     <div class="clear"></div>
                                 </div>
                                 <div class="form-options">
                                     <ul>
                                         <li>
-                                            <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text">Rename</span> </a>
+                                            <a href="javascript:;" id="inline-update"><span class="icon folder-icon-border_color"><span class="path1"></span><span class="path2"></span></span> <span class="text"><?php esc_html_e( 'Rename', "folders"); ?></span> </a>
                                         </li>
                                         <li>
-                                            <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text">Delete</span> </a>
+                                            <a href="javascript:;" id="inline-remove"><span class="icon folder-icon-delete"></span> <span class="text"><?php esc_html_e( 'Delete', "folders"); ?></span> </a>
                                         </li>
                                         <li class="last">
                                             <a href="javascript:;" id="expand-collapse-list" class="folder-tooltip" data-tooltip="Expand"><span class="icon folder-icon-expand_more"></span></a>
@@ -344,26 +344,26 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                                 </div>
                             </div>
                             <div class="header-posts">
-                                <a href="javascript:;" class="all-posts active-item"><span class="wcp-icon folder-icon-insert_drive_file"></span> All Files <span class="total-count">0</span></a>
+                                <a href="javascript:;" class="all-posts active-item"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_html_e( 'All Files', "folders"); ?> <span class="total-count">0</span></a>
                             </div>
                             <div class="un-categorised-items  ui-droppable">
-                                <a href="javascript:;" class="un-categorized-posts">Unassigned Files <span class="total-count total-empty">0</span> </a>
+                                <a href="javascript:;" class="un-categorized-posts"><?php esc_html_e( 'Unassigned Files', "folders"); ?> <span class="total-count total-empty">0</span> </a>
                             </div>
 
                             <ul class="folder-list">
-                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span>Folder 1</span></a></li>
-                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span>Folder 2</span></a></li>
-                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span>Folder 3</span></a></li>
+                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span><?php esc_html_e( 'Folder 1', "folders"); ?></span></a></li>
+                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span><?php esc_html_e( 'Folder 2', "folders"); ?></span></a></li>
+                                <li><a href="javascript:;"><i class="wcp-icon folder-icon-folder"></i> <span><?php esc_html_e( 'Folder 3', "folders"); ?></span></a></li>
                             </ul>
                         </div>
                         <div class="media-buttons">
                             <select class="media-select">
-                                <option>All Files</option>
-                                <option>Folder 1</option>
-                                <option>Folder 2</option>
-                                <option>Folder 3</option>
+                                <option><?php esc_html_e( 'All Files', "folders"); ?></option>
+                                <option><?php esc_html_e( 'Folder 1', "folders"); ?></option>
+                                <option><?php esc_html_e( 'Folder 2', "folders"); ?></option>
+                                <option><?php esc_html_e( 'Folder 3', "folders"); ?></option>
                             </select>
-                            <button type="button" class="button organize-button">Bulk Organize</button>
+                            <button type="button" class="button organize-button"><?php esc_html_e( 'Bulk Organize:', "folders"); ?></button>
                             <div style="clear: both;"></div>
                         </div>
                     </div>
