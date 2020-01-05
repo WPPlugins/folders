@@ -122,10 +122,10 @@ if(!empty($post_type)) {
                 <div class="sticky-wcp-custom-form">
                     <?php echo $form_html ?>
                     <div class="header-posts">
-                        <a href="javascript:;" class="all-posts <?php echo esc_attr($active_all_class) ?>"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_attr_e("All ".$title, "folders") ?> <span class="total-count"><?php echo $total_posts ?></span></a>
+                        <a href="javascript:;" class="all-posts <?php echo esc_attr($active_all_class) ?>"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_attr_e("All ".$title, WCP_FOLDER ) ?> <span class="total-count"><?php echo $total_posts ?></span></a>
                     </div>
                     <div class="un-categorised-items <?php echo esc_attr($active) ?>">
-                        <a href="javascript:;" class="un-categorized-posts"><?php esc_attr_e("Unassigned ".$title, "folders") ?> <span class="total-count total-empty"><?php echo $total_empty ?></span> </a>
+                        <a href="javascript:;" class="un-categorized-posts"><?php esc_attr_e("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo $total_empty ?></span> </a>
                     </div>
                 </div>
                 <div id="custom-scroll-menu">
@@ -144,17 +144,17 @@ if(!empty($post_type)) {
     <div class="popup-form-content">
         <form action="" method="post" id="save-folder-form">
             <div id="add-update-folder-title" class="add-update-folder-title">
-                <?php esc_html_e("Add Folder", "folders") ?>
+                Add Folder
             </div>
             <div class="folder-form-input">
                 <input id="add-update-folder-name" autocomplete="off" placeholder="Folder name">
             </div>
             <div class="folder-form-errors">
-                <span class="dashicons dashicons-info"></span> <?php esc_html_e("Please enter folder name", "folders") ?>
+                <span class="dashicons dashicons-info"></span> Please enter folder name
             </div>
             <div class="folder-form-buttons">
-                <button type="submit" class="form-submit-btn" id="save-folder-data" style="width: 106px"><?php esc_html_e("Submit", "folders") ?></button>
-                <a href="javascript:;" class="form-cancel-btn"><?php esc_html_e("Cancel", "folders") ?></a>
+                <button type="submit" class="form-submit-btn" id="save-folder-data" style="width: 106px">Submit</button>
+                <a href="javascript:;" class="form-cancel-btn">Cancel</a>
             </div>
         </form>
     </div>
@@ -164,17 +164,17 @@ if(!empty($post_type)) {
     <div class="popup-form-content">
         <form action="" method="post" id="update-folder-form">
             <div id="update-folder-title" class="add-update-folder-title">
-                <?php esc_html_e("Rename Folder", "folders") ?>
+                Rename Folder
             </div>
             <div class="folder-form-input">
                 <input id="update-folder-item-name" autocomplete="off" placeholder="Folder name">
             </div>
             <div class="folder-form-errors">
-                <span class="dashicons dashicons-info"></span> <?php esc_html_e("Please enter folder name", "folders") ?>
+                <span class="dashicons dashicons-info"></span> Please enter folder name
             </div>
             <div class="folder-form-buttons">
-                <button type="submit" class="form-submit-btn" id="update-folder-data" style="width: 106px"><?php esc_html_e("Submit", "folders") ?></button>
-                <a href="javascript:;" class="form-cancel-btn"><?php esc_html_e("Cancel", "folders") ?></a>
+                <button type="submit" class="form-submit-btn" id="update-folder-data" style="width: 106px">Submit</button>
+                <a href="javascript:;" class="form-cancel-btn">Cancel</a>
             </div>
         </form>
     </div>
@@ -183,14 +183,14 @@ if(!empty($post_type)) {
 <div class="folder-popup-form" id="confirm-remove-folder">
     <div class="popup-form-content">
         <div class="add-update-folder-title" id="remove-folder-message">
-            <?php esc_html_e("Are you sure you want to delete the selected folder?", "folders") ?>
+            Are you sure you want to delete the selected folder?
         </div>
         <div class="folder-form-message" id="remove-folder-notice">
-            <?php esc_html_e("Items in the folder will not be deleted.", "folders") ?>
+            Items in the folder will not be deleted.
         </div>
         <div class="folder-form-buttons">
-            <a href="javascript:;" class="form-cancel-btn"><?php esc_html_e("No, Keep it", "folders") ?></a>
-            <a href="javascript:;" class="form-submit-btn" id="remove-folder-item"><?php esc_html_e("Yes, Delete it!", "folders") ?></a>
+            <a href="javascript:;" class="form-cancel-btn">No, Keep it</a>
+            <a href="javascript:;" class="form-submit-btn" id="remove-folder-item">Yes, Delete it!</a>
         </div>
     </div>
 </div>
@@ -201,11 +201,11 @@ if(!empty($post_type)) {
 
         </div>
         <div class="folder-form-message">
-            <?php esc_html_e("Unlock unlimited amount of folders by upgrading to one of our pro plans.", "folders") ?>
+            Unlock unlimited amount of folders by upgrading to one of our pro plans.
         </div>
         <div class="folder-form-buttons">
             <a href="javascript:;" class="form-cancel-btn">Cancel</a>
-            <a href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>" target="_blank" class="form-submit-btn"><?php esc_html_e("See Pro Plans", "folders") ?></a>
+            <a href="<?php echo esc_url(admin_url("admin.php?page=wcp_folders_upgrade")) ?>" target="_blank" class="form-submit-btn">See Pro Plans</a>
         </div>
     </div>
 </div>
@@ -216,7 +216,7 @@ if(!empty($post_type)) {
 
         </div>
         <div class="folder-form-buttons">
-            <a href="javascript:;" class="form-cancel-btn"><?php esc_html_e("Close", "folders") ?></a>
+            <a href="javascript:;" class="form-cancel-btn">Close</a>
         </div>
     </div>
 </div>
