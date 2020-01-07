@@ -26,11 +26,11 @@ class WCP_Folders
         add_action('admin_footer', array($this, 'admin_footer'));
 
         /* check for polygon media */
-        $polylang_options = get_option("polylang");
-        if(is_array($polylang_options) && isset($polylang_options['media_support']) && $polylang_options['media_support'] == 1) {
-            $polylang_options['media_support'] = 0;
-            update_option("polylang", $polylang_options);
-        }
+//        $polylang_options = get_option("polylang");
+//        if(is_array($polylang_options) && isset($polylang_options['media_support']) && $polylang_options['media_support'] == 1) {
+//            $polylang_options['media_support'] = 0;
+//            update_option("polylang", $polylang_options);
+//        }
 
         add_action('parse_tax_query', array($this, 'taxonomy_archive_exclude_children'));
         add_action('admin_footer', array($this, 'admin_footer_for_media'));
