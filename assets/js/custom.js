@@ -398,7 +398,6 @@ function add_active_item_to_list() {
 			folderId = 0;
 		}
 	}
-	console.log("folderId: "+folderId);
 	jQuery(".tree-structure ul").html("");
 	jQuery("#space_"+folderId).children().each(function(){
 		fID = jQuery(this).data("folder-id");
@@ -1048,12 +1047,18 @@ jQuery(document).ready(function(){
 			isHigh = jQuery(this).closest("li.route").hasClass("is-high");
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
-			menuHtml = "<div class='dynamic-menu'><ul>" +
-				"<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
-				"<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
-				"<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>" +
-				"<li class='remove-folder'><a href='javascript:;'><span class='folder-icon-delete'></span> Delete</a></li>" +
-				"</ul></div>";
+            menuHtml = "<div class='dynamic-menu'><ul>" +
+                        "<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
+                        "<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
+                        "<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>";
+
+            /* checking for attachments */
+            hasPosts = parseInt(jQuery(this).closest("li.route").find("h3.title:first > .total-count").text());
+            if(wcp_settings.post_type == "attachment" && hasPosts) {
+                menuHtml += "<li class='download-folder'><a target='_blank' href='"+wcp_settings.upgrade_url+"'><span class='dashicons dashicons-media-archive'></span> Download Zip (Pro)</a></li>";
+            }
+            menuHtml += "<li class='remove-folder'><a href='javascript:;'><span class='folder-icon-delete'></span> Delete</a></li>" +
+                        "</ul></div>";
 			jQuery(this).after(menuHtml);
 			jQuery(this).parents("li.route").addClass("active-menu");
 			return false;
@@ -1267,12 +1272,17 @@ jQuery(document).ready(function(){
 			isHigh = jQuery(this).closest("li.route").hasClass("is-high");
 			jQuery(".dynamic-menu").remove();
 			jQuery(".active-menu").removeClass("active-menu");
-			menuHtml = "<div class='dynamic-menu'><ul>" +
-				"<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
-				"<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
-				"<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>" +
-				"<li class='remove-folder'><a href='javascript:;'><span class='folder-icon-delete'></span> Delete</a></li>" +
-				"</ul></div>";
+            menuHtml = "<div class='dynamic-menu'><ul>" +
+                        "<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
+                        "<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
+                        "<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>";
+
+            hasPosts = parseInt(jQuery(this).closest("li.route").find("h3.title:first > .total-count").text());
+            if(wcp_settings.post_type == "attachment" && hasPosts) {
+                menuHtml += "<li class='download-folder'><a target='_blank' href='"+wcp_settings.upgrade_url+"'><span class='dashicons dashicons-media-archive'></span> Download Zip (Pro)</a></li>";
+            }
+            menuHtml += "<li class='remove-folder'><a href='javascript:;'><span class='folder-icon-delete'></span> Delete</a></li>" +
+                        "</ul></div>";
 			jQuery(this).closest("h3.title").after(menuHtml);
 			jQuery(this).parents("li.route").addClass("active-menu");
 		});

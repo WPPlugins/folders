@@ -2173,6 +2173,7 @@ class WCP_Folders
             }
             wp_localize_script('wcp-folders-custom', 'wcp_settings', array(
                 'ajax_url' => admin_url('admin-ajax.php'),
+                'upgrade_url' => admin_url('admin.php?page=wcp_folders_upgrade'),
                 'post_type' => $typenow,
                 'page_url' => $admin_url,
                 'ajax_image' => plugin_dir_url(dirname(__FILE__)) . "assets/images/ajax-loader.gif",
