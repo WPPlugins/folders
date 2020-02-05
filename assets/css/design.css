@@ -1338,6 +1338,32 @@ svg#successAnimation {
 .mCSB_scrollTools a+.mCSB_draggerContainer {
     margin: 10px 0 !important;
 }
+.popup-folder-title {
+    font-weight: bold;
+    font-size: 24px;
+    padding: 0 0 20px 0;
+}
+.select-box {
+    padding: 20px 0 10px 0;
+}
+.select-box select {
+    width: 100%;
+    max-width: 300px;
+}
+.actions #media_folder, select.media-select-folder {
+    width: 132px;
+}
+select#media-attachment-taxonomy-filter {
+    width: 132px;
+}
+.custom-media-select {
+    float: right;
+    padding: 10px 0 0 0;
+    display: none;
+}
+.custom-media-select.active {
+    display: block;
+}
 @media screen and (max-width: 1300px) {
     .tree-structure li {
         width: 20%;

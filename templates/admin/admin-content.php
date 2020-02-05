@@ -45,7 +45,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
 }
 if(isset($customize_folders['dropdown_color']) && !empty($customize_folders['dropdown_color'])) {
     ?>
-    #media-attachment-taxonomy-filter { border-color: <?php echo esc_attr($customize_folders['dropdown_color']) ?>; color: <?php echo esc_attr($customize_folders['dropdown_color']) ?> }
+    #media-attachment-taxonomy-filter, select.media-select-folder { border-color: <?php echo esc_attr($customize_folders['dropdown_color']) ?>; color: <?php echo esc_attr($customize_folders['dropdown_color']) ?> }
     <?php
 }
 if(isset($customize_folders['folder_bg_color']) && !empty($customize_folders['folder_bg_color'])) {
@@ -219,4 +219,23 @@ if(!empty($post_type)) {
             <a href="javascript:;" class="form-cancel-btn">Close</a>
         </div>
     </div>
+</div>
+
+<div class="folder-popup-form" id="bulk-move-folder">
+    <form action="" method="post" id="bulk-folder-form">
+        <div class="popup-form-content">
+            <div class="popup-folder-title">
+                Select Folder
+            </div>
+            <div class="select-box">
+                <select id="bulk-select">
+                    <option value="">Select Folder</option>
+                </select>
+            </div>
+            <div class="folder-form-buttons">
+                <a href="javascript:;" class="form-cancel-btn">Cancel</a>
+                <button type="submit" class="form-submit-btn" id="move-to-folder" style="width: 200px">Move to Folder</button>
+            </div>
+        </div>
+    </form>
 </div>

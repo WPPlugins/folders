@@ -99,22 +99,29 @@ class WCP_Folders
         if (in_array("post", $options)) {
             add_filter('manage_posts_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_posts_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
+
+            add_filter( 'bulk_actions-edit-post', array($this, 'custom_bulk_action' ));
         }
 
         if (in_array("page", $options)) {
             add_filter('manage_page_posts_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_page_posts_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
+
+            add_filter( 'bulk_actions-edit-page', array($this, 'custom_bulk_action' ));
         }
 
         if (in_array("attachment", $options)) {
             add_filter('manage_media_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_media_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
+
+            add_filter( 'bulk_actions-edit-media', array($this, 'custom_bulk_action' ));
         }
 
         foreach ($options as $option) {
             if ($option != "post" && $option != "page" && $option != "attachment") {
                 add_filter('manage_edit-'.$option.'_columns', array($this, 'wcp_manage_columns_head'), 99999);
                 add_action('manage_'.$option.'_posts_custom_column', array($this, 'wcp_manage_columns_content'), 2, 2);
+                add_filter( 'bulk_actions-edit-'.$option, array($this, 'custom_bulk_action' ));
             }
         }
 
@@ -122,6 +129,34 @@ class WCP_Folders
 
         /* load language files */
         add_action( 'plugins_loaded', array( $this, 'folders_text' ) );
+
+        add_filter('get_terms', array( $this, 'get_terms_filter_without_trash'), 10, 3);
+    }
+
+    public function get_terms_filter_without_trash($terms, $taxonomies, $args) {
+        global $wpdb;
+        if ( ! is_array($terms) && count($terms) < 1 ) {
+            return $terms;
+        }
+
+        $post_table = $wpdb->prefix."posts";
+        $term_table = $wpdb->prefix."term_relationships";
+        foreach ( $terms as $key=>$term ) {
+            if(isset($term->term_id)) {
+                $result = $wpdb->get_var("SELECT COUNT(*) FROM {$post_table} p JOIN {$term_table} rl ON p.ID = rl.object_id WHERE rl.term_taxonomy_id = '{$term->term_id}' AND p.post_status != 'trash' LIMIT 1");
+                if (intval($result) > 0) {
+                    $terms[$key]->trash_count = intval($result);
+                } else {
+                    $terms[$key]->trash_count = 0;
+                }
+            }
+        }
+        return $terms;
+    }
+
+    public function custom_bulk_action($bulk_actions) {
+        $bulk_actions['move_to_folder'] = __( 'Move to Folder', 'email_to_eric');
+        return $bulk_actions;
     }
 
     public function folders_text() {
@@ -133,7 +168,7 @@ class WCP_Folders
         $customize_folders = get_option('customize_folders');
         if(isset($customize_folders['dropdown_color']) && !empty($customize_folders['dropdown_color'])) {
             ?>
-            #media-attachment-taxonomy-filter, .post-upload-ui .folder_for_media { border-color: <?php echo esc_attr($customize_folders['dropdown_color']) ?>; color: <?php echo esc_attr($customize_folders['dropdown_color']) ?> }
+            #media-attachment-taxonomy-filter, .post-upload-ui .folder_for_media, select.media-select-folder { border-color: <?php echo esc_attr($customize_folders['dropdown_color']) ?>; color: <?php echo esc_attr($customize_folders['dropdown_color']) ?> }
             .folder_for_media option {color:#000000;}
             .folder_for_media option:first-child {
             font-weight: bold;
@@ -527,25 +562,43 @@ class WCP_Folders
 
     public function get_total_empty_posts($post_type = "")
     {
-        $taxonomy = self::get_custom_post_type($post_type);
-        $args = array(
-            'posts_per_page' => -1,
-            'post_type' => $post_type,
-            'post_status' => 'inherit'
-        );
-        if ($post_type != "attachment") {
-            $args['post_status'] = array('publish', 'draft', 'future', 'private');
-        }
-        $args['tax_query'] = array(
-            array(
-                'taxonomy'  => $taxonomy,
-                'operator'  => 'NOT EXISTS',
-            ),
-        );
-        $result = get_posts($args);
+        global $wpdb;
 
-        if(!empty($result)) {
-            return (count($result));
+        $post_table = $wpdb->prefix."posts";
+        $term_table = $wpdb->prefix."term_relationships";
+        $term_taxonomy_table = $wpdb->prefix."term_taxonomy";
+        $taxonomy = self::get_custom_post_type($post_type);
+
+        if ($post_type != "attachment") {
+            $query = "SELECT COUNT(DISTINCT({$post_table}.ID)) AS total_records FROM {$post_table} WHERE 1=1  AND (
+                  NOT EXISTS (
+                                SELECT 1
+                                FROM {$term_table}
+                                INNER JOIN {$term_taxonomy_table}
+                                ON {$term_taxonomy_table}.term_taxonomy_id = {$term_table}.term_taxonomy_id
+                                WHERE {$term_taxonomy_table}.taxonomy = '%s'
+                                AND {$term_table}.object_id = {$post_table}.ID
+                            )
+                ) AND {$post_table}.post_type = '%s' AND (({$post_table}.post_status = 'publish' OR {$post_table}.post_status = 'future' OR {$post_table}.post_status = 'draft' OR {$post_table}.post_status = 'private'))";
+        } else {
+            $query = "SELECT COUNT(DISTINCT({$post_table}.ID)) AS total_records FROM {$post_table} WHERE 1=1  AND (
+                  NOT EXISTS (
+                                SELECT 1
+                                FROM {$term_table}
+                                INNER JOIN {$term_taxonomy_table}
+                                ON {$term_taxonomy_table}.term_taxonomy_id = {$term_table}.term_taxonomy_id
+                                WHERE {$term_taxonomy_table}.taxonomy = '%s'
+                                AND {$term_table}.object_id = {$post_table}.ID
+                            )
+                ) AND {$post_table}.post_type = '%s' AND {$post_table}.post_status = 'inherit'";
+        }
+
+        $query = $wpdb->prepare($query, $taxonomy, $post_type);
+
+        $total_records = $wpdb->get_var($query);
+
+        if(!empty($total_records)) {
+            return $total_records;
         } else {
             return 0;
         }
