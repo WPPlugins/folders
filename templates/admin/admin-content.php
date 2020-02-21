@@ -50,7 +50,7 @@ if(isset($customize_folders['dropdown_color']) && !empty($customize_folders['dro
 }
 if(isset($customize_folders['folder_bg_color']) && !empty($customize_folders['folder_bg_color'])) {
     ?>
-    .wcp-container .route.active-item > h3.title, .header-posts a.active-item, .un-categorised-items.active-item { background-color: <?php echo esc_attr($customize_folders['folder_bg_color']) ?> !important; color: #ffffff; }
+    .orange-bg > span ,.wcp-container .route.active-item > h3.title, .header-posts a.active-item, .un-categorised-items.active-item { background-color: <?php echo esc_attr($customize_folders['folder_bg_color']) ?> !important; color: #ffffff; }
     <?php
 }
 if(isset($customize_folders['bulk_organize_button_color']) && !empty($customize_folders['bulk_organize_button_color'])) {

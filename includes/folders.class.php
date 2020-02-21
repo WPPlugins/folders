@@ -89,8 +89,7 @@ class WCP_Folders
         add_filter('pre-upload-ui', array($this, 'show_dropdown_on_media_screen'));
         add_action('add_attachment', array($this, 'add_attachment_category'));
 
-        /* check for default folders */
-        add_filter('pre_get_posts', array($this, 'check_for_default_folders'));
+
 
         $options = get_option("folders_settings");
 
@@ -124,6 +123,9 @@ class WCP_Folders
                 add_filter( 'bulk_actions-edit-'.$option, array($this, 'custom_bulk_action' ));
             }
         }
+
+        /* check for default folders */
+        add_filter('pre_get_posts', array($this, 'check_for_default_folders'));
 
         add_action("wp_ajax_folder_update_status", array($this, 'folder_update_status'));
 
@@ -184,20 +186,22 @@ class WCP_Folders
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
         if(!$isAjax && in_array($typenow, $options) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
+
             $default_folders = get_option('default_folders');
             $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
 
             $status = 1;
             if(isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
                 $type = self::get_custom_post_type($typenow);
-                $term = get_term_by('slug', $default_folders[$typenow], $type);
-                if(empty($term) || !is_object($term)) {
-                    $status = 0;
+                if($default_folders[$typenow] != -1) {
+                    $term = get_term_by('slug', $default_folders[$typenow], $type);
+                    if (empty($term) || !is_object($term)) {
+                        $status = 0;
+                    }
                 }
             } else {
                 $status = 0;
             }
-
             if($status) {
                 if ($typenow == "attachment") {
                     $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
@@ -605,6 +609,46 @@ class WCP_Folders
     }
 
     public function output_backbone_view_filters() {
+
+        global $typenow, $current_screen;
+        $isAjax = (defined('DOING_AJAX') && DOING_AJAX)?1:0;
+        $options = get_option('folders_settings');
+        $options = (empty($options) || !is_array($options))?array():$options;
+        if(!$isAjax && in_array($typenow, $options) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
+
+            $default_folders = get_option('default_folders');
+            $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
+
+            $status = 1;
+            if(isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
+                $type = self::get_custom_post_type($typenow);
+                if($default_folders[$typenow] != -1) {
+                    $term = get_term_by('slug', $default_folders[$typenow], $type);
+                    if (empty($term) || !is_object($term)) {
+                        $status = 0;
+                    }
+                }
+            } else {
+                $status = 0;
+            }
+            if($status) {
+                if ($typenow == "attachment") {
+                    $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
+                    if (!isset($_REQUEST['media_folder'])) {
+                        if (isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
+                            $admin_url .= $default_folders[$typenow];
+                            ?>
+                            <script>
+                                window.location = '<?php echo $admin_url ?>';
+                            </script>
+                            <?php
+                            exit;
+                        }
+                    }
+                }
+            }
+        }
+
         /* Free/Pro URL Change */
         wp_enqueue_script( 'folders-media', WCP_FOLDER_URL.'assets/js/media.js', array( 'media-editor', 'media-views' ), WCP_FOLDER_VERSION, true );
         wp_localize_script( 'folders-media', 'folders_media_options', array(
