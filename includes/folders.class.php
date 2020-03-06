@@ -63,6 +63,8 @@ class WCP_Folders
         add_action('wp_ajax_wcp_change_folder_display_status', array($this, 'wcp_change_folder_display_status'));
         /* Update width Data */
         add_action('wp_ajax_wcp_change_all_status', array($this, 'wcp_change_all_status'));
+        /* Update width Data */
+        add_action('wp_ajax_save_folder_last_status', array($this, 'save_folder_last_status'));
         self::$folders = 10;
 
         /* Send message on plugin deactivate */
@@ -137,6 +139,15 @@ class WCP_Folders
         add_filter('mla_media_modal_query_final_terms', array( $this, 'media_modal_query_final_terms'), 10, 3);
     }
 
+    public function save_folder_last_status(){
+        $post_type = filter_input(INPUT_POST, 'post_type', FILTER_SANITIZE_STRING);
+        $post_id = filter_input(INPUT_POST, 'post_id', FILTER_SANITIZE_STRING);
+        if(!empty($post_type) && !empty($post_id)) {
+            delete_option("last_folder_status_for".$post_type);
+            add_option("last_folder_status_for".$post_type, $post_id);
+        }
+    }
+
     public function media_modal_query_final_terms($request) {
         if(isset($_REQUEST['action']) && $_REQUEST['action'] == "mla-query-attachments") {
             $query = isset($_REQUEST['query'])?$_REQUEST['query']:array();
@@ -207,7 +218,50 @@ class WCP_Folders
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
         $post_status = filter_input(INPUT_GET, 'post_status', FILTER_SANITIZE_STRING);
-        if(empty($post_status) && !$isAjax && in_array($typenow, $options) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
+        $last_status = get_option("last_folder_status_for".$typenow);
+        if(empty($post_status) && !$isAjax && (in_array($typenow, $options) || !empty($last_status)) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
+
+            if(!empty($last_status)) {
+                $status = 1;
+                if($last_status != "-1" && $last_status != "all") {
+                    $type = self::get_custom_post_type($typenow);
+                    $term = get_term_by('slug', $last_status, $type);
+                    if (empty($term) || !is_object($term)) {
+                        $status = 0;
+                    }
+                }
+                delete_option("last_folder_status_for".$typenow);
+                if($last_status == "all") {
+                    $last_status = "";
+                }
+                if($status) {
+                    if ($typenow == "attachment") {
+                        if (!isset($_REQUEST['media_folder'])) {
+                            $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
+                            $admin_url .= $last_status;
+                            ?>
+                            <script>
+                                window.location = '<?php echo $admin_url ?>';
+                            </script>
+                            <?php
+                            exit;
+                        }
+                    } else {
+                        $post_type = self::get_custom_post_type($typenow);
+                        $admin_url = admin_url("edit.php?post_type=" . $typenow);
+                        $admin_url .= "&{$post_type}=";
+                        if (!isset($_REQUEST[$post_type])) {
+                            $admin_url .= $last_status;
+                            ?>
+                            <script>
+                                window.location = '<?php echo $admin_url ?>';
+                            </script>
+                            <?php
+                            exit;
+                        }
+                    }
+                }
+            }
 
             $default_folders = get_option('default_folders');
             $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
@@ -635,10 +689,40 @@ class WCP_Folders
         $isAjax = (defined('DOING_AJAX') && DOING_AJAX)?1:0;
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
-        if(!$isAjax && in_array($typenow, $options) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
+        $last_status = get_option("last_folder_status_for".$typenow);
+        if(!$isAjax && (in_array($typenow, $options) || !empty($last_status)) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
 
             $default_folders = get_option('default_folders');
             $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
+
+            if(!empty($last_status)) {
+                $status = 1;
+                if($last_status != "-1" && $last_status != "all") {
+                    $type = self::get_custom_post_type($typenow);
+                    $term = get_term_by('slug', $last_status, $type);
+                    if (empty($term) || !is_object($term)) {
+                        $status = 0;
+                    }
+                }
+                delete_option("last_folder_status_for".$typenow);
+                if($last_status == "all") {
+                    $last_status = "";
+                }
+                if($status) {
+                    if ($typenow == "attachment") {
+                        if (!isset($_REQUEST['media_folder'])) {
+                            $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
+                            $admin_url .= $last_status;
+                            ?>
+                            <script>
+                                window.location = '<?php echo $admin_url ?>';
+                            </script>
+                            <?php
+                            exit;
+                        }
+                    }
+                }
+            }
 
             $status = 1;
             if(isset($default_folders[$typenow]) && !empty($default_folders[$typenow])) {
@@ -2253,6 +2337,9 @@ class WCP_Folders
             wp_register_script('wcp-folders-alert', plugin_dir_url(dirname(__FILE__)) . 'assets/js/livequery.min.js', array(), WCP_FOLDER_VERSION);
             wp_register_script('wcp-folders-custom', plugin_dir_url(dirname(__FILE__)) . 'assets/js/custom.js', array('jquery', 'jquery-ui-resizable', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable', 'backbone'), WCP_FOLDER_VERSION);
 
+
+            $post_type = self::get_custom_post_type($typenow);
+
             if ($typenow == "attachment") {
                 $admin_url = admin_url("upload.php?post_type=attachment&media_folder=");
             } else {
@@ -2260,9 +2347,14 @@ class WCP_Folders
                 if (isset($_GET['s']) && !empty($_GET['s'])) {
                     $admin_url .= "&s=" . $_GET['s'];
                 }
-                $post_type = self::get_custom_post_type($typenow);
                 $admin_url .= "&{$post_type}=";
             }
+
+            $current_url = $admin_url;
+            if(isset($_GET[$post_type]) && !empty($_GET[$post_type])) {
+                $current_url .= $_GET[$post_type];
+            }
+
 
             $is_active = 1;
             $folders = -1;
@@ -2288,12 +2380,20 @@ class WCP_Folders
                 $taxonomy_status = 1;
             } else if(isset($_GET[$post_type]) && !empty($_GET[$post_type])) {
                 $selected_taxonomy = $_GET[$post_type];
+
+                $term = get_term_by('slug', $selected_taxonomy, $post_type  );
+                if (!empty($term) && is_object($term)) {
+                    $selected_taxonomy = $term->term_id;
+                } else {
+                    $selected_taxonomy = "";
+                }
             }
             wp_localize_script('wcp-folders-custom', 'wcp_settings', array(
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'upgrade_url' => admin_url('admin.php?page=wcp_folders_upgrade'),
                 'post_type' => $typenow,
                 'page_url' => $admin_url,
+                'current_url' => $current_url,
                 'ajax_image' => plugin_dir_url(dirname(__FILE__)) . "assets/images/ajax-loader.gif",
                 'is_key_active' => $is_active,
                 'folders' => $folders,

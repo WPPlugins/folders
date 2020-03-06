@@ -31,6 +31,11 @@ jQuery(document).ready(function(){
     //    alert("submitted");
     //    return false;
     //});
+
+    if(wcp_settings.page_url != wcp_settings.current_url) {
+        folderCurrentURL = wcp_settings.current_url;
+    }
+    activeRecordID = wcp_settings.selected_taxonomy;
     jQuery(document).on("click", ".select-all-item-btn", function(e){
         if(jQuery("ul.attachments li.selected").length == 0) {
             jQuery(".custom-media-select").removeClass("active");
@@ -367,8 +372,19 @@ function triggerInlineUpdate() {
 			inlineEditPost.revert(thisID);
 		});
 	}
+}
 
+function set_default_folders(post_id) {
+    jQuery.ajax({
+        url: wcp_settings.ajax_url,
+        type: 'post',
+        data: 'action=save_folder_last_status&post_type='+wcp_settings.post_type+"&post_id="+post_id,
+        cache: false,
+        async: false,
+        success: function(){
 
+        }
+    })
 }
 
 function ajaxAnimation() {
@@ -493,6 +509,8 @@ function resetMediaAndPosts() {
 		jQuery(".folder-loader-ajax").addClass("active");
         if(jQuery("#folder-posts-filter").length) {
             jQuery("#folder-posts-filter").load(folderCurrentURL + " #posts-filter", function () {
+                var obj = { Title: "", Url: folderCurrentURL };
+                history.pushState(obj, obj.Title, obj.Url);
                 if (!jQuery(".tree-structure").length) {
                     jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                 }
@@ -501,6 +519,8 @@ function resetMediaAndPosts() {
             });
         } else {
             jQuery("#wpbody").load(folderCurrentURL + " #wpbody-content", false, function (res) {
+                var obj = { Title: "", Url: folderCurrentURL };
+                history.pushState(obj, obj.Title, obj.Url);
                 if (!jQuery(".tree-structure").length) {
                     jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                 }
@@ -649,6 +669,9 @@ jQuery(document).ready(function(){
 			jQuery(".form-loader-count").css("width", "100%");
             if(jQuery("#folder-posts-filter").length) {
                 jQuery("#folder-posts-filter").load(folderCurrentURL + " #posts-filter", function () {
+                    var obj = { Title: jQuery("#wcp_folder_"+activeRecordID).data("slug"), Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders(jQuery("#wcp_folder_"+activeRecordID).data("slug"));
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -656,6 +679,9 @@ jQuery(document).ready(function(){
                 });
             } else {
                 jQuery("#wpbody").load(folderCurrentURL + " #wpbody-content", function () {
+                    var obj = { Title: jQuery("#wcp_folder_"+activeRecordID).data("slug"), Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders(jQuery("#wcp_folder_"+activeRecordID).data("slug"));
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -666,9 +692,11 @@ jQuery(document).ready(function(){
 			var thisIndex = jQuery(this).closest("li.route").data("folder-id");
 			jQuery("#media-attachment-taxonomy-filter").val(thisIndex);
 			jQuery("#media-attachment-taxonomy-filter").trigger("change");
-			if(jQuery(this).hasClass("is-new-item")) {
-				thisSlug = jQuery(this).closest("li.route").data("slug");
-			}
+            thisSlug = jQuery(this).closest("li.route").data("slug");
+            folderCurrentURL = wcp_settings.page_url + jQuery(this).closest("li.route").data("slug");
+            var obj = { Title: thisSlug, Url: folderCurrentURL };
+            history.pushState(obj, obj.Title, obj.Url);
+            set_default_folders(thisSlug);
             jQuery(".custom-media-select").removeClass("active");
 			//add_menu_to_list();
 		}
@@ -691,6 +719,9 @@ jQuery(document).ready(function(){
 			jQuery(".form-loader-count").css("width", "100%");
             if(jQuery("#folder-posts-filter").length) {
                 jQuery("#folder-posts-filter").load(folderCurrentURL + " #posts-filter", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("all");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -698,6 +729,9 @@ jQuery(document).ready(function(){
                 });
             } else {
                 jQuery("#wpbody").load(folderCurrentURL + " #wpbody-content", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("all");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -841,6 +875,9 @@ jQuery(document).ready(function(){
 			jQuery(".form-loader-count").css("width", "100%");
             if(jQuery("#folder-posts-filter").length) {
                 jQuery("#folder-posts-filter").load(folderCurrentURL + " #posts-filter", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("all");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -849,6 +886,9 @@ jQuery(document).ready(function(){
                 });
             } else {
                 jQuery("#wpbody").load(folderCurrentURL + " #wpbody-content", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("all");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -860,6 +900,9 @@ jQuery(document).ready(function(){
 			activeRecordID = "";
 			jQuery("#media-attachment-taxonomy-filter").val("all");
 			jQuery("#media-attachment-taxonomy-filter").trigger("change");
+            var obj = { Title: "", Url: wcp_settings.page_url };
+            history.pushState(obj, obj.Title, obj.Url);
+            set_default_folders("all");
 			add_active_item_to_list();
 		}
 	});
@@ -874,6 +917,9 @@ jQuery(document).ready(function(){
 			jQuery(".form-loader-count").css("width", "100%");
             if(jQuery("#folder-posts-filter").length) {
                 jQuery("#folder-posts-filter").load(folderCurrentURL + " #posts-filter", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("-1");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -882,6 +928,9 @@ jQuery(document).ready(function(){
                 });
             } else {
                 jQuery("#wpbody").load(folderCurrentURL + " #wpbody-content", function () {
+                    var obj = { Title: "", Url: folderCurrentURL };
+                    history.pushState(obj, obj.Title, obj.Url);
+                    set_default_folders("-1");
                     if (!jQuery(".tree-structure").length) {
                         jQuery(".wp-header-end").before('<div class="tree-structure"><ul></ul><div class="clear clearfix"></div></div>');
                     }
@@ -892,6 +941,9 @@ jQuery(document).ready(function(){
 		} else {
 			jQuery("#media-attachment-taxonomy-filter").val("unassigned");
 			jQuery("#media-attachment-taxonomy-filter").trigger("change");
+            var obj = { Title: "", Url: wcp_settings.page_url+"-1" };
+            history.pushState(obj, obj.Title, obj.Url);
+            set_default_folders("-1");
 			add_active_item_to_list();
 		}
 	});
@@ -1756,13 +1808,15 @@ if(wcp_settings.post_type == "attachment") {
 				selectedVal = jQuery("#media-attachment-taxonomy-filter").val();
 				if(selectedVal != "all" && loadData == 1) {
 					var wp1 = parent.wp;
-					wp1.media.frame.setState('insert');
-					if (wp1.media.frame.content.get() !== null) {
-						wp1.media.frame.content.get().collection.props.set({ignore: (+new Date())});
-						wp1.media.frame.content.get().options.selection.reset();
-					} else {
-						wp1.media.frame.library.props.set({ignore: (+new Date())});
-					}
+                    if(wp1.media != undefined) {
+                        wp1.media.frame.setState('insert');
+                        if (wp1.media.frame.content.get() !== null) {
+                            wp1.media.frame.content.get().collection.props.set({ignore: (+new Date())});
+                            wp1.media.frame.content.get().options.selection.reset();
+                        } else {
+                            wp1.media.frame.library.props.set({ignore: (+new Date())});
+                        }
+                    }
 				}
 				if(res.taxonomies.length) {
 					if(jQuery("#media-attachment-taxonomy-filter").length) {
