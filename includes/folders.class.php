@@ -134,6 +134,8 @@ class WCP_Folders
         /* load language files */
         add_action( 'plugins_loaded', array( $this, 'folders_text' ) );
 
+        add_action("wp_ajax_folder_update_popup_status", array($this, 'update_popup_status'));
+
         add_filter('get_terms', array( $this, 'get_terms_filter_without_trash'), 10, 3);
 
         add_filter('mla_media_modal_query_final_terms', array( $this, 'media_modal_query_final_terms'), 10, 3);
@@ -2466,6 +2468,10 @@ class WCP_Folders
     public static function activate()
     {
         update_option("folders_show_in_menu", "off");
+        $option = get_option("folder_redirect_status");
+        if($option === false) {
+            add_option("folder_intro_box", "show");
+        }
         update_option("folder_redirect_status", 1);
     }
 
@@ -2601,11 +2607,11 @@ class WCP_Folders
             include_once dirname(dirname(__FILE__)) . "/templates/admin/update.php";
         } else {
             $options = get_option('folders_settings');
-            $options = (empty($options) || !is_array($options)) ?array():$options;
-            $post_types = get_post_types( array( 'public' => true ), 'objects' );
+            $options = (empty($options) || !is_array($options)) ? array() : $options;
+            $post_types = get_post_types(array('public' => true), 'objects');
             $terms_data = array();
             foreach ($post_types as $post_type) {
-                if(in_array($post_type->name, $options)) {
+                if (in_array($post_type->name, $options)) {
                     $term = $post_type->name;
                     $term = self::get_custom_post_type($term);
                     $categories = self::get_terms_hierarchical($term);
@@ -2616,6 +2622,11 @@ class WCP_Folders
             }
             $fonts = self::get_font_list();
             include_once dirname(dirname(__FILE__)) . "/templates/admin/general-settings.php";
+
+            $option = get_option("folder_intro_box");
+            if($option == "show") {
+                include_once dirname(dirname(__FILE__)) . "/templates/admin/folder-popup.php";
+            }
         }
     }
 
@@ -3565,6 +3576,14 @@ class WCP_Folders
     }
 
     /* Free and Pro major changes */
+    public function update_popup_status() {
+        if(!empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], 'folder_update_popup_status')) {
+            update_option("folder_intro_box", "hide");
+        }
+        echo esc_attr("1");
+        die;
+    }
+
     public function check_has_valid_key()
     {
         /* Free/Pro: checking for key, for Free return 0, for Pro check for Key */
