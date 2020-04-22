@@ -108,7 +108,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
                 <div class="accordion-left">
                     <table class="form-table">
                         <?php
-                        $post_types = get_post_types( array( 'public' => true ), 'objects' );
+                        $post_types = get_post_types( array(), 'objects' );
                         $post_array = array("page", "post", "attachment");
                         foreach ( $post_types as $post_type ) : ?>
                             <?php

@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.4
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -94,14 +94,27 @@ The plugin is compatible with Gutenberg, Elementor website builder, Divi, Visual
 
 Download this plugin today for free and get 10 folders to organize your WP content. Then unlock unlimited folders with the Pro Plan for max organization! 
 
+= Testimonials =
+
+> "Wow, great tool to optimize WordPress productivity<br>
+> This is such a great tool and fixes something that WordPress lacks in its media library options. I’m going to start adding this to all client WordPress sites moving forward for the ease of use and added organization. Thanks for your work!"<br><br>
+> <strong>Justin Parsons, See Justin Code</strong><br>
+
+> Order your chaos!<br>
+> We have thousands of images in our library and tons of products in our online store. So I needed something to get some order in this chaos: enter Folders. The free version gives you a good start. It is immediately clear how you can get about organising your stuff. I got the upgrade almost immediately, I liked it so much. You can organise your images, pages, products and lots more. No more endless lists. Highly recommended."<br><br>
+> <strong>Jan-Wouter Stigter, Malta Furniture Ltd</strong><br>
+
+> "Clean, easy to work with, and support group very helpful!<br>
+> The plugin work great for organizing my media, pages, and posts. It’s clean, intuitive, and best of all, it does not slow down the loading of my media unlike other similar plugins I tried. I especially am appreciative of the willingness of the developers/support staff for input for possible improvements of their plugin and their helpfulness and quick response in solving my issues. I would definitely recommend."<br><br>
+> <strong>Cynthia Corley, CC Custom Works</strong><br>
 
 == Screenshots ==
 
-1. Organize WordPress media library folders
-2. Organize WordPress pages folders
-3. Organize WordPress posts folders
-4. Check out the Folders plugin in action with the media library
-5. Organize posts, pages, and custom posts with ease
+1. Check out the Folders plugin in action with the media library
+2. Organize posts, pages, and custom posts with ease
+3. Organize WordPress media library folders
+4. Organize WordPress pages folders
+5. Organize WordPress posts folders
 
 == Installation ==
 
@@ -142,6 +155,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 2.4.6 =
+Added support for non-public custom posts
 
 = 2.4.5 =
 Width issue for posts, pages, and custom posts + onboarding for new users
