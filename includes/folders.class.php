@@ -815,6 +815,9 @@ class WCP_Folders
         if(!empty($terms)) {
             foreach ($terms as $term) {
                 if(!empty($term) && isset($term->term_id)) {
+                    if(empty($term->trash_count) && !empty($term->count)) {
+                        $term->trash_count = $term->count;
+                    }
                     $hierarchical_terms[] = $term;
                     $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, "-");
                 }
@@ -840,6 +843,9 @@ class WCP_Folders
         if(!empty($terms)) {
             foreach ($terms as $term) {
                 if(isset($term->name)) {
+                    if(empty($term->trash_count) && !empty($term->count)) {
+                        $term->trash_count = $term->count;
+                    }
                     $term->name = $separator . " " . $term->name;
                     $hierarchical_terms[] = $term;
                     $hierarchical_terms = self::get_child_terms($taxonomy, $hierarchical_terms, $term->term_id, $separator . "-");
@@ -2231,7 +2237,7 @@ class WCP_Folders
         if (self::is_active_for_screen()) {
             wp_register_style('wcp-folders-fa', plugin_dir_url(dirname(__FILE__)) . 'assets/css/folder-icon.css', array(), WCP_FOLDER_VERSION);
             wp_enqueue_style('wcp-folders-fa');
-            wp_register_style('wcp-folders-admin', plugin_dir_url(dirname(__FILE__)) . 'assets/css/design.css', array(), WCP_FOLDER_VERSION);
+            wp_register_style('wcp-folders-admin', plugin_dir_url(dirname(__FILE__)) . 'assets/css/design.min.css', array(), WCP_FOLDER_VERSION);
             wp_enqueue_style('wcp-folders-admin');
         }
         wp_register_style('wcp-css-handle', false);
