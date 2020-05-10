@@ -692,6 +692,7 @@ class WCP_Folders
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
         $last_status = get_option("last_folder_status_for".$typenow);
+
         if(!$isAjax && (in_array($typenow, $options) || !empty($last_status)) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
 
             $default_folders = get_option('default_folders');
@@ -1925,6 +1926,8 @@ class WCP_Folders
                 return true;
             }
         }
+
+
         return false;
     }
 
@@ -2337,7 +2340,7 @@ class WCP_Folders
         }
     }
 
-    function folders_admin_scripts()
+    function folders_admin_scripts($hook)
     {
         if (self::is_active_for_screen()) {
             global $typenow;
@@ -2418,6 +2421,12 @@ class WCP_Folders
 
         } else {
             self::is_add_update_screen();
+        }
+
+        if($hook == "media-new.php") {
+            if(self::is_for_this_post_type('attachment') || self::is_for_this_post_type('media')) {
+                wp_enqueue_script('wcp-folders-add-new-media', plugin_dir_url(dirname(__FILE__)) . 'assets/js/new-media.js', array('jquery'), WCP_FOLDER_VERSION);
+            }
         }
     }
 
