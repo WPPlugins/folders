@@ -250,14 +250,27 @@ button#wcp-save-folder {
     background: #dfdfdf;
     cursor: pointer
 }
-body:not(.no-hover-css) .wcp-container .route .title:hover img, .wcp-container .route .title.wcp-drop-hover img {
+.wcp-container .route .title.wcp-drop-hover .ui-icon img.folder-sticky-icon {
+
+}
+body:not(.no-hover-css) .wcp-container .route .title:hover img.move-folder-icon, .wcp-container .route .title.wcp-drop-hover img.move-folder-icon {
     display: block
 }
-body:not(.no-hover-css) .wcp-container .route .title:hover .ui-icon i, .wcp-container .route .title.wcp-drop-hover .ui-icon i {
+body:not(.no-hover-css) .wcp-container .route .title:hover .ui-icon i, body:not(.no-hover-css) .wcp-container .route .title:hover .ui-icon img.folder-sticky-icon, .wcp-container .route .title.wcp-drop-hover .ui-icon i, .wcp-container .route .title.wcp-drop-hover .ui-icon img.folder-sticky-icon {
     display: none
 }
-body.no-hover-css .wcp-container .route .title:hover {
-    background: 0 0
+.route.is-sticky > h3.title > .ui-icon > .folder-sticky-icon {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 3px auto 0;
+}
+.route.is-sticky.active-item > h3.title > .ui-icon > .folder-sticky-icon {
+    filter: invert(100%);
+    -webkit-filter: invert(100%);
+}
+.route.is-sticky > h3.title > .ui-icon > i {
+    display: none;
 }
 .wcp-container .route .title.wcp-drop-hover img {
     filter: invert(100%);
@@ -427,9 +440,14 @@ span.total-count {
     -moz-box-shadow: 0 0 5px 0 rgba(0, 0, 0, .25);
     box-shadow: 0 0 5px 0 rgba(0, 0, 0, .25)
 }
+.sticky-folders .dynamic-menu {
+    left: auto;
+    right: 50px;
+}
 .dynamic-menu li {
     position: relative;
-    display: block !important;
+    width: 100%;
+    display: inline-block !important;
     padding: 2px 0;
     margin: 0
 }
@@ -442,14 +460,14 @@ span.total-count {
     line-height: 18px;
     white-space: nowrap
 }
-.wcp-container .route .dynamic-menu ul > li > a > span, .wcp-container .route .dynamic-menu ul > li > a > span span {
-    position: relative;
-    top: auto;
+.dynamic-menu ul > li > a > span, .dynamic-menu ul > li > a > span span {
+    position: relative !important;
     display: inline-block;
     vertical-align: top;
-    margin-right: 5px
+    margin-right: 5px;
+    top: 0 !important;
 }
-.wcp-container .route .dynamic-menu ul > li > a > span span {
+.dynamic-menu ul > li > a > span span {
     top: auto;
     height: auto;
     width: auto;
@@ -461,9 +479,16 @@ span.total-count {
 .dynamic-menu li.new-folder {
     border-bottom: solid 1px #d8d8d8
 }
-.dynamic-menu a:hover {
+.dynamic-menu a:hover, .dynamic-menu a.active {
     background: #efefef;
     color: #000
+}
+.dynamic-menu ul li span {
+    font-size: 20px;
+    vertical-align: middle;
+}
+.dynamic-menu ul li span.sticky-folder-icon {
+    width: 20px;
 }
 .wcp-form-input {
     padding-left: 35px;
@@ -667,10 +692,10 @@ span.wcp-item {
     cursor: col-resize
 }
 div#custom-menu {
-    padding-bottom: 120px;
+    padding-bottom: 150px;
     padding-left: 4px
 }
-.wcp-container .route span.star-icon {
+.wcp-container .route span.star-icon, .sticky-folders li a span.star-icon {
     position: relative;
     top: 2px;
     left: auto;
@@ -678,9 +703,11 @@ div#custom-menu {
     font-family: folder-icon !important;
     speak: none;
     color: #ffc90e;
-    display: none
+    display: none;
+    font-size: 20px;
+    font-weight: bold;
 }
-.wcp-container .route span.update-inline-record {
+.wcp-container .route span.update-inline-record, .sticky-folders li a span.update-inline-record {
     position: relative;
     left: auto;
     top: 2px;
@@ -694,21 +721,24 @@ div#custom-menu {
     -webkit-transition: all .25s linear;
     -moz-transition: all .25s linear
 }
-body:not(.no-hover-css) .wcp-container .route h3:hover > span.update-inline-record {
+body:not(.no-hover-css) .wcp-container .route h3:hover > span.update-inline-record, body:not(.no-hover-css) .sticky-folders li a:hover span.update-inline-record {
     width: 18px
 }
-.wcp-container .route span.update-inline-record:after {
+.sticky-folders li a:hover .folder-count {
+    margin: 0px 3px 0px 0px;
+}
+.wcp-container .route span.update-inline-record:after, .sticky-folders li a span.update-inline-record:after {
     content: "\e910"
 }
-.wcp-container .route.is-high > h3 > span.star-icon {
-    display: block
+.wcp-container .route.is-high > h3 > span.star-icon, .sticky-folders li.is-high a span.star-icon {
+    display: block;
 }
-.wcp-container .route span.star-icon:after {
+.wcp-container .route span.star-icon:after, .sticky-folders li a span.star-icon:after {
     content: "\e907"
 }
 .tree-structure li {
     display: block;
-    width: 16.667%;
+    width: auto;
     float: left;
     margin: 0;
     padding: 0
@@ -807,6 +837,18 @@ body:not(.no-hover-css) .wcp-container .route h3:hover > span.update-inline-reco
 .media-frame, .media-frame .attachments-browser, .media-frame-content {
     overflow: inherit
 }
+.mCS-3d-dark.mCSB_scrollTools .mCSB_draggerRail, .mCS-3d.mCSB_scrollTools .mCSB_draggerRail {
+    width: 2px !important;
+    background-color: #0073aa !important;
+    background-color: rgba(0, 115, 170, .6) !important;
+    box-shadow: none !important
+}
+.mCS-3d.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
+    background-color: #0073aa !important
+}
+.mCSB_outside + .mCSB_scrollTools {
+    right: -15px !important
+}
 body.upload-php.eml-grid #wpbody {
     position: relative !important;
     top: 0 !important;
@@ -850,7 +892,12 @@ span.upgrade-message a.pink, span.upgrade-message span.pink {
 .wcp-hide-show-buttons {
     position: absolute;
     top: 25px;
-    right: -20px
+    right: -20px;
+    z-index: 10001;
+}
+html[dir="rtl"] .wcp-hide-show-buttons {
+    left: -20px;
+    right: auto;
 }
 .wcp-hide-show-buttons .toggle-buttons {
     background: #f51366;
@@ -875,7 +922,7 @@ span.upgrade-message a.pink, span.upgrade-message span.pink {
     content: "";
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, .1);
+    background: transparent;
     position: absolute;
     top: 0;
     left: 0;
@@ -885,6 +932,21 @@ span.upgrade-message a.pink, span.upgrade-message span.pink {
     -moz-border-radius-bottomright: 50%;
     border-top-right-radius: 50%;
     border-bottom-right-radius: 50%
+}
+html[dir="rtl"] .wcp-hide-show-buttons .toggle-buttons {
+    border-radius: 0;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    -webkit-border-top-left-radius: 50%;
+    -webkit-border-bottom-left-radius: 50%;
+    -moz-border-radius-top-left: 50%;
+    -moz-border-radius-bottom-left: 50%;
+    border-top-left-radius: 50%;
+    border-bottom-left-radius: 50%;
+}
+html[dir="rtl"] .wcp-hide-show-buttons .toggle-buttons span {
+    -webkit-transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 .hide-folders-area .wcp-content {
     width: 0 !important
@@ -1114,9 +1176,9 @@ span.media-info-message.active {
         -webkit-transform: rotate(0);
         transform: rotate(0)
     }    100% {
-        -webkit-transform: rotate(359deg);
-        transform: rotate(359deg)
-    }}
+             -webkit-transform: rotate(359deg);
+             transform: rotate(359deg)
+         }}
 .folder-form-buttons a:focus, .folder-form-buttons a:hover, .folder-form-buttons button:focus, .folder-form-buttons button:hover {
     color: #fff;
     background-image: linear-gradient(rgba(0, 0, 0, .1), rgba(0, 0, 0, .1))
@@ -1190,68 +1252,68 @@ span.folder-loader-ajax {
         -webkit-transform: scale(1.5);
         transform: scale(1.5)
     }    100% {
-        opacity: 1;
-        -webkit-transform: scale(1);
-        transform: scale(1)
-    }}
+             opacity: 1;
+             -webkit-transform: scale(1);
+             transform: scale(1)
+         }}
 @keyframes scaleAnimation {
     0% {
         opacity: 0;
         -webkit-transform: scale(1.5);
         transform: scale(1.5)
     }    100% {
-        opacity: 1;
-        -webkit-transform: scale(1);
-        transform: scale(1)
-    }}
+             opacity: 1;
+             -webkit-transform: scale(1);
+             transform: scale(1)
+         }}
 @-webkit-keyframes drawCircle {
     0% {
         stroke-dashoffset: 151px
     }    100% {
-        stroke-dashoffset: 0
-    }}
+             stroke-dashoffset: 0
+         }}
 @keyframes drawCircle {
     0% {
         stroke-dashoffset: 151px
     }    100% {
-        stroke-dashoffset: 0
-    }}
+             stroke-dashoffset: 0
+         }}
 @-webkit-keyframes drawCheck {
     0% {
         stroke-dashoffset: 36px
     }    100% {
-        stroke-dashoffset: 0
-    }}
+             stroke-dashoffset: 0
+         }}
 @keyframes drawCheck {
     0% {
         stroke-dashoffset: 36px
     }    100% {
-        stroke-dashoffset: 0
-    }}
+             stroke-dashoffset: 0
+         }}
 @-webkit-keyframes fadeOut {
     0% {
         opacity: 1
     }    100% {
-        opacity: 0
-    }}
+             opacity: 0
+         }}
 @keyframes fadeOut {
     0% {
         opacity: 1
     }    100% {
-        opacity: 0
-    }}
+             opacity: 0
+         }}
 @-webkit-keyframes fadeIn {
     0% {
         opacity: 0
     }    100% {
-        opacity: 1
-    }}
+             opacity: 1
+         }}
 @keyframes fadeIn {
     0% {
         opacity: 0
     }    100% {
-        opacity: 1
-    }}
+             opacity: 1
+         }}
 #successAnimationCircle {
     stroke-dasharray: 151px 151px;
     stroke: #2ce0a7
@@ -1374,8 +1436,8 @@ select#media-attachment-taxonomy-filter {
     0% {
         background-position: 0 0
     }    100% {
-        background-position: 50px 50px
-    }}
+             background-position: 50px 50px
+         }}
 .orange-bg > span {
     background-color: #ff5983
 }
@@ -1386,10 +1448,101 @@ select#media-attachment-taxonomy-filter {
 .media-folder-loader > span {
     font-weight: 700
 }
-@media screen and (max-width: 1300px) {
-    .tree-structure li {
-        width: 20%
-    }}
+.sticky-folders {
+    display: none;
+    padding: 0 0 5px;
+    margin: 0 0 5px;
+    border-bottom: solid 1px #ccc;
+}
+.top-settings {
+    padding: 0 0 5px;
+    margin: 0 0 5px;
+    border-bottom: solid 1px #ccc;
+}
+.sticky-folders.active {
+    display: block;
+}
+.sticky-folders ul {
+    margin: 0;
+    padding: 0;
+}
+.sticky-folders > ul > li {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+.sticky-folders > ul > li > a {
+    display: block;
+    color: #444;
+    padding: 7px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 18px;
+}
+.sticky-folders ul li a:hover, .sticky-folders ul li a.active {
+    background: #dfdfdf;
+    border-radius: 3px;
+}
+.sticky-folders ul li a.active-item {
+    background-color: #008ec2 !important;
+    color: #ffffff;
+}
+.sticky-folders ul li a.active-item img {
+    filter: invert(100%);
+    -webkit-filter: invert(100%);
+}
+.sticky-folders ul li a span {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 18px;
+}
+.sticky-folders ul li a span.sticky-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 3px;
+}
+.sticky-folders ul li a span.sticky-icon img {
+    width: 100%;
+    height: 100%;
+}
+.sticky-wcp-custom-form a:focus {
+    box-shadow: none;
+    outline: none;
+}
+span.folder-count {
+    float: right;
+    background: #fff;
+    padding: 0 5px;
+    border: solid 1px #ccc;
+    font-size: 10px;
+    line-height: 16px;
+    border-radius: 2px;
+    color: #444 !important;
+}
+span.folder-count:empty {
+    display: none;
+}
+.sticky-title {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 7px;
+}
+.sticky-title img {
+    display: inline-block;
+    vertical-align: middle;
+    height: 20px;
+    width: 20px;
+}
+.sticky-folder-icon img {
+    width: 100%;
+    filter: invert(50%);
+    -webkit-filter: invert(50%);
+}
+.dynamic-menu .sticky-folder:hover img {
+    filter: invert(0%);
+    -webkit-filter: invert(0%);
+}
 @media screen and (max-width: 960px) {
     .wcp-content {
         left: 36px
@@ -1398,9 +1551,7 @@ select#media-attachment-taxonomy-filter {
         right: 36px;
         left: auto
     }
-    .tree-structure li {
-        width: 25%
-    }}
+}
 @media screen and (max-width: 780px) {
     .wcp-content {
         left: 0
@@ -1408,9 +1559,7 @@ select#media-attachment-taxonomy-filter {
     html[dir=rtl] .wcp-content {
         right: 0
     }
-    .tree-structure li {
-        width: 33.33%
-    }}
+}
 @media screen and (max-width: 640px) {
     .wcp-content {
         left: 0;
@@ -1439,6 +1588,4 @@ select#media-attachment-taxonomy-filter {
     #wpbody-content {
         padding-bottom: 30px
     }
-    .tree-structure li {
-        width: 50%
-    }}
+}

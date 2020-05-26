@@ -54,6 +54,8 @@ class WCP_Folders
         /* Update Parent Data */
         add_action('wp_ajax_wcp_mark_un_mark_folder', array($this, 'wcp_mark_un_mark_folder'));
         /* Update Parent Data */
+        add_action('wp_ajax_wcp_make_sticky_folder', array($this, 'wcp_make_sticky_folder'));
+        /* Update Parent Data */
         add_action('wp_ajax_wcp_change_post_folder', array($this, 'wcp_change_post_folder'));
         /* Update Parent Data */
         add_action('wp_ajax_wcp_change_multiple_post_folder', array($this, 'wcp_change_multiple_post_folder'));
@@ -100,22 +102,19 @@ class WCP_Folders
         if (in_array("post", $options)) {
             add_filter('manage_posts_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_posts_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
-
             add_filter( 'bulk_actions-edit-post', array($this, 'custom_bulk_action' ));
         }
 
         if (in_array("page", $options)) {
             add_filter('manage_page_posts_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_page_posts_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
-
             add_filter( 'bulk_actions-edit-page', array($this, 'custom_bulk_action' ));
         }
 
         if (in_array("attachment", $options)) {
             add_filter('manage_media_columns', array($this, 'wcp_manage_columns_head'));
             add_action('manage_media_custom_column', array($this, 'wcp_manage_columns_content'), 10, 2);
-
-            add_filter( 'bulk_actions-edit-media', array($this, 'custom_bulk_action' ));
+            //add_filter('bulk_actions-edit-media', array($this, 'custom_bulk_action' ));
         }
 
         foreach ($options as $option) {
@@ -150,17 +149,18 @@ class WCP_Folders
         }
     }
 
-    public function media_modal_query_final_terms($request) {
-        if(isset($_REQUEST['action']) && $_REQUEST['action'] == "mla-query-attachments") {
-            $query = isset($_REQUEST['query'])?$_REQUEST['query']:array();
-            if(isset($query['media_folder']) && !empty($query['media_folder'])) {
-                if($query['media_folder'] == -1) {
+    public function media_modal_query_final_terms($request)
+    {
+        if (isset($_REQUEST['action']) && $_REQUEST['action'] == "mla-query-attachments") {
+            $query = isset($_REQUEST['query']) ? $_REQUEST['query'] : array();
+            if (isset($query['media_folder']) && !empty($query['media_folder'])) {
+                if ($query['media_folder'] == -1) {
                     $tax_query = array(
-                        'taxonomy'  => 'media_folder',
-                        'operator'  => 'NOT EXISTS',
+                        'taxonomy' => 'media_folder',
+                        'operator' => 'NOT EXISTS',
                     );
-                    $request['tax_query'] = array( $tax_query );
-                    $request = apply_filters( 'media_library_organizer_media_filter_attachments', $request, $_REQUEST );
+                    $request['tax_query'] = array($tax_query);
+                    $request = apply_filters('media_library_organizer_media_filter_attachments', $request, $_REQUEST);
                 } else {
                     $request['media_folder'] = $query['media_folder'];
                 }
@@ -374,10 +374,14 @@ class WCP_Folders
             <p class="attachments-category"><?php esc_html_e("Select a folder (Optional)", WCP_FOLDER) ?></p>
             <p class="attachments-category"><?php esc_html_e("First select the folder, and the upload the files", WCP_FOLDER) ?><br/></p>
             <p>
+                <?php
+                $request = $_SERVER['REQUEST_URI'];
+                $request = strpos($request, "post.php");
+                ?>
                 <select name="folder_for_media" class="folder_for_media">
                     <option value="-1">- <?php esc_html_e('Unassigned', WCP_FOLDER) ?></option>
                     <?php echo $options ?>
-                    <?php if($typenow == "attachment" && isset($current_screen->base) && $current_screen->base == "upload") {?>
+                    <?php if(($typenow == "attachment" && isset($current_screen->base) && $current_screen->base == "upload") || ($request !== false)) {?>
                         <option value="add-folder"><?php esc_html_e('+ Create a New Folder', WCP_FOLDER) ?></option>
                     <?php } ?>
                 </select>
@@ -395,6 +399,7 @@ class WCP_Folders
         $response['message'] = "";
         $postData = filter_input_array(INPUT_POST);
         $errorCounter = 0;
+
         if (!isset($postData['status']) || empty($postData['status'])) {
             $response['message'] = esc_attr__("Your request is not valid", WCP_FOLDER);
             $errorCounter++;
@@ -692,7 +697,6 @@ class WCP_Folders
         $options = get_option('folders_settings');
         $options = (empty($options) || !is_array($options))?array():$options;
         $last_status = get_option("last_folder_status_for".$typenow);
-
         if(!$isAjax && (in_array($typenow, $options) || !empty($last_status)) && (isset($current_screen->base) && ($current_screen->base == "edit" || ($current_screen->base == "upload")))) {
 
             $default_folders = get_option('default_folders');
@@ -757,12 +761,23 @@ class WCP_Folders
             }
         }
 
+        $is_active = 1;
+        $folders = -1;
+        if (!self::check_has_valid_key()) {
+            $is_active = 0;
+            $folders = self::ttl_fldrs();
+        }
+
         /* Free/Pro URL Change */
         wp_enqueue_script( 'folders-media', WCP_FOLDER_URL.'assets/js/media.js', array( 'media-editor', 'media-views' ), WCP_FOLDER_VERSION, true );
         wp_localize_script( 'folders-media', 'folders_media_options', array(
             'terms'     => self::get_terms_hierarchical('media_folder'),
             'taxonomy'  => get_taxonomy('media_folder'),
-            'ajax_url'  => admin_url("admin-ajax.php")
+            'ajax_url'  => admin_url("admin-ajax.php"),
+            'activate_url'  => admin_url("admin.php?page=wcp_folders_register"),
+            'nonce'     => wp_create_nonce('wcp_folder_nonce_attachment'),
+            'is_key_active' => $is_active,
+            'folders' => $folders,
         ));
         /* Free/Pro URL Change */
         wp_enqueue_style( 'folders-media', WCP_FOLDER_URL . 'assets/css/media.css' , array(), WCP_FOLDER_VERSION);
@@ -1439,6 +1454,49 @@ class WCP_Folders
         wp_die();
     }
 
+    public function wcp_make_sticky_folder()
+    {
+        $response = array();
+        $response['status'] = 0;
+        $response['error'] = 0;
+        $response['data'] = array();
+        $response['message'] = "";
+        $postData = filter_input_array(INPUT_POST);
+        $errorCounter = 0;
+        if (!current_user_can("manage_categories")) {
+            $response['message'] = esc_attr__("You have not permission to update folder", WCP_FOLDER);
+            $errorCounter++;
+        } else if (!isset($postData['term_id']) || empty($postData['term_id'])) {
+            $errorCounter++;
+            $response['message'] = esc_attr__("Your request is not valid", WCP_FOLDER);
+        } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
+            $response['message'] = esc_attr__("Your request is not valid", WCP_FOLDER);
+            $errorCounter++;
+        } else {
+            $term_id = self::sanitize_options($postData['term_id']);
+            if(!wp_verify_nonce($postData['nonce'], 'wcp_folder_highlight_term_'.$term_id)) {
+                $response['message'] = esc_attr__("Your request is not valid", WCP_FOLDER);
+                $errorCounter++;
+            }
+        }
+        if ($errorCounter == 0) {
+            $term_id = self::sanitize_options($postData['term_id']);
+            $status = get_term_meta($term_id, "is_folder_sticky", true);
+            if ($status == 1) {
+                update_term_meta($term_id, "is_folder_sticky", 0);
+                $status = 0;
+            } else {
+                update_term_meta($term_id, "is_folder_sticky", 1);
+                $status = 1;
+            }
+            $response['is_folder_sticky'] = $status;
+            $response['id'] = $postData['term_id'];
+            $response['status'] = 1;
+        }
+        echo json_encode($response);
+        wp_die();
+    }
+
     public function wcp_save_folder_order()
     {
         $response = array();
@@ -1865,7 +1923,7 @@ class WCP_Folders
                     $highlight_nonce = wp_create_nonce('wcp_folder_highlight_term_'.$result['term_id']);
                     $term_nonce = wp_create_nonce('wcp_folder_term_'.$result['term_id']);
                     /* Free/Pro URL Change */
-                    $string = "<li data-nonce='{$term_nonce}' data-star='{$highlight_nonce}' data-rename='{$rename_nonce}' data-delete='{$delete_nonce}' data-slug='{$slug}' class='ui-state-default route' id='wcp_folder_{$result['term_id']}' data-folder-id='{$result['term_id']}'><h3 class='title' title='{$postData['name']}' id='title_{$result['term_id']}'><span class='ui-icon'><i class='wcp-icon folder-icon-folder'></i><img src='".esc_url(WCP_FOLDER_URL."assets/images/move-option.png")."' class='move-folder-icon' ><input type='checkbox' class='checkbox' value='{$result['term_id']}' /></span><span class='title-text'>{$postData['name']}</span> <span class='update-inline-record'></span><span class='star-icon'></span> </h3><span class='nav-icon'><i class='wcp-icon folder-icon-arrow_right'></i></span>	<ul class='space' id='space_{$result['term_id']}'>";
+                    $string = "<li data-nonce='{$term_nonce}' data-star='{$highlight_nonce}' data-rename='{$rename_nonce}' data-delete='{$delete_nonce}' data-slug='{$slug}' class='ui-state-default route wcp_folder_{$result['term_id']}' id='wcp_folder_{$result['term_id']}' data-folder-id='{$result['term_id']}'><h3 class='title' title='{$postData['name']}' id='title_{$result['term_id']}'><span class='ui-icon'><i class='wcp-icon folder-icon-folder'></i><img src='".esc_url(WCP_FOLDER_URL."assets/images/pin.png")."' class='folder-sticky-icon' /><img src='".esc_url(WCP_FOLDER_URL."assets/images/move-option.png")."' class='move-folder-icon' ><input type='checkbox' class='checkbox' value='{$result['term_id']}' /></span><span class='title-text'>{$postData['name']}</span> <span class='update-inline-record'></span><span class='star-icon'></span> </h3><span class='nav-icon'><i class='wcp-icon folder-icon-arrow_right'></i></span>	<ul class='space' id='space_{$result['term_id']}'>";
                     $string .= "</ul></li>";
                     $response['term_data'] = $string;
                     $response['parent_id'] = $parent;
@@ -1926,8 +1984,6 @@ class WCP_Folders
                 return true;
             }
         }
-
-
         return false;
     }
 
@@ -1978,7 +2034,9 @@ class WCP_Folders
 
             $folder_type = self::get_custom_post_type($typenow);
             /* Do not change: Free/Pro Class name change */
-            $terms_data = WCP_Tree::get_full_tree_data($folder_type);
+            $tree_data = WCP_Tree::get_full_tree_data($folder_type);
+            $terms_data = $tree_data['string'];
+            $sticky_string = $tree_data['sticky_string'];
             $terms_html = WCP_Tree::get_option_data_for_select($folder_type);
             $form_html = WCP_Forms::get_form_html($terms_html);
             include_once dirname(dirname(__FILE__)) . WCP_DS . "/templates" . WCP_DS . "admin" . WCP_DS . "admin-content.php";
@@ -2308,29 +2366,36 @@ class WCP_Folders
         $optionName = "wcp_folder_display_status_" . $typenow;
         $optionValue = get_option($optionName);
         $class = (!empty($optionValue) && $optionValue == "hide")?"":"active";
-        echo '<div class="tree-structure-content '.$class.'"><div class="tree-structure" id="list-folder-' . $termId . '" data-id="' . $termId . '">';
-        echo '<ul>';
-        foreach ($terms as $term) {
-            $status = get_term_meta($term->term_id, "is_highlighted", true);
-            ?>
-            <li class="grid-view" data-id="<?php echo $term->term_id ?>" id="folder_<?php echo $term->term_id ?>">
-                <div class="folder-item is-folder" data-id="<?php echo $term->term_id ?>">
-                    <a title='<?php echo $term->name ?>' id="folder_view_<?php echo $term->term_id ?>"
-                       class="folder-view <?php echo ($status == 1) ? "is-high" : "" ?>"
-                       data-id="<?php echo $term->term_id ?>">
+        $customize_folders = get_option('customize_folders');
+        $show_in_page = !isset($customize_folders['show_in_page'])||empty($customize_folders['show_in_page'])?"show":$customize_folders['show_in_page'];
+        if(empty($show_in_page)) {
+            $show_in_page = "show";
+        }
+        if($show_in_page == "show") {
+            echo '<div class="tree-structure-content ' . $class . '"><div class="tree-structure" id="list-folder-' . $termId . '" data-id="' . $termId . '">';
+            echo '<ul>';
+            foreach ($terms as $term) {
+                $status = get_term_meta($term->term_id, "is_highlighted", true);
+                ?>
+                <li class="grid-view" data-id="<?php echo $term->term_id ?>" id="folder_<?php echo $term->term_id ?>">
+                    <div class="folder-item is-folder" data-id="<?php echo $term->term_id ?>">
+                        <a title='<?php echo $term->name ?>' id="folder_view_<?php echo $term->term_id ?>"
+                           class="folder-view <?php echo ($status == 1) ? "is-high" : "" ?>"
+                           data-id="<?php echo $term->term_id ?>">
                         <span class="folder item-name"><span id="wcp_folder_text_<?php echo $term->term_id ?>"
                                                              class="folder-title"><?php echo $term->name ?></span></span>
-                        <!--<span class="folder-option"></span>-->
-                    </a>
-                </div>
-            </li>
+                            <!--<span class="folder-option"></span>-->
+                        </a>
+                    </div>
+                </li>
             <?php
+            }
+            echo '</ul>';
+            echo '<div class="clear clearfix"></div>';
+            echo '</div>';
+            echo '<div class="folders-toggle-button"><span></span></div>';
+            echo '</div>';
         }
-        echo '</ul>';
-        echo '<div class="clear clearfix"></div>';
-        echo '</div>';
-        echo '<div class="folders-toggle-button"><span></span></div>';
-        echo '</div>';
         if(!empty($content) && is_array($content)) {
             echo '<ul class="subsubsub">';
             foreach($content as $k=>$v) {
@@ -2399,6 +2464,11 @@ class WCP_Folders
                     $selected_taxonomy = "";
                 }
             }
+            $customize_folders = get_option('customize_folders');
+            $show_in_page = !isset($customize_folders['show_in_page'])||empty($customize_folders['show_in_page'])?"show":$customize_folders['show_in_page'];
+            if(empty($show_in_page)) {
+                $show_in_page = "show";
+            }
             wp_localize_script('wcp-folders-custom', 'wcp_settings', array(
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'upgrade_url' => admin_url('admin.php?page=wcp_folders_upgrade'),
@@ -2414,7 +2484,9 @@ class WCP_Folders
                 'can_manage_folder' => $can_manage_folder,
                 'folder_width' => $width,
                 'taxonomy_status' => $taxonomy_status,
-                'selected_taxonomy' => $selected_taxonomy
+                'selected_taxonomy' => $selected_taxonomy,
+                'show_in_page' => $show_in_page,
+                'svg_file' => WCP_FOLDER_URL.'assets/images/pin.png',
             ));
             wp_enqueue_script('wcp-folders-alert');
             wp_enqueue_script('wcp-folders-custom');

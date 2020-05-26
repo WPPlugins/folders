@@ -121,11 +121,20 @@ if(!empty($post_type)) {
             <div class='wcp-container'>
                 <div class="sticky-wcp-custom-form">
                     <?php echo $form_html ?>
-                    <div class="header-posts">
-                        <a href="javascript:;" class="all-posts <?php echo esc_attr($active_all_class) ?>"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_attr_e("All ".$title, WCP_FOLDER ) ?> <span class="total-count"><?php echo $ttpsts ?></span></a>
+                    <div class="top-settings">
+                        <div class="header-posts">
+                            <a href="javascript:;" class="all-posts <?php echo esc_attr($active_all_class) ?>"><span class="wcp-icon folder-icon-insert_drive_file"></span> <?php esc_attr_e("All ".$title, WCP_FOLDER ) ?> <span class="total-count"><?php echo $ttpsts ?></span></a>
+                        </div>
+                        <div class="un-categorised-items <?php echo esc_attr($active) ?>">
+                            <a href="javascript:;" class="un-categorized-posts"><?php esc_attr_e("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo $ttemp ?></span> </a>
+                        </div>
                     </div>
-                    <div class="un-categorised-items <?php echo esc_attr($active) ?>">
-                        <a href="javascript:;" class="un-categorized-posts"><?php esc_attr_e("Unassigned ".$title, WCP_FOLDER) ?> <span class="total-count total-empty"><?php echo $ttemp ?></span> </a>
+
+                    <div class="sticky-folders <?php echo (!empty($sticky_string)?"active":"") ?>">
+                        <div class="sticky-title"><img src='<?php echo WCP_FOLDER_URL ?>assets/images/pin.png' /> Sticky Folders</div>
+                        <ul>
+                            <?php echo $sticky_string ?>
+                        </ul>
                     </div>
                 </div>
                 <div id="custom-scroll-menu">

@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, organize, pages folders, media library, posts folders, media folders, subfolders, file manager, directories
 Requires at least: 3.0.0
 Tested up to: 5.4
-Stable tag: 2.4.9
+Stable tag: 2.5
 Plugin URI: https://premio.io/downloads/folders/
 
 Folders is a WordPress plugin that will help you quickly organize and manage all of your Pages, Posts and Media library files in folders.
@@ -78,10 +78,12 @@ Digital Agencies: You're creating all sorts of content for your clients daily - 
 * Compatible with RTL admin panel (such as Hebrew,Arabic etc.)
 * Add and remove folders menu from pages, posts, and media
 * Minimize the folders area if you need extra space
+* Create media library folders directly when you upload new media files
 
 = FOLDERS PLUGIN PRO FEATURES: =
 * <a href="https://premio.io/downloads/folders?utm_source=wporg" target="_blank" title="Folders pro plans"><strong>Upgrade to pro</strong></a> to get unlimited folders :)
 * Download any media library folder as Zip: you can download any media library folder as a zip file. Use this feature to organize your website files and download them locally.
+* Sticky Folders - you can pin your folders to the upper part of the folders navigation area. Use the sticky folders feature to make your most important folders accessible at all times.
 
 = GDPR AND PRIVACY =
 Folders plugin is GDPR compliant:
@@ -155,6 +157,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 2.5 =
+When you use a media library folder in pages and posts, your choice will be stored for next uses. We've also fixed some RTL UI issues. You can also remove the upper folders if you want. We've added an option to bulk move files in the media library in list mode (not using drag and drop).
 
 = 2.4.9 =
 The Add new page of the media library is not connected to Folders

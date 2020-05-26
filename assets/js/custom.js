@@ -32,6 +32,15 @@ jQuery(document).ready(function(){
     //    return false;
     //});
 
+    if(wcp_settings.post_type == "attachment") {
+        if(!jQuery(".move-to-folder-top").length) {
+            jQuery("#bulk-action-selector-top").append("<option class='move-to-folder-top' value='move_to_folder'>Move to Folder</option>");
+        }
+        if(!jQuery(".move-to-folder-bottom").length) {
+            jQuery("#bulk-action-selector-bottom").append("<option class='move-to-folder-bottom' value='move_to_folder'>Move to Folder</option>");
+        }
+    }
+
     if(wcp_settings.page_url != wcp_settings.current_url) {
         folderCurrentURL = wcp_settings.current_url;
     }
@@ -372,6 +381,15 @@ function triggerInlineUpdate() {
 			inlineEditPost.revert(thisID);
 		});
 	}
+
+    if(wcp_settings.post_type == "attachment") {
+        if(!jQuery(".move-to-folder-top").length) {
+            jQuery("#bulk-action-selector-top").append("<option class='move-to-folder-top' value='move_to_folder'>Move to Folder</option>");
+        }
+        if(!jQuery(".move-to-folder-bottom").length) {
+            jQuery("#bulk-action-selector-bottom").append("<option class='move-to-folder-bottom' value='move_to_folder'>Move to Folder</option>");
+        }
+    }
 }
 
 function set_default_folders(post_id) {
@@ -1276,6 +1294,7 @@ jQuery(document).ready(function(){
             menuHtml = "<div class='dynamic-menu'><ul>" +
                         "<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
                         "<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
+                        "<li class='sticky-folder'><a target='_blank' href='"+wcp_settings.upgrade_url+"'><span class='sticky-folder-icon'><img src='"+wcp_settings.svg_file+"' /></span>Sticky Folder (Pro)</a></li>" +
                         "<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>";
 
             /* checking for attachments */
@@ -1501,6 +1520,7 @@ jQuery(document).ready(function(){
             menuHtml = "<div class='dynamic-menu'><ul>" +
                         "<li class='new-folder'><a href='javascript:;'><span class='folder-icon-create_new_folder'></span> New Folder</a></li>" +
                         "<li class='rename-folder'><a href='javascript:;'><span class='folder-icon-border_color'><span class='path1'></span><span class='path2'></span></span> Rename</a></li>" +
+                        "<li class='sticky-folder'><a target='_blank' href='"+wcp_settings.upgrade_url+"'><span class='sticky-folder-icon'><img src='"+wcp_settings.svg_file+"' /></span>Sticky Folder (Pro)</a></li>" +
                         "<li class='mark-folder'><a href='javascript:;'><span class='folder-icon-star_rate'></span>" + ((isHigh) ? " Remove Star" : "Add a Star") + "</a></li>";
 
             hasPosts = parseInt(jQuery(this).closest("li.route").find("h3.title:first > .total-count").text());
