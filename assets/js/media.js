@@ -163,8 +163,8 @@ jQuery(document).on("change", ".folder_for_media", function(){
                     jQuery("body").append("<div class='folder-media-popup-form' id='custom-folder-media-popup-form'></div>");
                     jQuery("#custom-folder-media-popup-form").append("<div class='media-popup-form' id='custom-popup-form-content'></div>");
                     jQuery(".media-popup-form").append('<div id="add-update-folder-title" class="add-update-folder-title">You\'ve reached the 10 folder limitation!</div>');
-                    jQuery(".media-popup-form").append('<div class="folder-form-message">Unlock unlimited amount of folders by activating your license key.</div>');
-                    jQuery(".media-popup-form").append('<div class="folder-form-buttons"><a href="javascript:;" class="remove-media-form">Cancel</a><a href="'+folders_media_options.activate_url+'" target="_blank" class="form-submit-btn" style="width: 145px">Activate your key</button></div>');
+                    jQuery(".media-popup-form").append('<div class="folder-form-message">Unlock unlimited amount of folders by upgrading to one of our pro plans.</div>');
+                    jQuery(".media-popup-form").append('<div class="folder-form-buttons"><a href="javascript:;" class="remove-media-form">Cancel</a><a href="'+folders_media_options.activate_url+'" target="_blank" class="form-submit-btn" style="width: 120px">See Pro Plans</button></div>');
                 }
             } else {
                 if (jQuery("#custom-folder-media-popup-form").length) {

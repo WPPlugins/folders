@@ -1,5 +1,5 @@
 <?php
-defined('ABSPATH') or wp_die('Nope, not accessing this');
+if ( ! defined( 'ABSPATH' ) ) exit;
 ?>
 <!-- do not change here, Free/Pro URL Change -->
 <link rel='stylesheet' href='<?php echo WCP_FOLDER_URL ?>assets/css/settings.css' type='text/css' media='all' />
@@ -102,6 +102,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
         $default_folders = (empty($default_folders) || !is_array($default_folders))?array():$default_folders;
         do_settings_sections( __FILE__ );
         ?>
+        <input type="hidden" name="folder_nonce" value="<?php echo wp_create_nonce("folder_settings") ?>">
         <div class="accordion">
             <div class="accordion-header">Folders Settings <span class="dashicons dashicons-arrow-down-alt2"></span></div>
             <div class="accordion-content" style="display: block">

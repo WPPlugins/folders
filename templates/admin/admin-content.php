@@ -1,5 +1,5 @@
 <?php
-defined('ABSPATH') or wp_die('Nope, not accessing this');
+if ( ! defined( 'ABSPATH' ) ) exit;
 ?>
 <style>
     .ui-state-highlight {
@@ -13,7 +13,7 @@ defined('ABSPATH') or wp_die('Nope, not accessing this');
     global $typenow;
     $width = get_option("wcp_dynamic_width_for_" . $typenow);
     if($width == null || empty($width)) {
-        $width = 292;
+        $width = 315;
     }
     $width = $width - 40;
     $customize_folders = get_option('customize_folders');

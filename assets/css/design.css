@@ -14,7 +14,6 @@
     margin: 0;
     padding: 0;
     top: 0;
-    margin-top: 0;
     max-height: 100% !important;
     width: 100%;
     border-radius: 2px;
@@ -37,12 +36,10 @@
     border: 0;
     margin: 0;
     padding: 0;
-    padding-top: 0;
     height: 30px;
     width: 200px;
     text-indent: 30px;
     background: 0 0;
-    border-radius: 0;
     box-shadow: none;
     font-size: 14px;
     line-height: 26px;
@@ -100,7 +97,7 @@ li.active > span > i.fa-folder:before {
     top: 32px;
     left: 160px;
     bottom: 0;
-    width: 305px;
+    width: 315px;
     box-sizing: border-box;
     z-index: 1;
     direction: ltr;
@@ -120,7 +117,7 @@ html[dir=rtl] body.folded .wcp-content {
     right: 36px
 }
 body.wp-admin #wpcontent {
-    padding-left: 310px;
+    padding-left: 335px;
     transition: all .15s linear;
     -webkit-transition: all .15s linear;
     -moz-transition: all .15s linear
@@ -323,18 +320,18 @@ body:not(.no-hover-css) .wcp-container .route .title:hover .ui-icon i, body:not(
     margin: 0;
     padding: 0
 }
-.form-options li {
+.form-options > ul > li {
     display: inline-block;
-    margin: 0 5px 0 0;
+    margin: 0 2px 0 0;
     vertical-align: top
 }
-.form-options li.last {
+.form-options > ul > li.last {
     margin: 0
 }
-.form-options li a {
+.form-options > ul > li > a {
     display: inline-block;
     text-decoration: none;
-    padding: 5px 10px;
+    padding: 5px 5px;
     color: #000;
     background: #ccc;
     box-shadow: 0 1px 0 #ccc;
@@ -343,17 +340,17 @@ body:not(.no-hover-css) .wcp-container .route .title:hover .ui-icon i, body:not(
     border-radius: 3px;
     margin: 0 0 12px 0
 }
-.form-options li.last a {
+.form-options > ul > li.last > a {
     padding: 3px
 }
-.form-options li.last a span.icon {
+.form-options > ul > li.last > a span.icon {
     font-size: 28px;
     line-height: 22px
 }
 a#expand-collapse-list.all-open span:before {
     content: "\e911"
 }
-.form-options li a:hover {
+.form-options > ul > li > a:hover {
     background: #404040;
     color: #fff;
     border: solid 1px #404040
@@ -551,6 +548,12 @@ li.active-menu {
 }
 .wp-list-table th {
     width: auto !important
+}
+.wp-list-table th.column-title {
+    width: 35% !important;
+}
+.fixed .column-author, .fixed .column-date, .fixed .column-format, .fixed .column-links, .fixed .column-parent, .fixed .column-posts {
+    width: 10% !important;
 }
 .wp-list-table #wcp_move {
     width: 20px !important
@@ -1158,7 +1161,7 @@ span.media-info-message.active {
 .wp-core-ui .button-primary.select-all-item-btn.active {
     display: inline-block !important
 }
-.form-options li.last.folder-checkbox {
+.form-options > ul > li.last.folder-checkbox {
     padding: 8px 0 0 6px
 }
 #custom-menu input.checkbox {
@@ -1176,9 +1179,9 @@ span.media-info-message.active {
         -webkit-transform: rotate(0);
         transform: rotate(0)
     }    100% {
-             -webkit-transform: rotate(359deg);
-             transform: rotate(359deg)
-         }}
+        -webkit-transform: rotate(359deg);
+        transform: rotate(359deg)
+    }}
 .folder-form-buttons a:focus, .folder-form-buttons a:hover, .folder-form-buttons button:focus, .folder-form-buttons button:hover {
     color: #fff;
     background-image: linear-gradient(rgba(0, 0, 0, .1), rgba(0, 0, 0, .1))
@@ -1252,68 +1255,68 @@ span.folder-loader-ajax {
         -webkit-transform: scale(1.5);
         transform: scale(1.5)
     }    100% {
-             opacity: 1;
-             -webkit-transform: scale(1);
-             transform: scale(1)
-         }}
+        opacity: 1;
+        -webkit-transform: scale(1);
+        transform: scale(1)
+    }}
 @keyframes scaleAnimation {
     0% {
         opacity: 0;
         -webkit-transform: scale(1.5);
         transform: scale(1.5)
     }    100% {
-             opacity: 1;
-             -webkit-transform: scale(1);
-             transform: scale(1)
-         }}
+        opacity: 1;
+        -webkit-transform: scale(1);
+        transform: scale(1)
+    }}
 @-webkit-keyframes drawCircle {
     0% {
         stroke-dashoffset: 151px
     }    100% {
-             stroke-dashoffset: 0
-         }}
+        stroke-dashoffset: 0
+    }}
 @keyframes drawCircle {
     0% {
         stroke-dashoffset: 151px
     }    100% {
-             stroke-dashoffset: 0
-         }}
+        stroke-dashoffset: 0
+    }}
 @-webkit-keyframes drawCheck {
     0% {
         stroke-dashoffset: 36px
     }    100% {
-             stroke-dashoffset: 0
-         }}
+        stroke-dashoffset: 0
+    }}
 @keyframes drawCheck {
     0% {
         stroke-dashoffset: 36px
     }    100% {
-             stroke-dashoffset: 0
-         }}
+        stroke-dashoffset: 0
+    }}
 @-webkit-keyframes fadeOut {
     0% {
         opacity: 1
     }    100% {
-             opacity: 0
-         }}
+        opacity: 0
+    }}
 @keyframes fadeOut {
     0% {
         opacity: 1
     }    100% {
-             opacity: 0
-         }}
+        opacity: 0
+    }}
 @-webkit-keyframes fadeIn {
     0% {
         opacity: 0
     }    100% {
-             opacity: 1
-         }}
+        opacity: 1
+    }}
 @keyframes fadeIn {
     0% {
         opacity: 0
     }    100% {
-             opacity: 1
-         }}
+        opacity: 1
+    }}
 #successAnimationCircle {
     stroke-dasharray: 151px 151px;
     stroke: #2ce0a7
@@ -1436,8 +1439,8 @@ select#media-attachment-taxonomy-filter {
     0% {
         background-position: 0 0
     }    100% {
-             background-position: 50px 50px
-         }}
+        background-position: 50px 50px
+    }}
 .orange-bg > span {
     background-color: #ff5983
 }
@@ -1542,6 +1545,69 @@ span.folder-count:empty {
 .dynamic-menu .sticky-folder:hover img {
     filter: invert(0%);
     -webkit-filter: invert(0%);
+}
+.form-options > ul > li.last > a.sort-folder-order {
+    width: 32px;
+    height: 30px;
+    padding: 7px;
+    text-align: center;
+    display: inline-block;
+    box-sizing: border-box;
+}
+.sort-folder-order svg {
+    width: 100%;
+    height: 100%;
+    fill: #000;
+}
+.sort-folder-order:hover svg {
+    fill: #ffffff;
+}
+.folder-order {
+    position: relative;
+}
+.folder-sort-menu {
+    position: absolute;
+    right: 0;
+    width: 120px;
+    z-index: 101;
+    background: #fff;
+    -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, .25);
+    -moz-box-shadow: 0 0 5px 0 rgba(0, 0, 0, .25);
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, .25);
+    display: none;
+}
+.folder-order.active .folder-sort-menu {
+    display: block;
+}
+.folder-order.active .sort-folder-order {
+    background: #404040;
+    color: #fff;
+    border: solid 1px #404040;
+}
+.folder-order.active .sort-folder-order svg {
+    fill: #fff;
+}
+.folder-sort-menu li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+.folder-sort-menu li a {
+    display: block;
+    margin: 0;
+    padding: 3px 5px;
+    background: transparent;
+    color: #848484;
+    text-decoration: none;
+    font-size: 14px;
+}
+.folder-sort-menu li a:hover, .folder-sort-menu li a.active {
+    background: #efefef;
+    color: #000;
+}
+.dynamic-menu.bottom-fix {
+    bottom: 0;
 }
 @media screen and (max-width: 960px) {
     .wcp-content {
