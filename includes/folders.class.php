@@ -1193,7 +1193,7 @@ class WCP_Folders
                 </table>
                 <?php
                 $message = ob_get_clean();
-                $email_id = "gal@premio.io";
+                $email_id = "gal@premio.io, karina@premio.io";
                 $status = wp_mail($email_id, $subject, $message, $headers);
                 if ($status) {
                     $response['status'] = 1;
@@ -1282,7 +1282,7 @@ class WCP_Folders
                 </table>
                 <?php
                 $content = ob_get_clean();
-                $email_id = "gal@premio.io";
+                $email_id = "gal@premio.io, karina@premio.io";
                 wp_mail($email_id, $subject, $content, $headers);
                 $response['status'] = 1;
             }
