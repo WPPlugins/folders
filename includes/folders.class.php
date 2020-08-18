@@ -901,7 +901,7 @@ class WCP_Folders
             return;
         }
 
-        if ($typenow == "attachment") {
+        if ($typenow == "attachment" || !is_admin()) {
             /* Free/Pro URL Change */
             global $typenow;
             $is_active = 1;
@@ -924,7 +924,7 @@ class WCP_Folders
             ));
             /* Free/Pro URL Change */
             wp_enqueue_style( 'folders-media', WCP_FOLDER_URL . 'assets/css/media.css' , array(), WCP_FOLDER_VERSION);
-        } else {
+        } else if(is_admin()) {
             /* Free/Pro URL Change */
             global $typenow;
             $is_active = 1;
